@@ -13,7 +13,7 @@ A phone-first web app that helps vocalists in ministry train and practice.
 - **Lyrics** – words-only song library, plus your own songs saved on your phone.
 - **Vocal remover** – makes a clean backing track (and optionally the vocal on its own) with an AI model that runs on the device. Save the result as an MP3.
 
-- **How to use** – a friendly guide to every tab (the **?** button; shown to new users on first open).
+- **Guide** – a friendly how-to for every tab, in its own tab (new users are offered it on first open).
 
 ## Files
 

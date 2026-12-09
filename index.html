@@ -34,7 +34,8 @@ header .seg{background:rgba(255,255,255,.14)}
 header .seg button{color:#fff}
 header .seg button[aria-pressed=true]{background:#fff;color:#234d0b}
 header{column-gap:8px}header .seg button{padding:7px 9px;font-size:13px}
-#helpBtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:none;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;text-decoration:none;font-weight:700;font-size:18px}
+.gd .gtoc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;padding:0;list-style:none}.gd .gtoc li{margin:0}.gtoc a{display:inline-flex;align-items:center;min-height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:inherit;text-decoration:none;font-weight:600;font-size:14px}
+.gd .card{scroll-margin-top:84px}
 .gd h2{font:600 21px/1.2 Fraunces,Georgia,serif;margin:22px 0 4px}.gd ul,.gd ol{padding-left:20px;margin:6px 0}.gd li{margin:6px 0}.gd .go{margin-top:6px}
 #chip{display:none;border:0;border-radius:999px;background:var(--brass);color:#1a2400;font-weight:700;font-size:14px;padding:8px 13px;min-height:40px;cursor:pointer}
 #chip.on{display:inline-block}
@@ -70,8 +71,8 @@ select{min-height:44px;border-radius:12px;border:1px solid var(--line);backgroun
 .hint:empty{display:none}
 .roll{position:relative;height:190px;margin-top:12px;background:rgba(0,0,0,.14);border-radius:14px}
 .roll svg{position:absolute;inset:0;width:100%;height:100%}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:6px max(8px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom))}
-nav a{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--mute);font-size:11px;font-weight:700;padding:6px;min-height:54px;border-radius:12px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:6px max(4px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom))}
+nav a{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--mute);font-size:10.5px;line-height:1.1;text-align:center;font-weight:700;padding:6px 1px;min-height:54px;border-radius:12px}
 nav a svg{width:26px;height:26px}
 nav a.on{color:var(--wine2)}
 .wheel{position:relative;width:min(100%,340px);aspect-ratio:1;margin:4px auto 10px}
@@ -114,7 +115,6 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
  <div class="brand" role="img" aria-label="MSP Vocalist"><img class="mlogo" src="brand/msp-logo.png" alt="" width="60" height="38"><span class="mword" aria-hidden="true">VOCALIST</span></div>
  <div class="seg" id="vox" aria-label="Voice range"><button data-v="hi">High voice</button><button data-v="lo">Low voice</button></div>
  <button id="chip" title="Stop the drone">Drone</button>
- <a id="helpBtn" href="#guide" aria-label="How to use">?</a>
 </header>
 <main>
 <div class="card" id="hello" hidden style="margin-top:12px"><p style="margin:12px 0 8px"><b>Welcome to MSP Vocalist!</b> New here? The quick guide shows what each tab does and how to get the most from it.</p><div class="row"><a class="btn main" href="#guide" id="helloGo">Show me how</a><button class="btn" id="helloX">Got it</button></div></div>
@@ -190,8 +190,9 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
 
 <section data-view="guide" class="gd">
  <h1>How to use MSP Vocalist</h1>
- <p class="lede">Tools to help you grow as a singer in ministry, whether you're brand new or have led worship for years. Everything runs on your phone, and nothing you sing or load is uploaded. You can open this guide any time with the <b>?</b> button at the top.</p>
- <div class="card">
+ <p class="lede">Tools to help you grow as a singer in ministry, whether you're brand new or have led worship for years. Everything runs on your phone, and nothing you sing or load is uploaded. You can come back to this guide any time from the <b>Guide</b> tab.</p>
+ <ul class="gtoc"><li><a href="#g-start">Getting started</a></li><li><a href="#g-drone">Drone</a></li><li><a href="#g-intervals">Intervals</a></li><li><a href="#g-harmony">Harmony</a></li><li><a href="#g-range">Range</a></li><li><a href="#g-lyrics">Lyrics</a></li><li><a href="#g-remover">Vocal Remover</a></li><li><a href="#g-plan">Practice plan</a></li></ul>
+ <div class="card" id="g-start">
   <h2>Getting started</h2>
   <ul>
    <li><b>High voice or Low voice:</b> tap the switch at the top. Pick High if you sing soprano or alto, Low if you sing tenor, baritone or bass. Exercises then play in your part of the keyboard. Not sure? Try the Range tab and it will set this for you.</li>
@@ -200,7 +201,7 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
    <li><b>Add it to your home screen</b> so it opens like an app: in Safari tap Share, then Add to Home Screen; in Chrome tap the menu, then Add to Home screen.</li>
   </ul>
  </div>
- <div class="card">
+ <div class="card" id="g-drone">
   <h2>Drone</h2>
   <p>A steady, warm pad that holds one key while you sing. It's the simplest way to warm up and sing in tune.</p>
   <ul>
@@ -211,7 +212,7 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
   </ul>
   <a class="btn go" href="#drone">Open Drone</a>
  </div>
- <div class="card">
+ <div class="card" id="g-intervals">
   <h2>Intervals</h2>
   <p>An interval is the distance between two notes. Hearing them well is the foundation for singing harmony and learning songs quickly.</p>
   <ul>
@@ -222,7 +223,7 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
   </ul>
   <a class="btn go" href="#intervals">Open Intervals</a>
  </div>
- <div class="card">
+ <div class="card" id="g-harmony">
   <h2>Harmony</h2>
   <p>Practise finding a harmony part over a melody, just like singing on a worship team or in a choir.</p>
   <ol>
@@ -236,7 +237,7 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
   </ul>
   <a class="btn go" href="#harmony">Open Harmony</a>
  </div>
- <div class="card">
+ <div class="card" id="g-range">
   <h2>Range</h2>
   <p>Find out which notes you can sing comfortably and which voice type you're closest to (soprano, alto, tenor, baritone or bass, or in between).</p>
   <ul>
@@ -246,7 +247,7 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
   </ul>
   <a class="btn go" href="#range">Open Range</a>
  </div>
- <div class="card">
+ <div class="card" id="g-lyrics">
   <h2>Lyrics</h2>
   <p>Song words in big, clear text for rehearsal or on stage.</p>
   <ul>
@@ -256,8 +257,8 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
   </ul>
   <a class="btn go" href="#lyrics">Open Lyrics</a>
  </div>
- <div class="card">
-  <h2>Remover</h2>
+ <div class="card" id="g-remover">
+  <h2>Vocal Remover</h2>
   <p>Turn a song into a backing track without the singer, so you can practise leading it yourself.</p>
   <ol>
    <li>The first time, read and agree to the notes, then download the engine (about 190 MB, once, on Wi-Fi).</li>
@@ -265,9 +266,9 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
    <li>Play the result, or tap <b>Download</b> to save it as an MP3. Tick "Also save the vocal" to get the singer on their own for learning the part.</li>
   </ol>
   <p class="note">Backing tracks are for personal practice only, not for selling or sharing.</p>
-  <a class="btn go" href="#backing">Open Remover</a>
+  <a class="btn go" href="#backing">Open Vocal Remover</a>
  </div>
- <div class="card">
+ <div class="card" id="g-plan">
   <h2>A 15-minute practice plan</h2>
   <ol>
    <li><b>Warm up (3 min):</b> hum and sing slow scales over the Drone.</li>
@@ -402,7 +403,8 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
  <a href="#harmony"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9c3-3 6 3 9 0s6-3 9 0M3 16c3-3 6 3 9 0s6-3 9 0"/></svg>Harmony</a>
  <a href="#range"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20v-4M10 20v-8M15 20v-12M20 20V4"/></svg>Range</a>
  <a href="#lyrics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 11h16M4 16h10"/></svg>Lyrics</a>
- <a href="#backing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2M4 20 20 4"/></svg>Remover</a>
+ <a href="#backing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2M4 20 20 4"/></svg><span>Vocal<br>Remover</span></a>
+ <a href="#guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5h.01"/></svg>Guide</a>
 </nav>
 
 <script>
@@ -1002,8 +1004,9 @@ function route(){
  let v=location.hash.slice(1);if(!VIEWS.includes(v))v='drone';
  $$('section[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
  $$('nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+v;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- hush();play=null;if(v==='harmony')hDraw();scrollTo(0,0);
+ hush();play=null;if(v==='harmony')hDraw();if(v==='guide'){store.set('helloSeen',true);$('#hello').hidden=true}scrollTo(0,0);
 }
+$('section[data-view=guide]').addEventListener('click',e=>{const a=e.target.closest('.gtoc a');if(!a)return;e.preventDefault();const t=document.getElementById(a.getAttribute('href').slice(1));if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
 addEventListener('hashchange',route);
 if(!store.get('helloSeen',false))$('#hello').hidden=false;
 const helloDone=()=>{store.set('helloSeen',true);$('#hello').hidden=true};$('#helloGo').addEventListener('click',helloDone);$('#helloX').onclick=helloDone;
