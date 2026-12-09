@@ -1145,7 +1145,7 @@ if('serviceWorker' in navigator&&(location.hostname==='mastersymp.github.io'||lo
 
 /* ---------- feedback and donation ---------- */
 // MSP's donation options. Fill in url (a link) and/or note (e.g. a Lynk handle). Options with neither stay hidden.
-const DONATE=[{label:'Give in USD',url:'',note:''},{label:'Give in JMD',url:'',note:''}];
+const DONATE=[{label:'Give in USD',url:'https://paypal.me/OJSymister',note:''},{label:'Give in JMD',url:'https://paypal.me/OSymister',note:''}];
 {const on=DONATE.filter(d=>d.url||d.note);if(on.length){$('#donBox').hidden=false;
  $('#donBtns').innerHTML=on.filter(d=>d.url).map(d=>`<a class="btn main" href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.label)}</a>`).join('');
  const notes=on.filter(d=>d.note).map(d=>`${d.label}: ${d.note}`);if(notes.length){$('#donNote').hidden=false;$('#donNote').textContent=notes.join(' · ')}}}
