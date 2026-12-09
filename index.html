@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MSP Vocalist</title>
 <meta name="claude:search" content="A phone-first app for singers in ministry. An interval trainer where you name intervals by ear or sing them back, a find-the-harmony exercise that plays a melody and lets you sing a part above or below it, and a drone pad that holds a sustained chord in any of the 12 keys, major or minor, a range finder that tells you if you are a soprano, alto, tenor, baritone or bass, a lyrics library with your own songs and song requests, and a vocal remover for songs on your phone, using an AI model that runs on the device. All sound is made in the browser; a wine-red and gold design with a bottom tab bar, like an ear-training or tuning app.">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;900&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a warm, encouraging coach for church singers; calm, never gamey
    IDEA: a music stand in a sanctuary at evening: wine cloth, brass lamp light
@@ -23,7 +23,9 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-
 button,select,input{font:inherit;color:inherit}
 button{touch-action:manipulation}
 header{position:sticky;top:0;z-index:5;background:var(--wine);color:#fff;padding:calc(10px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap}
-.brand{font:600 20px/1.1 Fraunces,Georgia,serif;margin-right:auto}
+.brand{display:flex;flex-direction:column;align-items:center;gap:3px;margin-right:auto;line-height:1}
+.brand .mlogo{display:block;width:60px;height:auto}
+.brand .mword{font:900 9px/1 Figtree,sans-serif;letter-spacing:.38em;margin-right:-.38em;color:#e3b505}
 .brand small{display:block;font:500 12px Figtree,sans-serif;opacity:.75;margin-top:2px}
 .seg{display:inline-flex;background:var(--chip);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
 header .seg{background:rgba(255,255,255,.14)}
@@ -106,7 +108,7 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
 </head>
 <body>
 <header>
- <div class="brand">MSP Vocalist</div>
+ <div class="brand" role="img" aria-label="MSP Vocalist"><img class="mlogo" src="brand/msp-logo.png" alt="" width="60" height="38"><span class="mword" aria-hidden="true">VOCALIST</span></div>
  <div class="seg" id="vox" aria-label="Voice range"><button data-v="hi">High voice</button><button data-v="lo">Low voice</button></div>
  <button id="chip" title="Stop the drone">Drone</button>
 </header>
