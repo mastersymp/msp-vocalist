@@ -6,12 +6,14 @@ A phone-first web app that helps vocalists in ministry train and practice.
 
 ## What's inside
 
+- **Drone pad** – a sustained pad in all 12 keys (opens first).
 - **Intervals** – hear and sing intervals.
 - **Find the harmony** – sing a part over a melody and chord progression, including choir parts (S, A, T, Bar, B) in several styles.
-- **Drone pad** – a sustained pad in all 12 keys.
 - **Find my range** – check your range and see your likely voice type.
 - **Lyrics** – words-only song library, plus your own songs saved on your phone.
 - **Vocal remover** – makes a clean backing track (and optionally the vocal on its own) with an AI model that runs on the device. Save the result as an MP3.
+
+- **How to use** – a friendly guide to every tab (the **?** button; shown to new users on first open).
 
 ## Files
 

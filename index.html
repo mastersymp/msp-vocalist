@@ -33,6 +33,9 @@ header .seg{background:rgba(255,255,255,.14)}
 .seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.18)}
 header .seg button{color:#fff}
 header .seg button[aria-pressed=true]{background:#fff;color:#6b1d3f}
+header{column-gap:8px}header .seg button{padding:7px 9px;font-size:13px}
+#helpBtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:none;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;text-decoration:none;font-weight:700;font-size:18px}
+.gd h2{font:600 21px/1.2 Fraunces,Georgia,serif;margin:22px 0 4px}.gd ul,.gd ol{padding-left:20px;margin:6px 0}.gd li{margin:6px 0}.gd .go{margin-top:6px}
 #chip{display:none;border:0;border-radius:999px;background:var(--brass);color:#2a1206;font-weight:700;font-size:14px;padding:8px 13px;min-height:40px;cursor:pointer}
 #chip.on{display:inline-block}
 main{max-width:640px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-left)) 24px}
@@ -111,8 +114,10 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
  <div class="brand" role="img" aria-label="MSP Vocalist"><img class="mlogo" src="brand/msp-logo.png" alt="" width="60" height="38"><span class="mword" aria-hidden="true">VOCALIST</span></div>
  <div class="seg" id="vox" aria-label="Voice range"><button data-v="hi">High voice</button><button data-v="lo">Low voice</button></div>
  <button id="chip" title="Stop the drone">Drone</button>
+ <a id="helpBtn" href="#guide" aria-label="How to use">?</a>
 </header>
 <main>
+<div class="card" id="hello" hidden style="margin-top:12px"><p style="margin:12px 0 8px"><b>Welcome to MSP Vocalist!</b> New here? The quick guide shows what each tab does and how to get the most from it.</p><div class="row"><a class="btn main" href="#guide" id="helloGo">Show me how</a><button class="btn" id="helloX">Got it</button></div></div>
 <section data-view="intervals">
  <h1>Interval trainer</h1>
  <p class="lede">Hear two notes and name the distance between them, or hear one note and sing the interval yourself.</p>
@@ -183,6 +188,96 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
  <p class="guess">Guess: the melodies are short worship-style lines I wrote (not real songs), two for each progression, ending back home on the 1 chord. Where a 3rd, 5th or 6th would clash with the chord, the app moves that note onto the chord and circles it. Your part keeps to your range, using your Range result if you have one. Choir parts stay in each voice’s range with the bass on the root, and you can pick from five harmony styles.</p>
 </section>
 
+<section data-view="guide" class="gd">
+ <h1>How to use MSP Vocalist</h1>
+ <p class="lede">Tools to help you grow as a singer in ministry, whether you're brand new or have led worship for years. Everything runs on your phone, and nothing you sing or load is uploaded. You can open this guide any time with the <b>?</b> button at the top.</p>
+ <div class="card">
+  <h2>Getting started</h2>
+  <ul>
+   <li><b>High voice or Low voice:</b> tap the switch at the top. Pick High if you sing soprano or alto, Low if you sing tenor, baritone or bass. Exercises then play in your part of the keyboard. Not sure? Try the Range tab and it will set this for you.</li>
+   <li><b>No sound on iPhone?</b> Flip off silent mode (the switch on the side) and turn the volume up.</li>
+   <li><b>Use headphones</b> when you can. You'll hear the notes more clearly, and the people around you will thank you.</li>
+   <li><b>Add it to your home screen</b> so it opens like an app: in Safari tap Share, then Add to Home Screen; in Chrome tap the menu, then Add to Home screen.</li>
+  </ul>
+ </div>
+ <div class="card">
+  <h2>Drone</h2>
+  <p>A steady, warm pad that holds one key while you sing. It's the simplest way to warm up and sing in tune.</p>
+  <ul>
+   <li>Tap a key on the wheel to start the drone in that key. Tap the circle in the middle to stop or start it. Choose Major or Minor to match your song.</li>
+   <li>Adjust the volume and warmth. "Root and fifth only" fits any song in that key.</li>
+   <li>The drone keeps playing while you use other tabs. The gold <b>Drone</b> button at the top stops it.</li>
+   <li><b>Try:</b> hum on the drone's key note for a minute, then slowly sing up and down a scale, listening for when you lock in with the sound.</li>
+  </ul>
+  <a class="btn go" href="#drone">Open Drone</a>
+ </div>
+ <div class="card">
+  <h2>Intervals</h2>
+  <p>An interval is the distance between two notes. Hearing them well is the foundation for singing harmony and learning songs quickly.</p>
+  <ul>
+   <li><b>Name it:</b> listen to two notes and pick the interval.</li>
+   <li><b>Sing it:</b> you hear one note, sing the interval, then hear the answer and judge yourself honestly.</li>
+   <li>Start on <b>Beginner</b> and move up when your streak is steady. Choose whether notes go up, down or both.</li>
+   <li>Song hints (like the start of a familiar tune) help you remember how each interval sounds.</li>
+  </ul>
+  <a class="btn go" href="#intervals">Open Intervals</a>
+ </div>
+ <div class="card">
+  <h2>Harmony</h2>
+  <p>Practise finding a harmony part over a melody, just like singing on a worship team or in a choir.</p>
+  <ol>
+   <li><b>Hear melody:</b> listen to the tune with the chords underneath.</li>
+   <li><b>Sing with it:</b> the melody plays again while you sing your harmony. You get your starting note first.</li>
+   <li><b>Check:</b> hear the melody and the correct part together, with your part shown in gold. Then rate yourself.</li>
+  </ol>
+  <ul>
+   <li><b>By interval</b> gives you one part (for example a 3rd above). <b>Choir parts</b> lets you pick how many parts, who has the melody, which part you sing, and a harmony style.</li>
+   <li>Not sure of your part? Tap <b>My part alone</b> or <b>My first note</b>. Use Slow speed and Loop while learning.</li>
+  </ul>
+  <a class="btn go" href="#harmony">Open Harmony</a>
+ </div>
+ <div class="card">
+  <h2>Range</h2>
+  <p>Find out which notes you can sing comfortably and which voice type you're closest to (soprano, alto, tenor, baritone or bass, or in between).</p>
+  <ul>
+   <li>Warm up first. The app plays a note; sing it on an easy "ah" and say how it felt. It goes down, then up. It takes about two minutes.</li>
+   <li>Never push or strain. If a note hurts or cracks, tap "Couldn't sing it".</li>
+   <li>When you're done, you can use your result to set High or Low voice and fit your Harmony parts to your range.</li>
+  </ul>
+  <a class="btn go" href="#range">Open Range</a>
+ </div>
+ <div class="card">
+  <h2>Lyrics</h2>
+  <p>Song words in big, clear text for rehearsal or on stage.</p>
+  <ul>
+   <li>Search the library, then tap a song. Use <b>A−</b> and <b>A+</b> to change the text size, and <b>Drone in this key</b> to sing over a pad.</li>
+   <li><b>Add my own song</b> saves a song on this phone only. Put section names in square brackets, like [Verse 1] or [Chorus].</li>
+   <li><b>Request a song</b> asks for one to be added to the library for everyone. Only request songs your church is allowed to use.</li>
+  </ul>
+  <a class="btn go" href="#lyrics">Open Lyrics</a>
+ </div>
+ <div class="card">
+  <h2>Remover</h2>
+  <p>Turn a song into a backing track without the singer, so you can practise leading it yourself.</p>
+  <ol>
+   <li>The first time, read and agree to the notes, then download the engine (about 190 MB, once, on Wi-Fi).</li>
+   <li>Choose a song file from your phone, then tap <b>Make backing track</b>. Keep the app open while it works; a song takes a few minutes, longer on a phone.</li>
+   <li>Play the result, or tap <b>Download</b> to save it as an MP3. Tick "Also save the vocal" to get the singer on their own for learning the part.</li>
+  </ol>
+  <p class="note">Backing tracks are for personal practice only, not for selling or sharing.</p>
+  <a class="btn go" href="#backing">Open Remover</a>
+ </div>
+ <div class="card">
+  <h2>A 15-minute practice plan</h2>
+  <ol>
+   <li><b>Warm up (3 min):</b> hum and sing slow scales over the Drone.</li>
+   <li><b>Ear training (4 min):</b> a round of Intervals at your level.</li>
+   <li><b>Harmony (5 min):</b> learn one part with Harmony, slow first, then at Medium.</li>
+   <li><b>Song (3 min):</b> sing a song from Lyrics over a backing track or the drone.</li>
+  </ol>
+  <p class="note">Questions or ideas? Email mastersymproductions@outlook.com.</p>
+ </div>
+</section>
 <section data-view="drone">
  <h1>Drone pad</h1>
  <p class="lede">A steady pad in any key to warm up, tune your ear, or rehearse a song over. It keeps playing while you use the other tools.</p>
@@ -302,9 +397,9 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
 </main>
 
 <nav>
+ <a href="#drone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M7 12h1.5l1.5-3 2 6 2-6 1.5 3H17"/></svg>Drone</a>
  <a href="#intervals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="17" r="2.6"/><circle cx="17" cy="9" r="2.6"/><path d="M8.6 17V6M19.6 9V3"/></svg>Intervals</a>
  <a href="#harmony"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9c3-3 6 3 9 0s6-3 9 0M3 16c3-3 6 3 9 0s6-3 9 0"/></svg>Harmony</a>
- <a href="#drone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M7 12h1.5l1.5-3 2 6 2-6 1.5 3H17"/></svg>Drone</a>
  <a href="#range"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20v-4M10 20v-8M15 20v-12M20 20V4"/></svg>Range</a>
  <a href="#lyrics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 11h16M4 16h10"/></svg>Lyrics</a>
  <a href="#backing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2M4 20 20 4"/></svg>Remover</a>
@@ -902,14 +997,17 @@ function aiShow(outs,stems){const base=(vr.file?vr.file.name.replace(/\.[^.]+$/,
 aiEnter();
 
 /* ---------- tabs ---------- */
-const VIEWS=['intervals','harmony','drone','range','lyrics','backing'];
+const VIEWS=['drone','intervals','harmony','range','lyrics','backing','guide'];
 function route(){
- let v=location.hash.slice(1);if(!VIEWS.includes(v))v='intervals';
+ let v=location.hash.slice(1);if(!VIEWS.includes(v))v='drone';
  $$('section[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
  $$('nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+v;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  hush();play=null;if(v==='harmony')hDraw();scrollTo(0,0);
 }
-addEventListener('hashchange',route);route();
+addEventListener('hashchange',route);
+if(!store.get('helloSeen',false))$('#hello').hidden=false;
+const helloDone=()=>{store.set('helloSeen',true);$('#hello').hidden=true};$('#helloGo').addEventListener('click',helloDone);$('#helloX').onclick=helloDone;
+route();
 }
 </script>
 </body>
