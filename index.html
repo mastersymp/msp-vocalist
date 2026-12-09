@@ -200,7 +200,7 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
 <section data-view="guide" class="gd">
  <h1>How to use MSP Vocalist</h1>
  <p class="lede">Tools to help you grow as a singer in ministry, whether you're brand new or have led worship for years. Everything runs on your phone, and nothing you sing or load is uploaded. You can come back to this guide any time from the <b>Guide</b> tab.</p>
- <ul class="gtoc"><li><a href="#g-start">Getting started</a></li><li><a href="#g-install">Install for offline use</a></li><li><a href="#g-drone">Drone</a></li><li><a href="#g-range">Range</a></li><li><a href="#g-lyrics">Lyrics</a></li><li><a href="#g-intervals">Intervals</a></li><li><a href="#g-harmony">Harmony</a></li><li><a href="#g-remover">Vocal Remover</a></li><li><a href="#g-plan">Practice plan</a></li></ul>
+ <ul class="gtoc"><li><a href="#g-start">Getting started</a></li><li><a href="#g-install">Install for offline use</a></li><li><a href="#g-drone">Drone</a></li><li><a href="#g-range">Range</a></li><li><a href="#g-lyrics">Lyrics</a></li><li><a href="#g-intervals">Intervals</a></li><li><a href="#g-harmony">Harmony</a></li><li><a href="#g-remover">Vocal Remover</a></li><li><a href="#g-plan">Practice plan</a></li><li><a href="#g-feedback">Feedback and support</a></li></ul>
  <div class="card" id="g-start">
   <h2>Getting started</h2>
   <ul>
@@ -251,7 +251,8 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
   <ul>
    <li>Search the library, then tap a song. Use <b>A−</b> and <b>A+</b> to change the text size, and <b>Drone in this key</b> to sing over a pad.</li>
    <li><b>Add my own song</b> saves a song on this phone only. Put section names in square brackets, like [Verse 1] or [Chorus].</li>
-   <li><b>Request a song</b> asks for one to be added to the library for everyone. Only request songs your church is allowed to use.</li>
+   <li><b>Import PDF or photo</b> reads the words from a lyric sheet (a PDF, a scan, or a photo you take) and opens them as a new song for you to check and save. Chords are left out.</li>
+   <li><b>Request a song</b> asks for one to be added to the library for everyone. You can type or paste the lyrics, or fill them from a PDF or photo. Only request songs your church is allowed to use.</li>
   </ul>
   <a class="btn go" href="#lyrics">Open Lyrics</a>
  </div>
@@ -301,6 +302,21 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
   </ol>
   <p class="note">Questions or ideas? Email mastersymproductions@outlook.com.</p>
  </div>
+ <div class="card" id="g-feedback">
+  <h2>Feedback and support</h2>
+  <p>Found a problem, or have an idea to make MSP Vocalist better? Send it straight to MSP.</p>
+  <span class="l">What kind of feedback?</span><div class="seg" id="fbType"><button data-v="Bug">Something's wrong</button><button data-v="Idea">An idea</button><button data-v="Other">Something else</button></div>
+  <label class="l" for="fbMsg">Your message</label><textarea id="fbMsg" class="inp" rows="5" placeholder="What happened, or what would you like to see?"></textarea>
+  <label class="l" for="fbDev">Your phone or computer</label><input id="fbDev" class="inp">
+  <label class="l" for="fbName">Your name and church (optional)</label><input id="fbName" class="inp">
+  <div class="row" style="margin-top:10px"><a class="btn main" id="fbMail" href="#">Open email</a><button class="btn" type="button" id="fbCopy">Copy feedback</button></div>
+  <p class="note" id="fbNote"></p>
+  <div id="donBox" hidden>
+   <h2>Support MSP Vocalist</h2>
+   <p>MSP Vocalist is free. If it helps you or your team, you can support its work with a gift.</p>
+   <a class="btn main" id="donBtn" href="#" target="_blank" rel="noopener">Give a donation</a>
+  </div>
+ </div>
 </section>
 <section data-view="drone">
  <h1>Drone pad</h1>
@@ -337,14 +353,16 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
   <h1>Lyrics</h1>
   <p class="lede">Words only, big and easy to read on stage. Add your own songs, or ask for one to be added for everyone.</p>
   <input id="lySearch" type="search" placeholder="Search songs or words" aria-label="Search songs" class="inp">
-  <div class="row" style="margin:10px 0 4px"><button class="btn main" id="lyAdd">Add my own song</button><button class="btn" id="lyReq">Request a song</button></div>
+  <div class="row" style="margin:10px 0 4px"><button class="btn main" id="lyAdd">Add my own song</button><button class="btn" id="lyReq">Request a song</button><label class="btn" style="cursor:pointer">Import PDF or photo<input type="file" id="lyImp" accept="application/pdf,image/*" hidden></label></div>
+  <p class="note" id="lyImpMsg"></p>
   <div id="lyItems"></div>
  </div>
  <div id="lySong" hidden>
   <button class="btn" id="lyBack" style="margin-bottom:10px">← All songs</button>
   <h1 id="lyTitle"></h1>
   <p class="lede" id="lyMeta"></p>
-  <div class="row" style="margin-bottom:6px"><button class="btn" id="lySmall" aria-label="Smaller text">A−</button><button class="btn" id="lyBig" aria-label="Bigger text">A+</button><button class="btn" id="lyDrone">Drone in this key</button><button class="btn" id="lyEdit" hidden>Edit</button><button class="btn" id="lyDel" hidden>Delete</button></div>
+  <div class="row" style="margin-bottom:6px"><button class="btn" id="lySmall" aria-label="Smaller text">A−</button><button class="btn" id="lyBig" aria-label="Bigger text">A+</button><button class="btn" id="lyDrone">Drone in this key</button><button class="btn" id="lyEdit" hidden>Edit</button><button class="btn" id="lyDel" hidden>Delete</button><button class="btn" id="lyLib" hidden>Copy for library</button></div>
+  <p class="note" id="lyLibMsg"></p>
   <div id="lyText" class="lyr"></div>
  </div>
  <form id="lyForm" class="card" hidden>
@@ -352,7 +370,7 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
   <label class="l" for="fT">Title</label><input id="fT" class="inp" required>
   <label class="l" for="fA">Artist or writer</label><input id="fA" class="inp">
   <label class="l" for="fK">Key</label><select id="fK"></select>
-  <label class="l" for="fL">Lyrics</label><textarea id="fL" class="inp" rows="12" placeholder="[Verse 1]&#10;First line&#10;Second line&#10;&#10;[Chorus]&#10;..."></textarea>
+  <label class="l" for="fL">Lyrics</label><div class="row" style="margin:0 0 8px"><label class="btn" style="cursor:pointer">Fill from PDF or photo<input type="file" class="lyFill" data-to="#fL" data-msg="#fMsg" accept="application/pdf,image/*" hidden></label><span class="note" id="fMsg"></span></div><textarea id="fL" class="inp" rows="12" placeholder="[Verse 1]&#10;First line&#10;Second line&#10;&#10;[Chorus]&#10;..."></textarea>
   <p class="note">Put section names in square brackets, like [Verse 1] or [Chorus]. Your songs are saved on this device only.</p>
   <div class="row"><button class="btn main" type="submit">Save song</button><button class="btn" type="button" id="lyCancel">Cancel</button></div>
  </form>
@@ -364,6 +382,8 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
   <label class="l" for="rK">Key you sing it in</label><select id="rK"></select>
   <label class="l" for="rS">Where to find the lyrics (link or songbook)</label><input id="rS" class="inp">
   <label class="l" for="rN">Your name and church</label><input id="rN" class="inp">
+  <label class="l" for="rL">Lyrics (optional, but it helps)</label><div class="row" style="margin:0 0 8px"><label class="btn" style="cursor:pointer">Fill from PDF or photo<input type="file" class="lyFill" data-to="#rL" data-msg="#rLMsg" accept="application/pdf,image/*" hidden></label><span class="note" id="rLMsg"></span></div><textarea id="rL" class="inp" rows="10" placeholder="[Verse 1]&#10;First line&#10;Second line&#10;&#10;[Chorus]&#10;..."></textarea>
+  <p class="note">Type or paste the words, or fill them from a PDF or photo and check them over. Put section names in square brackets, like [Chorus].</p>
   <label class="l" for="rX">Anything else</label><textarea id="rX" class="inp" rows="3"></textarea>
   <p class="note">Only request songs your church is allowed to use, for example under a CCLI license.</p>
   <div class="row"><a class="btn main" id="rMail" href="#">Open email</a><button class="btn" type="button" id="rCopy">Copy request</button><button class="btn" type="button" id="rqCancel">Cancel</button></div>
@@ -924,7 +944,7 @@ function lyOpen(s,own,i){
  const parts=String(s.lyrics||'').split(/\n(?=\s*\[)/);
  $('#lyText').innerHTML=parts.map(p=>{const m=p.match(/^\s*\[([^\]]+)\]\s*\n?([\s\S]*)$/);const lab=m?m[1]:'',body=(m?m[2]:p).trim();
   return (lab?`<h3>${esc(lab)}</h3>`:'')+`<p class="${/chorus|refrain/i.test(lab)?'ch':''}">${esc(body)}</p>`}).join('');
- $('#lyText').style.setProperty('--ls',lsz+'px');$('#lyEdit').hidden=$('#lyDel').hidden=!own;$('#lyDrone').hidden=!s.key;
+ $('#lyText').style.setProperty('--ls',lsz+'px');$('#lyEdit').hidden=$('#lyDel').hidden=$('#lyLib').hidden=!own;$('#lyLibMsg').textContent='';$('#lyDrone').hidden=!s.key;
  lyShow('song');
 }
 $('#lyItems').addEventListener('click',e=>{const b=e.target.closest('.song');if(!b)return;const own=b.dataset.own==='1',i=+b.dataset.i;lyOpen(own?mine[i]:lib[i],own,i)});
@@ -945,14 +965,74 @@ $('#lyForm').addEventListener('submit',e=>{e.preventDefault();const s={title:$('
 let delArm=0;$('#lyDel').onclick=()=>{if(Date.now()-delArm>3000){delArm=Date.now();$('#lyDel').textContent='Tap again to delete';setTimeout(()=>$('#lyDel').textContent='Delete',3000);return}
  mine.splice(cur.i,1);store.set('mysongs',mine);$('#lyDel').textContent='Delete';lyRender();lyShow('list')};
 const RQ='mastersymproductions@outlook.com';
-function rqText(){return `Song request for MSP Vocalist\n\nTitle: ${$('#rT').value}\nArtist or writer: ${$('#rA').value}\nKey: ${$('#rK').value||'Not sure'}\nWhere to find the lyrics: ${$('#rS').value}\nRequested by: ${$('#rN').value}\nNotes: ${$('#rX').value}`}
+function rqText(){return `Song request for MSP Vocalist\n\nTitle: ${$('#rT').value}\nArtist or writer: ${$('#rA').value}\nKey: ${$('#rK').value||'Not sure'}\nWhere to find the lyrics: ${$('#rS').value}\nRequested by: ${$('#rN').value}\nNotes: ${$('#rX').value}`+($('#rL').value.trim()?`\n\nLyrics:\n${$('#rL').value.trim()}`:'')}
 function rqLink(){$('#rMail').href=`mailto:${RQ}?subject=${encodeURIComponent('Song request: '+($('#rT').value||'new song'))}&body=${encodeURIComponent(rqText())}`}
 $('#rqForm').addEventListener('input',rqLink);
 $('#lyReq').onclick=()=>{rqLink();$('#rMsg').textContent='';lyShow('req')};$('#rqCancel').onclick=()=>lyShow('list');
 $('#rMail').addEventListener('click',e=>{if(!$('#rT').value.trim()||!$('#rA').value.trim()){e.preventDefault();$('#rMsg').textContent='Please add the song title and artist first.';return}
- $('#rMsg').textContent=`If no email opened, tap Copy request and paste it into an email to ${RQ}.`});
+ $('#rMsg').textContent=`If no email opened, or the lyrics got cut off, tap Copy request and paste it into an email to ${RQ}.`});
 $('#rCopy').onclick=async()=>{try{await navigator.clipboard.writeText(`To: ${RQ}\n`+rqText());$('#rMsg').textContent=`Copied. Paste it into an email to ${RQ}.`}catch(e){$('#rMsg').textContent=`Couldn't copy here. Email the details to ${RQ}.`}};
 $('#rqForm').addEventListener('submit',e=>e.preventDefault());
+
+/* ---------- import lyrics from PDF or photo (reuses MSP Musician's PDF reader and scan reader, same site) ---------- */
+const MUS='/msp-musician/',LXC={pdf:'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/',tess:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/',core:'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1'};
+const LXL={pdf:new URL(MUS+'lib/',location.href).href,tess:new URL(MUS+'lib/',location.href).href,core:new URL(MUS+'lib/core',location.href).href};
+const lxScript=src=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
+let LXPB=null,LXTB=null,lxOcrData=null;
+async function lxLib(file,kind){for(const b of [LXL,LXC]){try{await lxScript(b[kind]+file);return b}catch(e){}}throw new Error('Couldn’t load the reader. Check your connection and try again.')}
+async function lxPdfDoc(buf){if(!window.pdfjsLib){LXPB=await lxLib('pdf.min.js','pdf');pdfjsLib.GlobalWorkerOptions.workerSrc=LXPB.pdf+'pdf.worker.min.js'}
+ return await pdfjsLib.getDocument({data:new Uint8Array(buf),isEvalSupported:false}).promise}
+async function lxWorker(){if(!window.Tesseract)LXTB=await lxLib('tesseract.min.js','tess');LXTB=LXTB||LXC;
+ if(!lxOcrData){const r=await fetch(MUS+'ocr/eng-traineddata-b64.txt');if(!r.ok)throw new Error('Couldn’t load the scan reader.');const b=atob((await r.text()).trim()),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);lxOcrData=URL.createObjectURL(new Blob([u]))}
+ const src=`const __u=${JSON.stringify(lxOcrData)},__f=self.fetch.bind(self);self.fetch=(u,o)=>String(u).endsWith('eng.traineddata.gz')?__f(__u):__f(u,o);importScripts(${JSON.stringify(LXTB.tess+'worker.min.js')});`;
+ const w=await Tesseract.createWorker('eng',1,{workerPath:URL.createObjectURL(new Blob([src],{type:'application/javascript'})),workerBlobURL:false,corePath:LXTB.core,langPath:'https://ocr.local',gzip:true,cacheMethod:'none'});
+ try{await w.setParameters({tessedit_pageseg_mode:'4'})}catch(e){}return w}
+// Group text pieces {s,x,y,h} (y grows down the page) into lines, with a blank line at big gaps.
+function lxLines(items){
+ items=items.filter(i=>i.s.trim()).sort((a,b)=>a.y-b.y||a.x-b.x);const lines=[];
+ for(const it of items){const L=lines[lines.length-1];if(L&&Math.abs(it.y-L.y)<Math.max(3,Math.min(it.h,L.h)*.5))L.items.push(it);else lines.push({y:it.y,h:it.h,items:[it]})}
+ const hs=lines.map(l=>l.h).sort((a,b)=>a-b),mh=hs[hs.length>>1]||10;const out=[];let prev=null;
+ for(const l of lines){const t=l.items.sort((a,b)=>a.x-b.x).map(i=>i.s).join(' ').replace(/\s+/g,' ').trim();if(lxChordLine(t)){prev=l;continue}if(prev&&l.y-prev.y>mh*2.1)out.push('');out.push(t);prev=l}
+ return out}
+const CHORDTOK=/^[\(\[]?[A-G](?:[#♯b♭])?(?:m|maj|min|dim|aug|sus|add)?\d*(?:sus\d*|add\d+|maj\d*)?(?:\/[A-G][#♯b♭]?)?[\)\]]?$/;
+// A line of chords only (scans sometimes read C as c, G as 6, D as 0, B as 8).
+function lxChordLine(t){const w=t.trim().split(/\s+/);if(!w[0]||w.length>12)return false;let up=0;for(const x of w){if(CHORDTOK.test(x)){up++;continue}if(CHORDTOK.test(x[0].toUpperCase()+x.slice(1))&&x.length<=4)continue;if(/^[|\/\-–x0-9]+$/.test(x))continue;return false}return up>0}
+const SECT=/^[\[\(]?\s*((?:pre[- ]?)?chorus|verse|bridge|intro|outro|tag|ending|interlude|refrain|vamp|coda|instrumental|turnaround)(\s*\d+)?\s*(x\s*\d+)?\s*[\]\)]?\s*:?$/i;
+// Lyrics only: drop chord-only lines and page numbers, turn section names into [Section].
+function lxClean(lines){const out=[];
+ for(let t of lines){t=t.replace(/\s+/g,' ').trim();
+  if(!t){if(out.length&&out[out.length-1]!=='')out.push('');continue}
+  if(lxChordLine(t))continue;
+  if(/^\d{1,3}$/.test(t)||/^page \d+/i.test(t))continue;
+  const m=t.match(SECT);
+  if(m){let lab=m[1].toLowerCase();lab=/^pre/.test(lab)?'Pre-Chorus':lab[0].toUpperCase()+lab.slice(1);if(out.length&&out[out.length-1]!=='')out.push('');out.push('['+lab+(m[2]?' '+m[2].trim():'')+']');continue}
+  out.push(t)}
+ while(out.length&&out[out.length-1]==='')out.pop();
+ return out.join('\n').replace(/\n{3,}/g,'\n\n').replace(/(\[[^\]]+\])\n\n/g,'$1\n')}
+function lxOcrItems(data){const it=[];for(const ln of data.lines||[]){const t=(ln.words||[]).filter(w=>(w.confidence??100)>=10).map(w=>w.text).join(' ').trim();if(t)it.push({s:t,x:ln.bbox.x0,y:ln.bbox.y0,h:ln.bbox.y1-ln.bbox.y0})}return it}
+async function lxRead(file,say){
+ const isPdf=/pdf$/i.test(file.type)||/\.pdf$/i.test(file.name);let pages=[];
+ if(isPdf){say('Opening the PDF…');const doc=await lxPdfDoc(await file.arrayBuffer());
+  for(let p=1;p<=doc.numPages;p++){const pg=await doc.getPage(p),vp=pg.getViewport({scale:1}),tc=await pg.getTextContent();
+   pages.push(tc.items.filter(i=>i.str&&i.str.trim()).map(i=>({s:i.str,x:i.transform[4],y:vp.height-i.transform[5],h:Math.abs(i.transform[3])||10})))}
+  if(pages.flat().map(i=>i.s).join('').replace(/\s/g,'').length<20){pages=[];say('This PDF is pictures of pages, so I’m reading it like a scan…');const w=await lxWorker();
+   try{for(let p=1;p<=doc.numPages;p++){say(`Reading page ${p} of ${doc.numPages}…`);const pg=await doc.getPage(p),vp=pg.getViewport({scale:2.2}),cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;
+    await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;pages.push(lxOcrItems((await w.recognize(cv)).data))}}finally{try{await w.terminate()}catch(e){}}}}
+ else{say('Reading the photo… this takes a few seconds.');const w=await lxWorker();try{pages.push(lxOcrItems((await w.recognize(file)).data))}finally{try{await w.terminate()}catch(e){}}}
+ const txt=lxClean(pages.flatMap((pg,i)=>(i?['']:[]).concat(lxLines(pg))));
+ if(txt.replace(/\s/g,'').length<10)throw new Error('Couldn’t find any words in that file. Try a clearer photo, or type the words in.');
+ return txt}
+const lxTitle=f=>f.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim();
+$('#lyImp').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const say=t=>$('#lyImpMsg').textContent=t;
+ try{let txt=await lxRead(f,say),head='';const m=txt.match(/^([^\[\n][^\n]{0,60})\n\n(?=\[)/);if(m){head=m[1].trim();txt=txt.slice(m[0].length)}say('');lyForm(-1);const t=lxTitle(f);$('#fT').value=head||(/^(img|image|scan|photo|dsc|pxl)[ _\d]/i.test(t)?'':t);$('#fL').value=txt;$('#fMsg').textContent='Read from '+f.name+'. Check the words and fix anything the reader got wrong, then Save.'}
+ catch(err){say(err&&err.message||'Couldn’t read that file.')}});
+$$('.lyFill').forEach(inp=>inp.addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const to=$(inp.dataset.to),msg=$(inp.dataset.msg),say=t=>msg.textContent=t;
+ try{const txt=await lxRead(f,say);to.value=(to.value.trim()?to.value.trim()+'\n\n':'')+txt;say('Done. Check the words and fix anything the reader got wrong.');to.dispatchEvent(new Event('input',{bubbles:true}))}
+ catch(err){say(err&&err.message||'Couldn’t read that file.')}}));
+// Copy one of your own songs as a songs.json entry, to send for the shared library.
+$('#lyLib').onclick=async()=>{const s=cur&&cur.s;if(!s)return;const id=s.title.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+ const entry=JSON.stringify({id,title:s.title,author:s.author||'',key:s.key||'',note:'',lyrics:s.lyrics||''});
+ try{await navigator.clipboard.writeText(entry);$('#lyLibMsg').textContent='Copied as a library entry. Paste it to Claude, or into songs.json, to add it for everyone.'}catch(e){$('#lyLibMsg').textContent='Couldn’t copy here.'}};
 lyRender();
 
 /* ---------- vocal remover ---------- */
@@ -1061,6 +1141,19 @@ $('#updBtn').onclick=async()=>{const b=$('#updBtn'),m=$('#updMsg');if(!navigator
  catch(e){b.disabled=false;m.textContent='Couldn’t check right now. Try again in a moment.'}};
 instUI();
 if('serviceWorker' in navigator&&(location.hostname==='mastersymp.github.io'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+/* ---------- feedback and donation ---------- */
+const DONATE_URL='';// MSP's donation page. Leave empty to hide the donation button.
+if(DONATE_URL){$('#donBox').hidden=false;$('#donBtn').href=DONATE_URL}
+let fbType='Bug';bindSeg('#fbType',fbType,v=>{fbType=v;fbLink()});
+$('#fbNote').textContent=`Feedback goes to ${RQ}.`;
+$('#fbDev').value=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':'';
+ const br=/Edg\//.test(u)?'Edge':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'';return [os,br].filter(Boolean).join(', ')})();
+function fbText(){return `MSP Vocalist feedback\n\nType: ${({Bug:'Something’s wrong',Idea:'An idea',Other:'Something else'})[fbType]}\nDevice: ${$('#fbDev').value}\nApp: ${standalone()?'installed':'in the browser'}\nFrom: ${$('#fbName').value}\n\n${$('#fbMsg').value}`}
+function fbLink(){$('#fbMail').href=`mailto:${RQ}?subject=${encodeURIComponent('MSP Vocalist feedback: '+fbType)}&body=${encodeURIComponent(fbText())}`}
+['#fbMsg','#fbDev','#fbName'].forEach(id=>$(id).addEventListener('input',fbLink));fbLink();
+$('#fbMail').addEventListener('click',e=>{if(!$('#fbMsg').value.trim()){e.preventDefault();$('#fbNote').textContent='Please write your message first.';return}$('#fbNote').textContent=`If no email opened, tap Copy feedback and paste it into an email to ${RQ}.`});
+$('#fbCopy').onclick=async()=>{try{await navigator.clipboard.writeText(`To: ${RQ}\n`+fbText());$('#fbNote').textContent=`Copied. Paste it into an email to ${RQ}.`}catch(e){$('#fbNote').textContent=`Couldn’t copy here. Email your feedback to ${RQ}.`}};
 
 route();
 }

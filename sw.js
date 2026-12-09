@@ -1,5 +1,5 @@
 // MSP Vocalist offline cache. Bump VERSION whenever you push a new index.html.
-const VERSION = 'vocalist-v2';
+const VERSION = 'vocalist-v3';
 const CORE = ['./', 'index.html', 'songs.json', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png', 'icons/icon-maskable-512.png', 'brand/msp-logo.png'];
 
 self.addEventListener('install', e => {
@@ -21,6 +21,11 @@ self.addEventListener('fetch', e => {
   // AI vocal remover engine (shared with MSP Musician): served from the copy the Vocal Remover tab saved.
   if (url.pathname.includes('/msp-musician/stems/')) {
     e.respondWith(caches.match(req, { ignoreSearch: true }).then(r => r || fetch(req)));
+    return;
+  }
+  // PDF and scan readers for lyric import (shared with MSP Musician): saved after first use.
+  if (url.pathname.startsWith('/msp-musician/lib/') || url.pathname.startsWith('/msp-musician/ocr/')) {
+    e.respondWith(cacheFirst(req));
     return;
   }
   if (!url.pathname.startsWith('/msp-vocalist/')) return;
