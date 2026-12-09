@@ -11,7 +11,7 @@ A phone-first web app that helps vocalists in ministry train and practice.
 - **Find the harmony** – sing a part over a melody and chord progression, including choir parts (S, A, T, Bar, B) in several styles.
 - **Find my range** – check your range and see your likely voice type; the result sets your voice everywhere.
 - **Voice picker** – choose Soprano, Mezzo-soprano, Alto, Tenor, Baritone or Bass at the top; all exercises use it.
-- **Lyrics** – words-only song library, plus your own songs saved on your phone.
+- **Lyrics** – words-only song library, your own songs, set lists with a key per song, and lyric import from PDF or photo.
 - **Vocal remover** – makes a clean backing track (and optionally the vocal on its own) with an AI model that runs on the device. Save the result as an MP3.
 
 - **Guide** – a friendly how-to for every tab, in its own tab (new users are offered it on first open).

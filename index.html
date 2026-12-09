@@ -111,6 +111,7 @@ textarea.inp{line-height:1.5;font-family:inherit}
 .h2{font:800 24px/1.2 Figtree,system-ui,sans-serif;margin:12px 0 4px}
 .song{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:12px 2px;min-height:56px;cursor:pointer}
 .song b{display:block;font-size:17px}.song span{font-size:14px;color:var(--mute)}
+.setrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;border-bottom:1px solid var(--line);padding:8px 0}.setrow .n{width:22px;color:var(--mute);font-weight:700;text-align:right;flex:none}.setrow .t{flex:1 1 calc(100% - 30px);min-width:0}.setrow select{margin-left:28px}.setrow .t b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.setrow select{min-height:40px;font-size:14px;padding:0 6px;max-width:96px}.setrow .ib{min-height:40px;min-width:36px;padding:0 8px;border-radius:10px}
 .grp{font-size:13px;color:var(--mute);font-weight:700;margin:18px 0 0}
 .lyr{font-size:var(--ls,22px);line-height:1.45}
 .lyr h3{font:700 13px Figtree,sans-serif;color:var(--wine2);margin:1.2em 0 .3em;letter-spacing:.02em}
@@ -253,6 +254,7 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
   <ul>
    <li>Search the library, then tap a song. Use <b>A−</b> and <b>A+</b> to change the text size, and <b>Drone in this key</b> to sing over a pad.</li>
    <li><b>Add my own song</b> saves a song on this phone only. Put section names in square brackets, like [Verse 1] or [Chorus].</li>
+   <li><b>Set lists:</b> tap <b>Set lists</b>, then <b>New set list</b>. Name it (for example "Sunday 14 December"), tap <b>Add songs</b>, and pick the key for each song in that set. Use the arrows to change the order. On the day, tap <b>Start the set</b> and use <b>Next</b> and <b>Previous</b> to move through the songs. <b>Drone in this key</b> uses the set list's key.</li>
    <li><b>Import PDF or photo</b> reads the words from a lyric sheet (a PDF, a scan, or a photo you take) and opens them as a new song for you to check and save. Chords are left out.</li>
    <li><b>Request a song</b> asks for one to be added to the library for everyone. You can type or paste the lyrics, or fill them from a PDF or photo. Only request songs your church is allowed to use.</li>
   </ul>
@@ -354,14 +356,36 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
 <section data-view="lyrics">
  <div id="lyList">
   <h1>Lyrics</h1>
-  <p class="lede">Words only, big and easy to read on stage. Add your own songs, or ask for one to be added for everyone.</p>
+  <p class="lede">Words only, big and easy to read on stage. Add your own songs, build set lists, or ask for a song to be added for everyone.</p>
+  <div class="seg" id="lyMode" style="margin-bottom:12px"><button data-v="songs">Songs</button><button data-v="sets">Set lists</button></div>
+  <div id="lySetsPane" hidden>
+   <div class="row" style="margin:0 0 4px"><button class="btn main" id="setNew">New set list</button></div>
+   <div id="setItems"></div>
+   <p class="note">Set lists are saved on this device.</p>
+  </div>
+  <div id="lySongsPane">
   <input id="lySearch" type="search" placeholder="Search songs or words" aria-label="Search songs" class="inp">
   <div class="row" style="margin:10px 0 4px"><button class="btn main" id="lyAdd">Add my own song</button><button class="btn" id="lyReq">Request a song</button><label class="btn" style="cursor:pointer">Import PDF or photo<input type="file" id="lyImp" accept="application/pdf,image/*" hidden></label></div>
   <p class="note" id="lyImpMsg"></p>
   <div id="lyItems"></div>
+  </div>
+ </div>
+ <div id="lySet" hidden>
+  <button class="btn" id="setBack" style="margin-bottom:10px">← Set lists</button>
+  <label class="l" for="setName">Set list name</label><input id="setName" class="inp" placeholder="For example: Sunday 14 December">
+  <div class="row" style="margin:12px 0"><button class="btn main" id="setStart">Start the set</button><button class="btn" id="setAdd">Add songs</button></div>
+  <div id="setSongs"></div>
+  <div class="card" id="setPick" hidden>
+   <h2 class="h2">Add songs</h2>
+   <input id="setSearch" type="search" placeholder="Search songs" aria-label="Search songs to add" class="inp">
+   <div id="setPickList"></div>
+   <div class="row" style="margin-top:10px"><button class="btn main" id="setPickDone">Done</button></div>
+  </div>
+  <div class="row" style="margin-top:18px"><button class="btn" id="setDel">Delete set list</button></div>
  </div>
  <div id="lySong" hidden>
   <button class="btn" id="lyBack" style="margin-bottom:10px">← All songs</button>
+  <div class="row" id="setNav" hidden style="justify-content:space-between;margin:0 0 8px"><button class="btn" id="setPrev">← Previous</button><span class="note" id="setPos"></span><button class="btn main" id="setNext">Next →</button></div>
   <h1 id="lyTitle"></h1>
   <p class="lede" id="lyMeta"></p>
   <div class="row" style="margin-bottom:6px"><button class="btn" id="lySmall" aria-label="Smaller text">A−</button><button class="btn" id="lyBig" aria-label="Bigger text">A+</button><button class="btn" id="lyDrone">Drone in this key</button><button class="btn" id="lyEdit" hidden>Edit</button><button class="btn" id="lyDel" hidden>Delete</button><button class="btn" id="lyLib" hidden>Copy for library</button></div>
@@ -935,27 +959,28 @@ const KEYOPTS=['','C','C♯/D♭','D','E♭','E','F','F♯/G♭','G','A♭','A',
 ['#fK','#rK'].forEach(id=>$(id).innerHTML=KEYOPTS.map(k=>`<option value="${esc(k)}">${k||'Not sure'}</option>`).join(''));
 let lib=[],mine=store.get('mysongs',[]),cur=null,lsz=+store.get('lysize',22);
 fetch('songs.json').then(r=>r.json()).then(d=>{lib=Array.isArray(d)?d:[];lyRender()}).catch(()=>{lyRender()});
-function lyShow(which){$('#lyList').hidden=which!=='list';$('#lySong').hidden=which!=='song';$('#lyForm').hidden=which!=='form';$('#rqForm').hidden=which!=='req';scrollTo(0,0)}
+function lyShow(which){$('#lySet').hidden=which!=='set';$('#lyList').hidden=which!=='list';$('#lySong').hidden=which!=='song';$('#lyForm').hidden=which!=='form';$('#rqForm').hidden=which!=='req';scrollTo(0,0)}
 function lyRender(){
  const q=$('#lySearch').value.trim().toLowerCase(),f=s=>!q||(s.title+' '+(s.author||'')+' '+(s.lyrics||'')).toLowerCase().includes(q);
  const item=(s,i,own)=>`<button class="song" data-i="${i}" data-own="${own?1:0}"><b>${esc(s.title)}</b><span>${esc(s.author||'')}${s.key?' · Key of '+esc(s.key):''}</span></button>`;
  const a=lib.map((s,i)=>f(s)?item(s,i,0):'').join(''),b=mine.map((s,i)=>f(s)?item(s,i,1):'').join('');
  $('#lyItems').innerHTML=`<p class="grp">Library</p>${a||'<p class="note">'+(lib.length?'No matches.':'The library is loading or empty.')+'</p>'}<p class="grp">My songs</p>${b||'<p class="note">'+(mine.length?'No matches.':'Songs you add will show here.')+'</p>'}`;
 }
-function lyOpen(s,own,i){
- cur={s,own,i};$('#lyTitle').textContent=s.title;$('#lyMeta').textContent=[s.author,s.key&&'Key of '+s.key,s.note].filter(Boolean).join(' · ');
+function lyOpen(s,own,i,o={}){
+ const key=o.key??s.key;cur={s,own,i,key,set:o.set||null};$('#lyTitle').textContent=s.title;$('#lyMeta').textContent=[s.author,key&&'Key of '+key+(o.set&&key!==s.key?' (set list key)':''),o.set?'':s.note].filter(Boolean).join(' · ');
+ $('#setNav').hidden=!o.set;$('#lyBack').textContent=o.set?'← Set list':'← All songs';if(o.set){const st=sets.find(x=>x.id===o.set.id);$('#setPos').textContent=`${o.set.pos+1} of ${st.items.length}`;$('#setPrev').disabled=o.set.pos===0;$('#setNext').disabled=o.set.pos>=st.items.length-1}
  const parts=String(s.lyrics||'').split(/\n(?=\s*\[)/);
  $('#lyText').innerHTML=parts.map(p=>{const m=p.match(/^\s*\[([^\]]+)\]\s*\n?([\s\S]*)$/);const lab=m?m[1]:'',body=(m?m[2]:p).trim();
   return (lab?`<h3>${esc(lab)}</h3>`:'')+`<p class="${/chorus|refrain/i.test(lab)?'ch':''}">${esc(body)}</p>`}).join('');
- $('#lyText').style.setProperty('--ls',lsz+'px');$('#lyEdit').hidden=$('#lyDel').hidden=$('#lyLib').hidden=!own;$('#lyLibMsg').textContent='';$('#lyDrone').hidden=!s.key;
+ $('#lyText').style.setProperty('--ls',lsz+'px');$('#lyEdit').hidden=$('#lyDel').hidden=$('#lyLib').hidden=!own;$('#lyLibMsg').textContent='';$('#lyDrone').hidden=!key;
  lyShow('song');
 }
 $('#lyItems').addEventListener('click',e=>{const b=e.target.closest('.song');if(!b)return;const own=b.dataset.own==='1',i=+b.dataset.i;lyOpen(own?mine[i]:lib[i],own,i)});
 $('#lySearch').addEventListener('input',lyRender);
-$('#lyBack').onclick=()=>{lyRender();lyShow('list')};
+$('#lyBack').onclick=()=>{if(cur&&cur.set){setEdit(cur.set.id);return}lyRender();lyShow('list')};
 const setSz=d=>{lsz=Math.max(16,Math.min(40,lsz+d));store.set('lysize',lsz);$('#lyText').style.setProperty('--ls',lsz+'px')};
 $('#lySmall').onclick=()=>setSz(-2);$('#lyBig').onclick=()=>setSz(2);
-$('#lyDrone').onclick=()=>{const k=cur.s.key||'',minor=/m$/.test(k),root=k.replace(/m$/,'').split('/')[0];
+$('#lyDrone').onclick=()=>{const k=(cur.key||'').split('/')[0],minor=/m$/.test(k),root=k.replace(/m$/,'');
  const pc=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'].indexOf(root),alt={'D♭':1,'D♯':3,'G♭':6,'G♯':8,'A♯':10}[root];const p=pc>=0?pc:alt;if(p==null)return;
  dr.i=FIF.indexOf(p);dr.mode=minor?'min':'maj';seg('#dMode',dr.mode);store.set('dkey',dr.i);store.set('dmode',dr.mode);padStart();$('#lyDrone').textContent='Drone playing';setTimeout(()=>$('#lyDrone').textContent='Drone in this key',2000)};
 let editing=-1;
@@ -976,6 +1001,47 @@ $('#rMail').addEventListener('click',e=>{if(!$('#rT').value.trim()||!$('#rA').va
  $('#rMsg').textContent=`If no email opened, or the lyrics got cut off, tap Copy request and paste it into an email to ${RQ}.`});
 $('#rCopy').onclick=async()=>{try{await navigator.clipboard.writeText(`To: ${RQ}\n`+rqText());$('#rMsg').textContent=`Copied. Paste it into an email to ${RQ}.`}catch(e){$('#rMsg').textContent=`Couldn't copy here. Email the details to ${RQ}.`}};
 $('#rqForm').addEventListener('submit',e=>e.preventDefault());
+
+/* ---------- set lists (saved on this device) ---------- */
+let sets=store.get('sets',[]),setCur=null;
+const setSave=()=>store.set('sets',sets);
+// A set item points at a library song by id, or one of my songs by title.
+function setSong(it){if(it.src==='lib'){const i=lib.findIndex(x=>x.id===it.id);return i<0?null:{s:lib[i],own:false,i}}const i=mine.findIndex(x=>x.title===it.title);return i<0?null:{s:mine[i],own:true,i}}
+function setRenderList(){$('#setItems').innerHTML=sets.length?sets.map((st,i)=>`<button class="song" data-si="${i}"><b>${esc(st.name||'Untitled set list')}</b><span>${st.items.length} song${st.items.length===1?'':'s'}</span></button>`).join(''):'<p class="note">No set lists yet. Tap New set list to make one.</p>'}
+function setEdit(id){setCur=sets.find(x=>x.id===id);if(!setCur)return;$('#setName').value=setCur.name;$('#setPick').hidden=true;setRenderSongs();lyShow('set')}
+function setRenderSongs(){const st=setCur;
+ $('#setSongs').innerHTML=st.items.length?st.items.map((it,k)=>{const r=setSong(it),t=r?r.s.title:(it.title||'Missing song');
+  return `<div class="setrow" data-k="${k}"><span class="n">${k+1}</span><div class="t"><b>${esc(t)}</b><span class="note">${r?esc(r.s.author||''):'This song was removed'}</span></div>`+
+   `<select data-key aria-label="Key for ${esc(t)}">${KEYOPTS.map(o=>`<option value="${esc(o)}"${o===(it.key||'')?' selected':''}>${o||'Key?'}</option>`).join('')}</select>`+
+   `<button class="btn ib" data-mv="-1" aria-label="Move up"${k?'':' disabled'}>↑</button><button class="btn ib" data-mv="1" aria-label="Move down"${k<st.items.length-1?'':' disabled'}>↓</button><button class="btn ib" data-rm aria-label="Remove from set">✕</button></div>`}).join('')
+  :'<p class="note">No songs yet. Tap Add songs.</p>';
+ $('#setStart').disabled=!st.items.some(it=>setSong(it))}
+function setPickRender(){const q=$('#setSearch').value.trim().toLowerCase(),f=s=>!q||(s.title+' '+(s.author||'')).toLowerCase().includes(q);
+ const row=(s,src,i)=>`<button class="song" data-src="${src}" data-i="${i}"><b>${esc(s.title)}</b><span>${esc(s.author||'')}${s.key?' · Key of '+esc(s.key):''}</span></button>`;
+ $('#setPickList').innerHTML=`<p class="grp">Library</p>`+(lib.map((s,i)=>f(s)?row(s,'lib',i):'').join('')||'<p class="note">No matches.</p>')+`<p class="grp">My songs</p>`+(mine.map((s,i)=>f(s)?row(s,'own',i):'').join('')||'<p class="note">'+(mine.length?'No matches.':'Songs you add will show here.')+'</p>')}
+bindSeg('#lyMode','songs',v=>{$('#lySongsPane').hidden=v!=='songs';$('#lySetsPane').hidden=v!=='sets';if(v==='sets')setRenderList()});
+$('#setNew').onclick=()=>{const st={id:'s'+Date.now().toString(36),name:'',items:[]};sets.unshift(st);setSave();setEdit(st.id);$('#setName').focus()};
+$('#setItems').addEventListener('click',e=>{const b=e.target.closest('[data-si]');if(b)setEdit(sets[+b.dataset.si].id)});
+$('#setName').addEventListener('input',()=>{setCur.name=$('#setName').value;setSave()});
+$('#setBack').onclick=()=>{setRenderList();lyShow('list')};
+$('#setAdd').onclick=()=>{$('#setSearch').value='';setPickRender();$('#setPick').hidden=false;$('#setPick').scrollIntoView({block:'start',behavior:'smooth'})};
+$('#setPickDone').onclick=()=>{$('#setPick').hidden=true};
+$('#setSearch').addEventListener('input',setPickRender);
+$('#setPickList').addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(!b)return;const own=b.dataset.src==='own',s=own?mine[+b.dataset.i]:lib[+b.dataset.i];
+ setCur.items.push(own?{src:'own',title:s.title,key:s.key||''}:{src:'lib',id:s.id,title:s.title,key:s.key||''});setSave();setRenderSongs();
+ b.querySelector('span').textContent='Added ✓ (tap to add again)'});
+$('#setSongs').addEventListener('change',e=>{const sel=e.target.closest('[data-key]');if(!sel)return;setCur.items[+sel.closest('.setrow').dataset.k].key=sel.value;setSave()});
+$('#setSongs').addEventListener('click',e=>{const row=e.target.closest('.setrow');if(!row)return;const k=+row.dataset.k,it=setCur.items;
+ const mv=e.target.closest('[data-mv]');if(mv){const j=k+ +mv.dataset.mv;if(j<0||j>=it.length)return;[it[k],it[j]]=[it[j],it[k]];setSave();setRenderSongs();return}
+ if(e.target.closest('[data-rm]')){it.splice(k,1);setSave();setRenderSongs();return}
+ if(e.target.closest('.t'))setGo(k)});
+function setGo(pos){const it=setCur.items[pos];if(!it)return;const r=setSong(it);if(!r){$('#setPos').textContent='';return pos<setCur.items.length-1?setGo(pos+1):null}
+ if(pad)padStop();lyOpen(r.s,r.own,r.i,{key:it.key,set:{id:setCur.id,pos}})}
+$('#setStart').onclick=()=>{const k=setCur.items.findIndex(it=>setSong(it));if(k>=0)setGo(k)};
+$('#setPrev').onclick=()=>{if(!cur||!cur.set)return;let p=cur.set.pos-1;while(p>=0&&!setSong(setCur.items[p]))p--;if(p>=0)setGo(p)};
+$('#setNext').onclick=()=>{if(!cur||!cur.set)return;let p=cur.set.pos+1;while(p<setCur.items.length&&!setSong(setCur.items[p]))p++;if(p<setCur.items.length)setGo(p)};
+let setDelArm=0;$('#setDel').onclick=()=>{if(Date.now()-setDelArm>3000){setDelArm=Date.now();$('#setDel').textContent='Tap again to delete';setTimeout(()=>$('#setDel').textContent='Delete set list',3000);return}
+ sets=sets.filter(x=>x!==setCur);setSave();$('#setDel').textContent='Delete set list';setRenderList();lyShow('list')};
 
 /* ---------- import lyrics from PDF or photo (reuses MSP Musician's PDF reader and scan reader, same site) ---------- */
 const MUS='/msp-musician/',LXC={pdf:'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/',tess:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/',core:'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1'};
