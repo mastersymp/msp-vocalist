@@ -42,7 +42,7 @@ header{position:sticky;top:0;z-index:5;background:var(--brand);color:var(--ink);
 .seg{display:inline-flex;border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
 .seg button{border:0;background:none;color:var(--mute);border-radius:7px;padding:8px 13px;min-height:40px;cursor:pointer;font-weight:600;font-size:14px}
 .seg button[aria-pressed=true]{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px #0002}
-header{column-gap:8px}.vpick{display:flex;flex-direction:column;align-items:flex-end;gap:2px;max-width:58vw}.vpick span{font-size:11px;font-weight:600;color:var(--mute);line-height:1.15;text-align:right}#vox{min-height:40px;border-radius:9px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-weight:700;font-size:14px;padding:0 10px}header .seg button{padding:7px 9px;font-size:13px}
+header{column-gap:8px}.hicon{flex:none;width:38px;height:38px;border-radius:9px;border:1px solid var(--line);background:var(--paper);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}.hicon svg{width:20px;height:20px}.hicon.spin svg{animation:hspin 1s linear infinite}@keyframes hspin{to{transform:rotate(360deg)}}#hToast{position:fixed;left:50%;transform:translateX(-50%);top:calc(84px + env(safe-area-inset-top));z-index:9;background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:10px;font-size:14px;font-weight:600;max-width:90vw;box-shadow:0 4px 14px rgba(0,0,0,.25)}.vpick{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:0 1 auto;min-width:0;max-width:calc(100vw - 190px)}#vox{max-width:100%}.vpick span{font-size:11px;font-weight:600;color:var(--mute);line-height:1.15;text-align:right}#vox{min-height:40px;border-radius:9px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-weight:700;font-size:14px;padding:0 10px}header .seg button{padding:7px 9px;font-size:13px}
 .gd .gtoc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;padding:0;list-style:none}.gd .gtoc li{margin:0}.gtoc a{display:inline-flex;align-items:center;min-height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:inherit;text-decoration:none;font-weight:600;font-size:14px}
 .gd .card{scroll-margin-top:84px}
 .gd h2{font:800 21px/1.2 Figtree,system-ui,sans-serif;margin:22px 0 4px}.gd ul,.gd ol{padding-left:20px;margin:6px 0}.gd li{margin:6px 0}.gd .go{margin-top:6px}
@@ -124,7 +124,9 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
  <div class="brand" role="img" aria-label="MSP Vocalist"><img class="mlogo" src="brand/msp-logo.png" alt="" width="54" height="34"><i class="lrule"></i><span class="mword" aria-hidden="true">VOCALIST</span></div>
  <label class="vpick" for="vox"><span>My voice: sets the notes in every exercise</span><select id="vox"><option value="S">Soprano</option><option value="Mz">Mezzo-soprano</option><option value="A">Alto</option><option value="T">Tenor</option><option value="Bar">Baritone</option><option value="B">Bass</option><option value="?">Not sure? (Range test)</option></select></label>
  <button id="chip" title="Stop the drone">Drone</button>
+ <button id="hdrApp" class="hicon" hidden></button>
 </header>
+<div id="hToast" role="status" hidden></div>
 <main>
 <div class="card" id="hello" hidden style="margin-top:12px"><p style="margin:12px 0 8px"><b>Welcome to MSP Vocalist!</b> New here? The quick guide shows what each tab does and how to get the most from it.</p><div class="row"><a class="btn main" href="#guide" id="helloGo">Show me how</a><a class="btn" href="#guide" id="helloInst" hidden>Install the app</a><button class="btn" id="helloX">Got it</button></div></div>
 <section data-view="intervals">
@@ -221,7 +223,7 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
    <li><b>Android (Chrome):</b> tap the <b>Install</b> button above if you see it, or tap the <b>⋮</b> menu, then <b>Install app</b> or <b>Add to Home screen</b>.</li>
    <li><b>Computer (Chrome or Edge):</b> click the <b>Install</b> button above, or the install icon at the right end of the address bar.</li>
   </ul>
-  <p>Open the app once while you're online after installing, so it can save itself for offline use. From then on, open it from the home-screen icon. Once installed, this spot shows a <b>Check for updates</b> button to get the newest version right away.</p>
+  <p>Open the app once while you're online after installing, so it can save itself for offline use. From then on, open it from the home-screen icon. You can also use the button at the top right: it installs the app, and once installed it becomes a refresh button that checks for updates.</p>
   <p class="note">The Vocal Remover's AI engine is a separate one-time download from inside that tab. Once downloaded, it works offline too.</p>
  </div>
  <div class="card" id="g-drone">
@@ -1126,20 +1128,31 @@ const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator
 const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 let instEvt=null;
 function instUI(){const st=$('#instState');
- if(standalone()){st.hidden=false;st.innerHTML='<b>Installed.</b> You’re using the installed app, so it works offline. It updates itself when you’re online; tap below to get the newest version now.';$('#instRow').hidden=true;$('#updRow').hidden=false;$('#helloInst').hidden=true;return}
+ if(standalone()){st.hidden=false;st.innerHTML='<b>Installed.</b> You’re using the installed app, so it works offline. It updates itself when you’re online; tap below, or the refresh button at the top, to get the newest version now.';$('#instRow').hidden=true;$('#updRow').hidden=false;$('#helloInst').hidden=true;return}
  $('#instRow').hidden=!instEvt;$('#helloInst').hidden=!(instEvt||isIOS);
  st.hidden=!isIOS;if(isIOS)st.innerHTML='<b>On this iPhone or iPad:</b> use Safari’s Share button, then Add to Home Screen (steps below).'}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;instUI()});
 addEventListener('appinstalled',()=>{instEvt=null;instUI()});
 $('#instBtn').onclick=async()=>{if(!instEvt)return;instEvt.prompt();try{await instEvt.userChoice}catch(e){}instEvt=null;instUI()};
 $('#helloInst').addEventListener('click',e=>{e.preventDefault();store.set('helloSeen',true);$('#hello').hidden=true;location.hash='guide';setTimeout(()=>{const t=$('#g-install');if(t)t.scrollIntoView({block:'start'})},60)});
-$('#updBtn').onclick=async()=>{const b=$('#updBtn'),m=$('#updMsg');if(!navigator.onLine){m.textContent='You’re offline. Connect to the internet and try again.';return}
- b.disabled=true;m.textContent='Checking…';
+async function doUpdate(say,done){if(!navigator.onLine){say('You’re offline. Connect to the internet and try again.');done();return}
+ say('Checking for updates…');
  try{const reg='serviceWorker' in navigator&&await navigator.serviceWorker.getRegistration();
   if(reg){await reg.update();const nw=reg.installing||reg.waiting;if(nw)await new Promise(r=>{if(nw.state==='activated')return r();nw.addEventListener('statechange',()=>{if(nw.state==='activated')r()});setTimeout(r,8000)})}
   const keys=await caches.keys();for(const k of keys)if(k.startsWith('vocalist-')){const c=await caches.open(k);for(const u of ['index.html','./','songs.json'])await c.delete(u)}
-  m.textContent='Updating…';setTimeout(()=>location.reload(),300)}
- catch(e){b.disabled=false;m.textContent='Couldn’t check right now. Try again in a moment.'}};
+  say('Updating…');setTimeout(()=>location.reload(),300)}
+ catch(e){say('Couldn’t check right now. Try again in a moment.');done()}}
+$('#updBtn').onclick=()=>{const b=$('#updBtn');b.disabled=true;doUpdate(t=>$('#updMsg').textContent=t,()=>b.disabled=false)};
+let hTT=0;function hToast(t,ms=3500){const el=$('#hToast');el.textContent=t;el.hidden=false;clearTimeout(hTT);hTT=setTimeout(()=>el.hidden=true,ms)}
+const IC_INST='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>';
+const IC_UPD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>';
+function hdrApp(){const b=$('#hdrApp'),inst=standalone();b.hidden=false;b.innerHTML=inst?IC_UPD:IC_INST;
+ const lab=inst?'Check for updates':'Install the app';b.title=lab;b.setAttribute('aria-label',lab)}
+$('#hdrApp').onclick=async()=>{const b=$('#hdrApp');
+ if(standalone()){if(b.classList.contains('spin'))return;b.classList.add('spin');doUpdate(t=>hToast(t),()=>b.classList.remove('spin'));return}
+ if(instEvt){instEvt.prompt();try{await instEvt.userChoice}catch(e){}instEvt=null;instUI();hdrApp();return}
+ location.hash='guide';setTimeout(()=>{const t=$('#g-install');if(t)t.scrollIntoView({block:'start'})},60)};
+addEventListener('appinstalled',hdrApp);hdrApp();
 instUI();
 if('serviceWorker' in navigator&&(location.hostname==='mastersymp.github.io'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 
