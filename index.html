@@ -155,7 +155,6 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
   <div class="row" id="hSelf" style="margin-top:12px" hidden><span class="sub">How did it go?</span><button class="btn main" data-r="1">Nailed it</button><button class="btn" data-r="0">Need more work</button></div>
  </div>
  <div class="card">
-  <span class="l">Version</span><div class="seg" id="hVer"><button data-v="new">New</button><button data-v="old">Old (to compare)</button></div>
   <label class="l" for="hEx">Chord progression</label><select id="hEx"></select>
   <span class="l">How to harmonize</span><div class="seg" id="hStyle"><button data-v="int">By interval</button><button data-v="choir">Choir parts</button></div>
   <div id="hIntBox"><span class="l">Your part</span><div class="seg" id="hPartSel"><button data-v="3a">3rd above</button><button data-v="5a">5th above</button><button data-v="6b">6th below</button><button data-v="hi">High (follows chord)</button><button data-v="lo">Low (follows chord)</button></div></div>
@@ -176,7 +175,7 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
   <p class="score" style="margin-top:14px"><span><b id="hGood">0</b>nailed</span><span><b id="hTries">0</b>tried</span></p>
  </div>
  <p class="note">Tip: start the drone pad in the same key for a bed of sound underneath.</p>
- <p class="guess">Guess: the melodies are short worship-style lines I wrote (not real songs), two for each progression, ending back home on the 1 chord. Where a 3rd, 5th or 6th would clash with the chord, the new version moves that note onto the chord and circles it. Your part keeps to your range, using your Range result if you have one. Choir parts stay in each voice’s range with the bass on the root, and you can pick from five harmony styles. Switch to Old to compare.</p>
+ <p class="guess">Guess: the melodies are short worship-style lines I wrote (not real songs), two for each progression, ending back home on the 1 chord. Where a 3rd, 5th or 6th would clash with the chord, the app moves that note onto the chord and circles it. Your part keeps to your range, using your Range result if you have one. Choir parts stay in each voice’s range with the bass on the root, and you can pick from five harmony styles.</p>
 </section>
 
 <section data-view="drone">
@@ -412,7 +411,7 @@ const VN={S:'Soprano',A:'Alto',T:'Tenor',Bar:'Baritone',B:'Bass'},SETS={3:['S','
 const pick=(v,ok,d)=>ok.includes(v)?v:d;
 const hs={ex:1,style:pick(store.get('hstyle','int'),['int','choir'],'int'),part:pick(store.get('hpart2','3a'),Object.keys(PARTN),'3a'),
  n:pick(String(store.get('hn','4')),['3','4','5'],'4'),mv:store.get('hmv','S'),you:store.get('hyou','A'),
- key:+store.get('hkey',7),tempo:'84',chords:true,ver:'new',var:0,cs:pick(store.get('hcs','follow'),['follow','team','hymn','anchor','counter'],'follow'),startNote:true,loop:false,mel:null,prog:null,step:0,revealed:false,good:0,tries:0};
+ key:+store.get('hkey',7),tempo:'84',chords:true,var:0,cs:pick(store.get('hcs','follow'),['follow','team','hymn','anchor','counter'],'follow'),startNote:true,loop:false,mel:null,prog:null,step:0,revealed:false,good:0,tries:0};
 $('#hEx').innerHTML=PROG.map((p,i)=>`<option value="${i}">${p.n}</option>`).join('');$('#hEx').value=hs.ex;
 $('#hKey').innerHTML=KEYS.map((k,i)=>`<option value="${i}">${k} major</option>`).join('');$('#hKey').value=hs.key;
 const choir=()=>hs.style==='choir';
@@ -431,7 +430,7 @@ const MELS={
 };
 function hGen(){
  const ex=PROG[hs.ex];let ch=ex.c;
- if(!ex.held&&hs.ver==='new'){const bars=MELS[hs.ex][hs.var%2],c2=[...ex.c,1],mel=[];let b=0;
+ if(!ex.held){const bars=MELS[hs.ex][hs.var%2],c2=[...ex.c,1],mel=[];let b=0;
   bars.forEach((bar,i)=>bar.forEach(([d,len])=>{mel.push({b,len,d,r:c2[i]});b+=len}));hs.prog=c2;hs.mel=mel;return}
  if(ex.held){ch=[];let p=0;for(let i=0;i<3;i++){let r;do{r=[1,4,5,6,2][rnd(0,4)]}while(r===p);p=r;ch.push(r)}}
  const RH=ex.held?[[4]]:[[2,2],[1,1,2],[3,1],[4],[2,1,1],[1,1,1,1]];
@@ -445,13 +444,12 @@ function hGen(){
  hs.prog=ch;hs.mel=mel;
 }
 function bendDeg(n,off){
- const raw=n.d+off;if(hs.ver==='old'||!isCT(n.r,n.d)||isCT(n.r,raw))return {hd:raw,bent:false};
+ const raw=n.d+off;if(!isCT(n.r,n.d)||isCT(n.r,raw))return {hd:raw,bent:false};
  const dir=Math.sign(off),c=[raw-1,raw+1].filter(x=>isCT(n.r,x)&&(x-n.d)*dir>=2);
  return c.length?{hd:c[0],bent:true}:{hd:raw,bent:false};
 }
 function partDeg(n){return OFF[hs.part]!=null?bendDeg(n,OFF[hs.part]):{hd:harm(n.r,n.d,hs.part==='hi'?1:-1),bent:false}}
 function intTonic(){
- if(hs.ver==='old'){const base=vox==='hi'?55:43;return base+((hs.key-base%12)+12)%12}
  const sv=store.get('range',null),[lo,hi]=sv&&sv.phase==='done'?[sv.cl,sv.ch]:(vox==='hi'?[55,74]:[45,64]),dg=hs.mel.map(n=>[n.d,partDeg(n).hd]);
  let best=48,bs=-1e9;
  for(let t=33;t<=75;t++){if(((t-hs.key)%12+12)%12)continue;const H=dg.map(x=>dm(t,x[1])),M=dg.map(x=>dm(t,x[0]));
@@ -551,7 +549,6 @@ function hLines(){
 }
 function click(t,acc){const g=ac.createGain();g.gain.setValueAtTime(.22,t);g.gain.exponentialRampToValueAtTime(.001,t+.07);g.connect(bus);osc('sine',acc?1900:1400,t,t+.08,g,1)}
 function sing(m,t,d,v,role){
- if(hs.ver==='old'){voice(m,t,d,v,role==='you'?7:role==='mel'?4:role==='chord'?2.5:3.5);return}
  if(role==='chord'){voice(m,t,d,v*.8,2);return}
  ooh(m,t,d,v*1.3,role==='mel'?-.3:role==='you'?.3:0,role==='you');
 }
@@ -569,7 +566,7 @@ let play=null,raf=0,geo={W:300,T:1};
 function firstNote(t){const m=hLines().you[0].m,bd=60/+hs.tempo;piano(m,t,bd*2.5,.25);sing(m,t,bd*2,.16,'you')}
 function hPlay(kind){
  const a=audio();hush();const L=hLines(),bd=60/+hs.tempo;let t0=a.currentTime+.08;
- if(hs.ver==='new'&&hs.startNote&&kind==='sing'){firstNote(t0);t0+=bd*3}
+ if(hs.startNote&&kind==='sing'){firstNote(t0);t0+=bd*3}
  for(let i=0;i<4;i++)click(t0+i*bd,i===0);
  const s=t0+bd*4;schedulePass(kind,s,L);
  play={s,bd,total:L.total,kind,L,loop:hs.loop,queued:false};cancelAnimationFrame(raf);tick();
@@ -618,8 +615,7 @@ function hRender(){
  $('#hSing').textContent=c?'2. Sing with the others':'2. Sing with it';$('#hChk').textContent=c?'3. Check: all parts':'3. Check: both parts';
  ['#hMel','#hSing','#hChk'].forEach((id,i)=>$(id).classList.toggle('main',i===st));
  $('#hPart').hidden=!hs.revealed;$('#hSelf').hidden=!hs.revealed;
- $('#hLeg').innerHTML=c?`<span><i style="background:#fff"></i>Melody (${VN[hs.mv]})</span><span><i style="background:rgba(255,255,255,.3)"></i>Other parts</span><span><i style="background:#f2b233"></i>You (${VN[hs.you]}), shown after you check</span>`:`<span><i style="background:#fff"></i>Melody</span><span><i style="background:#f2b233"></i>Your part (shown after you check)</span>`+(hs.ver==='new'&&OFF[hs.part]!=null?`<span><i style="background:none;border:1.5px solid currentColor;border-radius:50%"></i>Moved to fit the chord</span>`:'');
- $('#hFirst').hidden=hs.ver==='old';
+ $('#hLeg').innerHTML=c?`<span><i style="background:#fff"></i>Melody (${VN[hs.mv]})</span><span><i style="background:rgba(255,255,255,.3)"></i>Other parts</span><span><i style="background:#f2b233"></i>You (${VN[hs.you]}), shown after you check</span>`:`<span><i style="background:#fff"></i>Melody</span><span><i style="background:#f2b233"></i>Your part (shown after you check)</span>`+(OFF[hs.part]!=null?`<span><i style="background:none;border:1.5px solid currentColor;border-radius:50%"></i>Moved to fit the chord</span>`:'');
  $('#hGood').textContent=hs.good;$('#hTries').textContent=hs.tries;
  hDraw();
 }
@@ -634,7 +630,6 @@ $('#hNew').onclick=()=>{hush();hs.var++;hGen();hReset()};
 $('#hFirst').onclick=()=>{const a=audio();hush();firstNote(a.currentTime+.05)};
 $('#hStart').onchange=e=>{hs.startNote=e.target.checked};
 $('#hLoop').onchange=e=>{hs.loop=e.target.checked;if(play)play.loop=hs.loop};
-bindSeg('#hVer',hs.ver,v=>{hs.ver=v;hs.var=0;hGen();hush();hReset()});
 $('#hSelf').addEventListener('click',e=>{const r=e.target.closest('[data-r]');if(!r)return;hs.tries++;hs.good+=+r.dataset.r;hush();hs.var++;hGen();hReset()});
 $('#hEx').onchange=e=>{hs.ex=+e.target.value;hs.var=0;hGen();hush();hReset()};
 $('#hKey').onchange=e=>{hs.key=+e.target.value;store.set('hkey',hs.key);hush();hReset()};
