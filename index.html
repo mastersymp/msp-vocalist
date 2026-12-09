@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MSP Vocalist</title>
-<meta name="claude:search" content="A phone-first app for singers in ministry. An interval trainer where you name intervals by ear or sing them back, a find-the-harmony exercise that plays a melody and lets you sing a part above or below it, and a drone pad that holds a sustained chord in any of the 12 keys, major or minor, a range finder that tells you if you are a soprano, alto, tenor, baritone or bass, a lyrics library with your own songs and song requests, and a vocal remover for songs on your phone, with a quick karaoke mode and a studio-quality AI mode. All sound is made in the browser; a wine-red and gold design with a bottom tab bar, like an ear-training or tuning app.">
+<meta name="claude:search" content="A phone-first app for singers in ministry. An interval trainer where you name intervals by ear or sing them back, a find-the-harmony exercise that plays a melody and lets you sing a part above or below it, and a drone pad that holds a sustained chord in any of the 12 keys, major or minor, a range finder that tells you if you are a soprano, alto, tenor, baritone or bass, a lyrics library with your own songs and song requests, and a vocal remover for songs on your phone, using an AI model that runs on the device. All sound is made in the browser; a wine-red and gold design with a bottom tab bar, like an ear-training or tuning app.">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a warm, encouraging coach for church singers; calm, never gamey
@@ -253,25 +253,14 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
 
 <section data-view="backing">
  <h1>Vocal remover</h1>
- <p class="lede">Load a song from your phone to get a backing track to sing over. It runs on your phone; nothing is uploaded.</p>
- <div class="seg" id="vrWay"><button data-v="quick">Quick</button><button data-v="studio">Studio quality</button></div>
+ <p class="lede">Load a song to get a clean backing track to sing over, made by AI on your own device. Nothing is uploaded.</p>
  <div class="stage">
   <label class="btn main" style="display:inline-flex;align-items:center;cursor:pointer">Choose a song file<input type="file" id="vrFile" accept="audio/*" hidden></label>
   <div class="prompt" id="vrName" style="margin-top:12px">No song loaded</div>
   <div class="sub" id="vrWarn"></div>
-  <div class="seg" id="vrMode" style="margin-top:12px;background:rgba(255,255,255,.14)"><button data-v="remove">Vocals removed</button><button data-v="orig">Original</button></div>
-  <input type="range" id="vrSeek" min="0" max="1" step="0.1" value="0" aria-label="Position" style="margin-top:10px">
-  <div class="row" style="justify-content:space-between"><span class="sub" id="vrTime">0:00 / 0:00</span><button class="btn main" id="vrPlay" disabled>Play</button></div>
  </div>
- <div id="vrQuick">
- <div class="card">
-  <label class="l" for="vrAmt">How much vocal to remove</label><input type="range" id="vrAmt" min="0" max="100" value="100">
-  <label class="tog"><input type="checkbox" id="vrBass" checked> Keep the bass and kick drum</label>
- </div>
- <p class="note">How Quick works: most songs put the lead vocal in the center of the stereo mix. Quick cancels whatever is in the center, then adds the low end back. It's instant, but backing vocals panned left or right, and echo on the voice, may still be heard, and it can't work on mono recordings or voice memos. For a much cleaner result you can save as a file, use Studio quality.</p>
- </div>
- <div id="vrStudio" hidden>
- <div class="card" id="aiWhere" hidden><p class="note">Studio quality runs in the published app at mastersymp.github.io/msp-vocalist. It can't load here.</p></div>
+ <div id="vrStudio">
+ <div class="card" id="aiWhere" hidden><p class="note">The vocal remover runs in the published app at mastersymp.github.io/msp-vocalist. It can't load here.</p></div>
  <div class="card" id="aiGate" hidden>
   <h2 class="h2">Before you start</h2>
   <ul class="vrlist note">
@@ -305,7 +294,7 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
    <p class="note">Download saves an MP3 to your phone or computer. On iPhone, it goes to the Files app (Downloads).</p>
   </div>
  </div>
- <p class="note">How Studio quality works: an AI model listens to the whole song and separates the voice from the instruments, then mixes drums, bass and everything else back together without the vocal. Backing vocals are removed too. It runs fully on your device, so it takes a few minutes.</p>
+<p class="note">How it works: an AI model listens to the whole song and separates the voice from the instruments, then mixes drums, bass and everything else back together without the vocal. Backing vocals are removed too, and it works on mono recordings. It runs fully on your device, so it takes a few minutes. You can play the result here or download it as an MP3.</p>
  </div>
 </section>
 </main>
@@ -838,43 +827,15 @@ $('#rqForm').addEventListener('submit',e=>e.preventDefault());
 lyRender();
 
 /* ---------- vocal remover ---------- */
-const vr={buf:null,src:null,t0:0,off:0,playing:false,mode:'remove',amt:1,bass:true,nodes:null};
+const vr={file:null,dur:0};
 const fmt=x=>{x=Math.max(0,x|0);return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
-function vrGains(){if(!vr.nodes||!ac)return;const n=vr.nodes,t=ac.currentTime,r=vr.mode==='remove';
- n.orig.gain.setTargetAtTime(r?0:1,t,.03);n.side.gain.setTargetAtTime(r?vr.amt:0,t,.03);n.bass.gain.setTargetAtTime(r&&vr.bass?vr.amt:0,t,.03);n.mid.gain.setTargetAtTime(r?(1-vr.amt):0,t,.03)}
-function vrStart(){
- const a=audio(),src=a.createBufferSource();src.buffer=vr.buf;
- const out=a.createGain(),orig=a.createGain(),split=a.createChannelSplitter(2),side=a.createGain(),inv=a.createGain(),midSum=a.createGain(),mid=a.createGain(),lp=a.createBiquadFilter(),bass=a.createGain();
- inv.gain.value=-1;midSum.gain.value=.5;lp.type='lowpass';lp.frequency.value=170;
- src.connect(orig);orig.connect(out);src.connect(split);
- split.connect(side,0);split.connect(inv,1);inv.connect(side);
- split.connect(midSum,0);split.connect(midSum,1);midSum.connect(mid);midSum.connect(lp);lp.connect(bass);
- side.connect(out);mid.connect(out);bass.connect(out);out.connect(master);
- vr.nodes={orig,side,mid,bass,out};vrGains();
- src.start(0,vr.off);vr.src=src;vr.t0=a.currentTime-vr.off;vr.playing=true;
- src.onended=()=>{if(vr.src===src&&vr.playing){vr.playing=false;vr.off=0;vrUI()}};
- vrUI();vrTick();
-}
-function vrStop(keep){if(vr.src){const s=vr.src;vr.src=null;if(keep)vr.off=Math.min(ac.currentTime-vr.t0,vr.buf.duration);try{s.stop()}catch(e){}}vr.playing=false;vrUI()}
-function vrUI(){$('#vrPlay').textContent=vr.playing?'Pause':'Play';$('#vrPlay').disabled=!vr.buf;const d=vr.buf?vr.buf.duration:0,p=vr.playing?ac.currentTime-vr.t0:vr.off;
- $('#vrSeek').max=d||1;if(!vr.seeking)$('#vrSeek').value=Math.min(p,d);$('#vrTime').textContent=`${fmt(p)} / ${fmt(d)}`}
-function vrTick(){if(!vr.playing)return;vrUI();setTimeout(vrTick,250)}
 $('#vrFile').addEventListener('change',async e=>{
- const f=e.target.files[0];if(!f)return;vr.file=f;aiReset();vrStop();$('#vrName').textContent='Loading…';$('#vrWarn').textContent='';
- try{const a=audio(),ab=await f.arrayBuffer();vr.buf=await new Promise((ok,no)=>{const p=a.decodeAudioData(ab,ok,no);if(p&&p.then)p.then(ok,no)});vr.off=0;
-  $('#vrName').textContent=f.name.replace(/\.[^.]+$/,'');
-  let mono=vr.buf.numberOfChannels<2;if(!mono){const L=vr.buf.getChannelData(0),R=vr.buf.getChannelData(1);let d=0,s=0;for(let i=0;i<L.length;i+=97){d+=Math.abs(L[i]-R[i]);s+=Math.abs(L[i])+Math.abs(R[i])}mono=s===0||d/s<.01}
-  $('#vrWarn').textContent=mono?'This file is mono (both sides are the same), so Quick can’t separate the vocal. Try Studio quality, or a stereo studio recording.':'Ready. Tap Play, then switch between Vocals removed and Original.';
- }catch(err){vr.buf=null;vr.file=null;$('#vrName').textContent='Couldn’t open that file';$('#vrWarn').textContent='Try an MP3, WAV or AAC file that isn’t copy-protected.'}
- vrUI();aiRender();
+ const f=e.target.files[0];e.target.value='';if(!f)return;aiReset();$('#vrName').textContent='Loading…';$('#vrWarn').textContent='';
+ try{const tmp=new OfflineAudioContext(2,1,44100),d=await tmp.decodeAudioData(await f.arrayBuffer());vr.file=f;vr.dur=d.duration;
+  $('#vrName').textContent=f.name.replace(/\.[^.]+$/,'');$('#vrWarn').textContent=fmt(d.duration)+(aiPhone&&d.duration>420?' · long songs may be too big for a phone':'');
+ }catch(err){vr.file=null;vr.dur=0;$('#vrName').textContent='Couldn’t open that file';$('#vrWarn').textContent='Try an MP3, WAV or AAC file that isn’t copy-protected.'}
+ aiRender();
 });
-$('#vrPlay').onclick=()=>{if(!vr.buf)return;if(vr.playing)vrStop(true);else vrStart()};
-$('#vrSeek').addEventListener('input',()=>{vr.seeking=true;$('#vrTime').textContent=`${fmt(+$('#vrSeek').value)} / ${fmt(vr.buf?vr.buf.duration:0)}`});
-$('#vrSeek').addEventListener('change',()=>{vr.seeking=false;const was=vr.playing;vrStop();vr.off=+$('#vrSeek').value;if(was)vrStart();else vrUI()});
-bindSeg('#vrMode',vr.mode,v=>{vr.mode=v;vrGains()});
-$('#vrAmt').oninput=()=>{vr.amt=+$('#vrAmt').value/100;vrGains()};
-$('#vrBass').onchange=e=>{vr.bass=e.target.checked;vrGains()};
-vrUI();
 
 /* ---------- studio quality: MSP Musician's AI splitter (same site, shared engine) ---------- */
 const AIC='msp-stems-engine-v1',AIB='/msp-musician/stems/',AIOK='msp-stems-ok';
@@ -893,10 +854,10 @@ async function aiRender(){if($('#aiMain').hidden)return;const have=await aiHave(
  if(AI.gpu==null){try{AI.gpu=!!(navigator.gpu&&await navigator.gpu.requestAdapter())}catch(e){AI.gpu=false}}
  if(!AI.busy||!AI.dl)$('#aiEng').innerHTML=have?'<b>Ready.</b> The engine is saved on this device and works offline. If you already downloaded it in MSP Musician on this browser, it’s shared.':'Not downloaded yet. It’s a one-time download of about 190 MB, saved on this device for later. Use Wi-Fi.';
  $('#aiDl').hidden=have;$('#aiRm').hidden=!have||AI.busy;
- $('#aiSong').textContent=vr.file?'Song: '+vr.file.name.replace(/\.[^.]+$/,'')+(vr.buf?' · '+fmt(vr.buf.duration):''):'Choose a song file above first.';
+ $('#aiSong').textContent=vr.file?'Song: '+vr.file.name.replace(/\.[^.]+$/,'')+(vr.dur?' · '+fmt(vr.dur):''):'Choose a song file above first.';
  $('#aiGo').disabled=!have||!vr.file||AI.busy;
- const min=vr.buf?vr.buf.duration/60:5,f=aiPhone?(AI.gpu?[1.8,2.6]:[5,9]):(AI.gpu?[.4,1]:[3.5,6]),a=Math.max(1,Math.round(f[0]*min)),b=Math.max(1,Math.round(f[1]*min));
- $('#aiSpeed').textContent=(vr.buf?'This song':'A 5-minute song')+` should take about ${a}–${b} minutes on this device.`+(aiPhone?' Keep the app open and the screen on until it finishes; switching apps stops it.':'')+(AI.gpu?'':' A laptop with Chrome or Edge is much faster.')}
+ const min=vr.dur?vr.dur/60:5,f=aiPhone?(AI.gpu?[1.8,2.6]:[5,9]):(AI.gpu?[.4,1]:[3.5,6]),a=Math.max(1,Math.round(f[0]*min)),b=Math.max(1,Math.round(f[1]*min));
+ $('#aiSpeed').textContent=(vr.dur?'This song':'A 5-minute song')+` should take about ${a}–${b} minutes on this device.`+(aiPhone?' Keep the app open and the screen on until it finishes; switching apps stops it.':'')+(AI.gpu?'':' A laptop with Chrome or Edge is much faster.')}
 $('#aiDl').onclick=async()=>{if(AI.busy)return;AI.busy=AI.dl=true;$('#aiDl').disabled=true;const bar=$('#aiDlBar');bar.hidden=false;
  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
  try{const m=await aiManifest(),c=await caches.open(AIC),total=m.files.reduce((a,f)=>a+f.size,0);let got=0;
@@ -919,7 +880,7 @@ async function aiWorker(){if(AI.worker&&AI.ready)return AI.worker;aiKill();$('#a
  return w}
 function aiReset(){AI.urls.forEach(u=>URL.revokeObjectURL(u));AI.urls=[];AI.out=null;$('#aiRes').hidden=true;$('#aiList').innerHTML='';if(!AI.busy)$('#aiProg').textContent=''}
 const aiFmtT=x=>{x=Math.round(x);return x>=60?Math.floor(x/60)+' min '+(x%60)+' s':x+' s'};
-$('#aiGo').onclick=async()=>{if(!vr.file||AI.busy)return;vrStop(true);aiReset();AI.busy=true;$('#aiGo').disabled=true;$('#aiRm').hidden=true;$('#aiStop').hidden=false;const bar=$('#aiBar');bar.hidden=false;bar.firstChild.style.width='0%';
+$('#aiGo').onclick=async()=>{if(!vr.file||AI.busy)return;aiReset();AI.busy=true;$('#aiGo').disabled=true;$('#aiRm').hidden=true;$('#aiStop').hidden=false;const bar=$('#aiBar');bar.hidden=false;bar.firstChild.style.width='0%';
  let wl=null;try{wl=navigator.wakeLock&&await navigator.wakeLock.request('screen')}catch(e){}
  try{const w=await aiWorker(),t0=Date.now(),src=AI.sources||['drums','bass','other','vocals'];
   const outs=[{key:'mix',label:'Backing track',parts:src.filter(k=>k!=='vocals')}];if($('#aiVox').checked&&src.includes('vocals'))outs.push({key:'vocals',label:'Vocal only',parts:['vocals']});
@@ -936,9 +897,7 @@ function aiShow(outs,stems){const base=(vr.file?vr.file.name.replace(/\.[^.]+$/,
  $('#aiList').innerHTML=outs.filter(o=>stems[o.key]).map(o=>{const u=URL.createObjectURL(new Blob([stems[o.key]],{type:'audio/mpeg'}));AI.urls.push(u);
   return `<div style="margin:10px 0"><b>${o.label}</b><audio controls preload="metadata" src="${u}" style="width:100%;margin:6px 0"></audio><a class="btn main" href="${u}" download="${(base+' - '+o.label).replace(/"/g,'')}.mp3">Download</a></div>`}).join('');
  $('#aiRes').hidden=false}
-bindSeg('#vrWay',store.get('vrWay','quick'),v=>{store.set('vrWay',v);vrWayUI()});
-function vrWayUI(){const st=store.get('vrWay','quick')==='studio';$('#vrQuick').hidden=st;$('#vrStudio').hidden=!st;$('#vrMode').hidden=st;$('#vrSeek').hidden=st;$('#vrTime').parentNode.hidden=st;if(st){vrStop(true);aiEnter()}}
-vrWayUI();
+aiEnter();
 
 /* ---------- tabs ---------- */
 const VIEWS=['intervals','harmony','drone','range','lyrics','backing'];

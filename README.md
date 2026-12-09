@@ -11,7 +11,7 @@ A phone-first web app that helps vocalists in ministry train and practice.
 - **Drone pad** – a sustained pad in all 12 keys.
 - **Find my range** – check your range and see your likely voice type.
 - **Lyrics** – words-only song library, plus your own songs saved on your phone.
-- **Vocal remover** – lowers the lead vocal in a track (simple in-browser method for now).
+- **Vocal remover** – makes a clean backing track (and optionally the vocal on its own) with an AI model that runs on the device. Save the result as an MP3.
 
 ## Files
 
@@ -24,9 +24,9 @@ A phone-first web app that helps vocalists in ministry train and practice.
 
 Each song is one entry in the list. Copy an existing entry, change the title and words, and keep the commas between entries.
 
-## Next steps
+## Vocal remover engine
 
-- **Better vocal remover:** reuse the AI stem splitter from [MSP Musician](https://mastersymp.github.io/msp-musician/stems/). Because both apps live on `mastersymp.github.io`, this app can load that worker and share its downloaded model. The model is licensed for non-commercial use only, so the app must show an agreement screen before first use.
+The remover reuses the stem splitter from [MSP Musician](https://github.com/mastersymp/msp-musician): HTDemucs v4 (ONNX) in a Web Worker, loaded from `/msp-musician/stems/`. Because both apps are on `mastersymp.github.io`, they share the worker, the one-time ~190 MB download (cache `msp-stems-engine-v1`) and the agreement (`msp-stems-ok`). The model weights are for personal, non-commercial use only, so the app shows an agreement screen before first use. If the splitter files in MSP Musician move or change their API, update the remover here too.
 
 ## Hosting
 
