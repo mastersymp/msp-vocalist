@@ -112,6 +112,7 @@ textarea.inp{line-height:1.5;font-family:inherit}
 .song{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:12px 2px;min-height:56px;cursor:pointer}
 .song b{display:block;font-size:17px}.song span{font-size:14px;color:var(--mute)}
 .setrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;border-bottom:1px solid var(--line);padding:8px 0}.setrow .n{width:22px;color:var(--mute);font-weight:700;text-align:right;flex:none}.setrow .t{flex:1 1 calc(100% - 30px);min-width:0}.setrow select{margin-left:28px}.setrow .t b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.setrow select{min-height:40px;font-size:14px;padding:0 6px;max-width:96px}.setrow .ib{min-height:40px;min-width:36px;padding:0 8px;border-radius:10px}
+#setOv{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:0 0 10px;background:var(--paper)}#setOv summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center}#setOvList{margin:6px 0 2px;padding-left:24px}#setOvList li{margin:2px 0}#setOvList button{border:0;background:none;padding:6px 4px;text-align:left;width:100%;cursor:pointer;font-size:15px;color:inherit;border-radius:8px}#setOvList li.on button{background:var(--soft);font-weight:700}#setOvList .k{color:var(--mute);font-weight:600;margin-left:6px}
 .grp{font-size:13px;color:var(--mute);font-weight:700;margin:18px 0 0}
 .lyr{font-size:var(--ls,22px);line-height:1.45}
 .lyr h3{font:700 13px Figtree,sans-serif;color:var(--wine2);margin:1.2em 0 .3em;letter-spacing:.02em}
@@ -254,7 +255,7 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
   <ul>
    <li>Search the library, then tap a song. Use <b>A−</b> and <b>A+</b> to change the text size, and <b>Drone in this key</b> to sing over a pad.</li>
    <li><b>Add my own song</b> saves a song on this phone only. Put section names in square brackets, like [Verse 1] or [Chorus].</li>
-   <li><b>Set lists:</b> tap <b>Set lists</b>, then <b>New set list</b>. Name it (for example "Sunday 14 December"), tap <b>Add songs</b>, and pick the key for each song in that set. Use the arrows to change the order. On the day, tap <b>Start the set</b> and use <b>Next</b> and <b>Previous</b> to move through the songs. <b>Drone in this key</b> uses the set list's key.</li>
+   <li><b>Set lists:</b> tap <b>Set lists</b>, then <b>New set list</b>. Name it (for example "Sunday 14 December"), tap <b>Add songs</b>, and pick the key for each song in that set. Use the arrows to change the order. On the day, tap <b>Start the set</b> and use <b>Next</b> and <b>Previous</b> to move through the songs. Tap <b>all songs</b> above the lyrics to see the whole set with its keys and jump to any song. <b>Drone in this key</b> uses the set list's key.</li>
    <li><b>Import PDF or photo</b> reads the words from a lyric sheet (a PDF, a scan, or a photo you take) and opens them as a new song for you to check and save. Chords are left out.</li>
    <li><b>Request a song</b> asks for one to be added to the library for everyone. You can type or paste the lyrics, or fill them from a PDF or photo. Only request songs your church is allowed to use.</li>
   </ul>
@@ -386,6 +387,7 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
  <div id="lySong" hidden>
   <button class="btn" id="lyBack" style="margin-bottom:10px">← All songs</button>
   <div class="row" id="setNav" hidden style="justify-content:space-between;margin:0 0 8px"><button class="btn" id="setPrev">← Previous</button><span class="note" id="setPos"></span><button class="btn main" id="setNext">Next →</button></div>
+  <details id="setOv" hidden><summary id="setOvSum">Whole set</summary><ol id="setOvList"></ol></details>
   <h1 id="lyTitle"></h1>
   <p class="lede" id="lyMeta"></p>
   <div class="row" style="margin-bottom:6px"><button class="btn" id="lySmall" aria-label="Smaller text">A−</button><button class="btn" id="lyBig" aria-label="Bigger text">A+</button><button class="btn" id="lyDrone">Drone in this key</button><button class="btn" id="lyEdit" hidden>Edit</button><button class="btn" id="lyDel" hidden>Delete</button><button class="btn" id="lyLib" hidden>Copy for library</button></div>
@@ -968,7 +970,7 @@ function lyRender(){
 }
 function lyOpen(s,own,i,o={}){
  const key=o.key??s.key;cur={s,own,i,key,set:o.set||null};$('#lyTitle').textContent=s.title;$('#lyMeta').textContent=[s.author,key&&'Key of '+key+(o.set&&key!==s.key?' (set list key)':''),o.set?'':s.note].filter(Boolean).join(' · ');
- $('#setNav').hidden=!o.set;$('#lyBack').textContent=o.set?'← Set list':'← All songs';if(o.set){const st=sets.find(x=>x.id===o.set.id);$('#setPos').textContent=`${o.set.pos+1} of ${st.items.length}`;$('#setPrev').disabled=o.set.pos===0;$('#setNext').disabled=o.set.pos>=st.items.length-1}
+ $('#setNav').hidden=!o.set;$('#setOv').hidden=!o.set;if(o.set)setOvRender(o.set);$('#lyBack').textContent=o.set?'← Set list':'← All songs';if(o.set){const st=sets.find(x=>x.id===o.set.id);$('#setPos').textContent=`${o.set.pos+1} of ${st.items.length}`;$('#setPrev').disabled=o.set.pos===0;$('#setNext').disabled=o.set.pos>=st.items.length-1}
  const parts=String(s.lyrics||'').split(/\n(?=\s*\[)/);
  $('#lyText').innerHTML=parts.map(p=>{const m=p.match(/^\s*\[([^\]]+)\]\s*\n?([\s\S]*)$/);const lab=m?m[1]:'',body=(m?m[2]:p).trim();
   return (lab?`<h3>${esc(lab)}</h3>`:'')+`<p class="${/chorus|refrain/i.test(lab)?'ch':''}">${esc(body)}</p>`}).join('');
@@ -1007,7 +1009,7 @@ let sets=store.get('sets',[]),setCur=null;
 const setSave=()=>store.set('sets',sets);
 // A set item points at a library song by id, or one of my songs by title.
 function setSong(it){if(it.src==='lib'){const i=lib.findIndex(x=>x.id===it.id);return i<0?null:{s:lib[i],own:false,i}}const i=mine.findIndex(x=>x.title===it.title);return i<0?null:{s:mine[i],own:true,i}}
-function setRenderList(){$('#setItems').innerHTML=sets.length?sets.map((st,i)=>`<button class="song" data-si="${i}"><b>${esc(st.name||'Untitled set list')}</b><span>${st.items.length} song${st.items.length===1?'':'s'}</span></button>`).join(''):'<p class="note">No set lists yet. Tap New set list to make one.</p>'}
+function setRenderList(){$('#setItems').innerHTML=sets.length?sets.map((st,i)=>`<button class="song" data-si="${i}"><b>${esc(st.name||'Untitled set list')}</b><span>${st.items.length} song${st.items.length===1?'':'s'}${st.items.length?': '+esc(st.items.map(it=>(setSong(it)?.s.title||it.title||'?')+(it.key?' ('+it.key+')':'')).join(' · ')):''}</span></button>`).join(''):'<p class="note">No set lists yet. Tap New set list to make one.</p>'}
 function setEdit(id){setCur=sets.find(x=>x.id===id);if(!setCur)return;$('#setName').value=setCur.name;$('#setPick').hidden=true;setRenderSongs();lyShow('set')}
 function setRenderSongs(){const st=setCur;
  $('#setSongs').innerHTML=st.items.length?st.items.map((it,k)=>{const r=setSong(it),t=r?r.s.title:(it.title||'Missing song');
@@ -1035,6 +1037,9 @@ $('#setSongs').addEventListener('click',e=>{const row=e.target.closest('.setrow'
  const mv=e.target.closest('[data-mv]');if(mv){const j=k+ +mv.dataset.mv;if(j<0||j>=it.length)return;[it[k],it[j]]=[it[j],it[k]];setSave();setRenderSongs();return}
  if(e.target.closest('[data-rm]')){it.splice(k,1);setSave();setRenderSongs();return}
  if(e.target.closest('.t'))setGo(k)});
+function setOvRender(o){const st=sets.find(x=>x.id===o.id);if(!st)return;$('#setOvSum').textContent=`${st.name||'This set'}: all ${st.items.length} songs`;
+ $('#setOvList').innerHTML=st.items.map((it,k)=>{const r=setSong(it);return `<li class="${k===o.pos?'on':''}"><button data-go="${k}"${r?'':' disabled'}>${esc(r?r.s.title:(it.title||'Missing song'))}<span class="k">${it.key?'Key of '+esc(it.key):''}</span></button></li>`}).join('')}
+$('#setOvList').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;$('#setOv').open=false;setGo(+b.dataset.go)});
 function setGo(pos){const it=setCur.items[pos];if(!it)return;const r=setSong(it);if(!r){$('#setPos').textContent='';return pos<setCur.items.length-1?setGo(pos+1):null}
  if(pad)padStop();lyOpen(r.s,r.own,r.i,{key:it.key,set:{id:setCur.id,pos}})}
 $('#setStart').onclick=()=>{const k=setCur.items.findIndex(it=>setSong(it));if(k>=0)setGo(k)};
