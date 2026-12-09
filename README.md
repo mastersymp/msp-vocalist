@@ -1,39 +1,49 @@
 # MSP Vocalist
 
-A phone-first web app that helps vocalists in ministry train and practice.
+A free, phone-first web app that helps vocalists in ministry train and practice.
 
 **Open the app:** https://mastersymp.github.io/msp-vocalist/
 
 ## What's inside
 
-- **Drone pad** – a sustained pad in all 12 keys (opens first).
-- **Intervals** – hear and sing intervals.
-- **Find the harmony** – sing a part over a melody and chord progression, including choir parts (S, A, T, Bar, B) in several styles.
-- **Find my range** – check your range and see your likely voice type; the result sets your voice everywhere.
-- **Voice picker** – choose Soprano, Mezzo-soprano, Alto, Tenor, Baritone or Bass at the top; all exercises use it.
-- **Lyrics** – words-only song library, your own songs, set lists with a key per song, and lyric import from PDF or photo.
-- **Vocal remover** – makes a clean backing track (and optionally the vocal on its own) with an AI model that runs on the device. Save the result as an MP3.
+Tabs, in order:
 
-- **Guide** – a friendly how-to for every tab, in its own tab (new users are offered it on first open).
+- **Drone** – a sustained pad in all 12 keys, major or minor (opens first).
+- **Range** – a two-minute range test that finds your voice type; the result sets your voice everywhere.
+- **Lyrics** – words-only song library, your own songs, set lists with a key per song (with a side panel of the whole set while performing), lyric import from PDF or photo, and song requests.
+- **Intervals** – name intervals by ear or sing them.
+- **Harmony** – sing a part over a melody and chords, by interval or as choir parts (S, A, T, Bar, B) in five styles.
+- **Vocal Remover** – makes a backing track (and optionally the vocal on its own) with an AI model that runs on the device.
+- **Guide** – a friendly how-to for every tab, install steps, feedback form and donation links.
+
+The **voice picker** at the top (Soprano to Bass, or "Not sure? (Range test)") sets the notes in every exercise. The **refresh arrows** get the newest version in one tap.
 
 ## Files
 
 | File | What it is |
 | --- | --- |
 | `index.html` | The whole app (HTML, CSS and JavaScript in one file). |
-| `songs.json` | The built-in lyrics library. Add or edit songs here. Only use songs you have the right to share (public-domain or licensed). |
+| `songs.json` | The built-in lyrics library. Only add songs you have the right to share (public domain, or with permission). |
+| `sw.js` | Offline cache. Bump `VERSION` when you add files that should work offline. |
+| `manifest.webmanifest`, `icons/` | Install details, app icons and the share preview image (`icons/share.png`). |
+| `brand/` | MSP Vocalist logo files. |
 
 ### Adding a song to `songs.json`
 
-Each song is one entry in the list. Copy an existing entry, change the title and words, and keep the commas between entries.
+Each song is one entry in the list: `id`, `title`, `author`, `key`, `note` and `lyrics` (section names in square brackets, like `[Chorus]`). In the app, "Copy for library" on one of your own songs copies a ready-made entry.
 
-## Vocal remover engine
+## Shared with MSP Musician
 
-The remover reuses the stem splitter from [MSP Musician](https://github.com/mastersymp/msp-musician): HTDemucs v4 (ONNX) in a Web Worker, loaded from `/msp-musician/stems/`. Because both apps are on `mastersymp.github.io`, they share the worker, the one-time ~190 MB download (cache `msp-stems-engine-v1`) and the agreement (`msp-stems-ok`). The model weights are for personal, non-commercial use only, so the app shows an agreement screen before first use. If the splitter files in MSP Musician move or change their API, update the remover here too.
+Both apps live on `mastersymp.github.io`, so MSP Vocalist reuses files from [MSP Musician](https://github.com/mastersymp/msp-musician):
 
-## Install and offline
+- **Vocal Remover:** HTDemucs v4 (ONNX) worker from `/msp-musician/stems/`, sharing the one-time ~190 MB download (cache `msp-stems-engine-v1`). The model weights are for personal, non-commercial use only, so Vocalist shows its own agreement screen before first use and a reminder beside the button. Quality options like Musician: Separation Best/Faster (default Faster on phones, Best on computers) and Save as MP3 320/256/192/128 kbps or WAV (default 192 on phones, 256 on computers), remembered on the device. Output is named `<song file name> - Backing track.mp3`; "Vocal only" is off by default.
+- **Lyric import:** pdf.js and Tesseract from `/msp-musician/lib/` and `/msp-musician/ocr/`.
 
-The app is an installable web app (`manifest.webmanifest`, icons in `icons/`). `sw.js` saves the app, `songs.json` and fonts for offline use; the page and `songs.json` are fetched fresh when online. Bump `VERSION` in `sw.js` when you add new files that should be saved offline. The Guide tab explains how to install on iPhone, Android and computers.
+If those files in MSP Musician move or change, update Vocalist too.
+
+## Contact and support
+
+Song requests and feedback open an email to MSP. Donation buttons (USD and JMD, via PayPal) are in the Guide tab; nothing in the app is locked behind giving.
 
 ## Hosting
 
