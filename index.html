@@ -33,7 +33,7 @@ header .seg{background:rgba(255,255,255,.14)}
 .seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.18)}
 header .seg button{color:#fff}
 header .seg button[aria-pressed=true]{background:#fff;color:#234d0b}
-header{column-gap:8px}header .seg button{padding:7px 9px;font-size:13px}
+header{column-gap:8px}#vox{min-height:38px;border-radius:999px;border:0;background:rgba(255,255,255,.16);color:#fff;font-weight:700;font-size:14px;padding:0 12px}#vox option{color:#222;background:#fff}header .seg button{padding:7px 9px;font-size:13px}
 .gd .gtoc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;padding:0;list-style:none}.gd .gtoc li{margin:0}.gtoc a{display:inline-flex;align-items:center;min-height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:inherit;text-decoration:none;font-weight:600;font-size:14px}
 .gd .card{scroll-margin-top:84px}
 .gd h2{font:600 21px/1.2 Fraunces,Georgia,serif;margin:22px 0 4px}.gd ul,.gd ol{padding-left:20px;margin:6px 0}.gd li{margin:6px 0}.gd .go{margin-top:6px}
@@ -113,7 +113,7 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
 <body>
 <header>
  <div class="brand" role="img" aria-label="MSP Vocalist"><img class="mlogo" src="brand/msp-logo.png" alt="" width="60" height="38"><span class="mword" aria-hidden="true">VOCALIST</span></div>
- <div class="seg" id="vox" aria-label="Voice range"><button data-v="hi">High voice</button><button data-v="lo">Low voice</button></div>
+ <select id="vox" aria-label="My voice"><option value="S">Soprano</option><option value="Mz">Mezzo-soprano</option><option value="A">Alto</option><option value="T">Tenor</option><option value="Bar">Baritone</option><option value="B">Bass</option><option value="?">Not sure?</option></select>
  <button id="chip" title="Stop the drone">Drone</button>
 </header>
 <main>
@@ -191,11 +191,11 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
 <section data-view="guide" class="gd">
  <h1>How to use MSP Vocalist</h1>
  <p class="lede">Tools to help you grow as a singer in ministry, whether you're brand new or have led worship for years. Everything runs on your phone, and nothing you sing or load is uploaded. You can come back to this guide any time from the <b>Guide</b> tab.</p>
- <ul class="gtoc"><li><a href="#g-start">Getting started</a></li><li><a href="#g-drone">Drone</a></li><li><a href="#g-intervals">Intervals</a></li><li><a href="#g-harmony">Harmony</a></li><li><a href="#g-range">Range</a></li><li><a href="#g-lyrics">Lyrics</a></li><li><a href="#g-remover">Vocal Remover</a></li><li><a href="#g-plan">Practice plan</a></li></ul>
+ <ul class="gtoc"><li><a href="#g-start">Getting started</a></li><li><a href="#g-drone">Drone</a></li><li><a href="#g-range">Range</a></li><li><a href="#g-lyrics">Lyrics</a></li><li><a href="#g-intervals">Intervals</a></li><li><a href="#g-harmony">Harmony</a></li><li><a href="#g-remover">Vocal Remover</a></li><li><a href="#g-plan">Practice plan</a></li></ul>
  <div class="card" id="g-start">
   <h2>Getting started</h2>
   <ul>
-   <li><b>High voice or Low voice:</b> tap the switch at the top. Pick High if you sing soprano or alto, Low if you sing tenor, baritone or bass. Exercises then play in your part of the keyboard. Not sure? Try the Range tab and it will set this for you.</li>
+   <li><b>Pick your voice:</b> use the menu at the top to choose Soprano, Mezzo-soprano, Alto, Tenor, Baritone or Bass. Every exercise then plays in your range: intervals, harmony parts and the drone's key note. Not sure? Choose "Not sure?" and the Range test will work it out and set it for you.</li>
    <li><b>No sound on iPhone?</b> Flip off silent mode (the switch on the side) and turn the volume up.</li>
    <li><b>Use headphones</b> when you can. You'll hear the notes more clearly, and the people around you will thank you.</li>
    <li><b>Add it to your home screen</b> so it opens like an app: in Safari tap Share, then Add to Home Screen; in Chrome tap the menu, then Add to Home screen.</li>
@@ -211,6 +211,26 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
    <li><b>Try:</b> hum on the drone's key note for a minute, then slowly sing up and down a scale, listening for when you lock in with the sound.</li>
   </ul>
   <a class="btn go" href="#drone">Open Drone</a>
+ </div>
+ <div class="card" id="g-range">
+  <h2>Range</h2>
+  <p>Find out which notes you can sing comfortably and which voice type you're closest to (soprano, mezzo-soprano, alto, tenor, baritone or bass, or in between).</p>
+  <ul>
+   <li>Warm up first. The app plays a note; sing it on an easy "ah" and say how it felt. It goes down, then up. It takes about two minutes.</li>
+   <li>Never push or strain. If a note hurts or cracks, tap "Couldn't sing it".</li>
+   <li>When you finish, your voice type is set for you everywhere in the app, and exercises use the notes you said were comfortable. You can still change it with the menu at the top.</li>
+  </ul>
+  <a class="btn go" href="#range">Open Range</a>
+ </div>
+ <div class="card" id="g-lyrics">
+  <h2>Lyrics</h2>
+  <p>Song words in big, clear text for rehearsal or on stage.</p>
+  <ul>
+   <li>Search the library, then tap a song. Use <b>A−</b> and <b>A+</b> to change the text size, and <b>Drone in this key</b> to sing over a pad.</li>
+   <li><b>Add my own song</b> saves a song on this phone only. Put section names in square brackets, like [Verse 1] or [Chorus].</li>
+   <li><b>Request a song</b> asks for one to be added to the library for everyone. Only request songs your church is allowed to use.</li>
+  </ul>
+  <a class="btn go" href="#lyrics">Open Lyrics</a>
  </div>
  <div class="card" id="g-intervals">
   <h2>Intervals</h2>
@@ -236,26 +256,6 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
    <li>Not sure of your part? Tap <b>My part alone</b> or <b>My first note</b>. Use Slow speed and Loop while learning.</li>
   </ul>
   <a class="btn go" href="#harmony">Open Harmony</a>
- </div>
- <div class="card" id="g-range">
-  <h2>Range</h2>
-  <p>Find out which notes you can sing comfortably and which voice type you're closest to (soprano, alto, tenor, baritone or bass, or in between).</p>
-  <ul>
-   <li>Warm up first. The app plays a note; sing it on an easy "ah" and say how it felt. It goes down, then up. It takes about two minutes.</li>
-   <li>Never push or strain. If a note hurts or cracks, tap "Couldn't sing it".</li>
-   <li>When you're done, you can use your result to set High or Low voice and fit your Harmony parts to your range.</li>
-  </ul>
-  <a class="btn go" href="#range">Open Range</a>
- </div>
- <div class="card" id="g-lyrics">
-  <h2>Lyrics</h2>
-  <p>Song words in big, clear text for rehearsal or on stage.</p>
-  <ul>
-   <li>Search the library, then tap a song. Use <b>A−</b> and <b>A+</b> to change the text size, and <b>Drone in this key</b> to sing over a pad.</li>
-   <li><b>Add my own song</b> saves a song on this phone only. Put section names in square brackets, like [Verse 1] or [Chorus].</li>
-   <li><b>Request a song</b> asks for one to be added to the library for everyone. Only request songs your church is allowed to use.</li>
-  </ul>
-  <a class="btn go" href="#lyrics">Open Lyrics</a>
  </div>
  <div class="card" id="g-remover">
   <h2>Vocal Remover</h2>
@@ -399,10 +399,10 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
 
 <nav>
  <a href="#drone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M7 12h1.5l1.5-3 2 6 2-6 1.5 3H17"/></svg>Drone</a>
- <a href="#intervals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="17" r="2.6"/><circle cx="17" cy="9" r="2.6"/><path d="M8.6 17V6M19.6 9V3"/></svg>Intervals</a>
- <a href="#harmony"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9c3-3 6 3 9 0s6-3 9 0M3 16c3-3 6 3 9 0s6-3 9 0"/></svg>Harmony</a>
  <a href="#range"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20v-4M10 20v-8M15 20v-12M20 20V4"/></svg>Range</a>
  <a href="#lyrics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 11h16M4 16h10"/></svg>Lyrics</a>
+ <a href="#intervals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="17" r="2.6"/><circle cx="17" cy="9" r="2.6"/><path d="M8.6 17V6M19.6 9V3"/></svg>Intervals</a>
+ <a href="#harmony"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9c3-3 6 3 9 0s6-3 9 0M3 16c3-3 6 3 9 0s6-3 9 0"/></svg>Harmony</a>
  <a href="#backing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2M4 20 20 4"/></svg><span>Vocal<br>Remover</span></a>
  <a href="#guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5h.01"/></svg>Guide</a>
 </nav>
@@ -450,8 +450,17 @@ function ooh(m,t,d,v=.2,pan=0,ah=false){
 }
 
 /* ---------- voice range ---------- */
-let vox=store.get('voice','hi');
-bindSeg('#vox',vox,v=>{vox=v;store.set('voice',v);hush();ivReset();hReset()});
+const VOICES={S:['Soprano',60,79],Mz:['Mezzo-soprano',57,77],A:['Alto',53,74],T:['Tenor',48,67],Bar:['Baritone',45,64],B:['Bass',40,60]};
+let vt=store.get('vtype',null);if(!VOICES[vt]){const rr=store.get('range',null);vt=rr&&rr.phase==='done'&&VOICES[rr.vt||rr.type]?(rr.vt||rr.type):(store.get('voice','hi')==='lo'?'Bar':'A')}
+const isHigh=()=>vt==='S'||vt==='Mz'||vt==='A';
+const choirPart=v=>v==='Mz'?'A':v;
+// The singer's working range: their measured Range result if it matches this voice type, otherwise typical for the type.
+function vRange(){const rr=store.get('range',null);if(rr&&rr.phase==='done'&&(rr.vt||rr.type)===vt&&rr.cl!=null)return[rr.cl,rr.ch];return VOICES[vt].slice(1)}
+function setVoice(v,quiet){if(!VOICES[v])return;vt=v;store.set('vtype',v);$('#vox').value=v;if(quiet)return;
+ {const k=choirPart(v);if(!SETS[hs.n].includes(k))hs.n='5';if(hs.mv===k)hs.mv=k==='S'?'A':'S';hs.you=k;store.set('hn',hs.n);store.set('hmv',hs.mv);store.set('hyou',hs.you);voiceSegs()}
+ hush();ivReset();hReset()}
+$('#vox').value=vt;
+$('#vox').addEventListener('change',e=>{const v=e.target.value;if(v==='?'){e.target.value=vt;location.hash='range';return}setVoice(v)});
 
 /* ---------- intervals ---------- */
 const IV=[['Unison',''],['Minor 2nd','the Jaws theme'],['Major 2nd','Happy Birthday ("-py birth-")'],['Minor 3rd','Greensleeves ("A-las")'],['Major 3rd','Kumbaya ("Kum-ba")'],['Perfect 4th','Amazing Grace ("A-maz-")'],['Tritone','Maria from West Side Story ("Ma-ri-")'],['Perfect 5th','Twinkle Twinkle ("-kle twin-")'],['Minor 6th',''],['Major 6th','My Bonnie ("My Bon-")'],['Minor 7th','Somewhere from West Side Story ("There\'s a")'],['Major 7th',''],['Octave','Somewhere Over the Rainbow ("Some-where")']];
@@ -461,8 +470,8 @@ const B=(a,t,c='')=>`<button class="btn ${c}" data-a="${a}">${t}</button>`;
 function ivReset(){iv.q=null;iv.phase='idle';ivAnswers();ivRender()}
 function ivNew(){
  const set=LV[iv.lvl];let s;do{s=set[rnd(0,set.length-1)]}while(set.length>1&&s===iv.last);iv.last=s;
- const d=iv.dir==='both'?(Math.random()<.5?'up':'down'):iv.dir,hi=vox==='hi';
- const r=d==='up'?(hi?[55,64]:[43,52]):(hi?[64,72]:[52,60]),root=rnd(r[0],r[1]);
+ const d=iv.dir==='both'?(Math.random()<.5?'up':'down'):iv.dir,[vl,vh]=vRange();
+ const r=d==='up'?[vl+2,vh-s-2]:[vl+s+2,vh-2],root=rnd(Math.min(r[0],r[1]),Math.max(r[0],r[1]));
  iv.q={root,s,d,target:root+(d==='up'?s:-s)};iv.phase='ask';ivAnswers();ivRender();ivPlay();
 }
 function ivPlay(together){
@@ -540,7 +549,7 @@ const OFF={'3a':2,'5a':4,'6b':-5};
 const VN={S:'Soprano',A:'Alto',T:'Tenor',Bar:'Baritone',B:'Bass'},SETS={3:['S','A','T'],4:['S','A','T','B'],5:['S','A','T','Bar','B']},VBASE={S:60,A:55,T:48,Bar:45,B:41};
 const pick=(v,ok,d)=>ok.includes(v)?v:d;
 const hs={ex:1,style:pick(store.get('hstyle','int'),['int','choir'],'int'),part:pick(store.get('hpart2','3a'),Object.keys(PARTN),'3a'),
- n:pick(String(store.get('hn','4')),['3','4','5'],'4'),mv:store.get('hmv','S'),you:store.get('hyou','A'),
+ n:pick(String(store.get('hn','4')),['3','4','5'],'4'),mv:store.get('hmv','S'),you:store.get('hyou',choirPart(vt)),
  key:+store.get('hkey',7),tempo:'84',chords:true,var:0,cs:pick(store.get('hcs','follow'),['follow','team','hymn','anchor','counter'],'follow'),startNote:true,loop:false,mel:null,prog:null,step:0,revealed:false,good:0,tries:0};
 $('#hEx').innerHTML=PROG.map((p,i)=>`<option value="${i}">${p.n}</option>`).join('');$('#hEx').value=hs.ex;
 $('#hKey').innerHTML=KEYS.map((k,i)=>`<option value="${i}">${k} major</option>`).join('');$('#hKey').value=hs.key;
@@ -580,7 +589,7 @@ function bendDeg(n,off){
 }
 function partDeg(n){return OFF[hs.part]!=null?bendDeg(n,OFF[hs.part]):{hd:harm(n.r,n.d,hs.part==='hi'?1:-1),bent:false}}
 function intTonic(){
- const sv=store.get('range',null),[lo,hi]=sv&&sv.phase==='done'?[sv.cl,sv.ch]:(vox==='hi'?[55,74]:[45,64]),dg=hs.mel.map(n=>[n.d,partDeg(n).hd]);
+ const [lo,hi]=vRange(),dg=hs.mel.map(n=>[n.d,partDeg(n).hd]);
  let best=48,bs=-1e9;
  for(let t=33;t<=75;t++){if(((t-hs.key)%12+12)%12)continue;const H=dg.map(x=>dm(t,x[1])),M=dg.map(x=>dm(t,x[0]));
   const sc=Math.min(Math.min(...H)-lo,hi-Math.max(...H))+.3*Math.min(0,Math.min(...M)-48,79-Math.max(...M));if(sc>bs){bs=sc;best=t}}
@@ -790,7 +799,7 @@ function padStart(){
  const sub=a.createOscillator(),sg=a.createGain();sub.frequency.value=hz(r);sg.gain.value=.25;sub.connect(sg);sg.connect(out);sub.start(t);oscs.push(sub);
  out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(1,t+1.8);
  pad={out,vol,lp,lg,oscs};
- if(dr.ref){hush();piano(r+24,t+.05,2.5,.25)}
+ if(dr.ref){hush();const[vl,vh]=vRange(),mid=(vl+vh)/2;let n=r;while(n+6<mid)n+=12;piano(n,t+.05,2.5,.25)}
  dUI();wake(true);
 }
 function padStop(swap){
@@ -831,7 +840,8 @@ const fresh=()=>({phase:'start',start:57,cur:57,cl:null,ch:null,rl:null,rh:null,
 let rg=fresh(),rHist=[];
 {const sv=store.get('range',null);if(sv&&sv.phase==='done')rg=sv}
 function rPlay(){const a=audio();hush();const t=a.currentTime+.05;piano(rg.cur,t,1.2,.28);voice(rg.cur,t+.05,2.4,.14,3.5)}
-function rFinish(){rg.phase='done';rg.cl=rg.cl??rg.rl??rg.start;rg.ch=rg.ch??rg.rh??rg.start;rg.rl=Math.min(rg.rl??rg.cl,rg.cl);rg.rh=Math.max(rg.rh??rg.ch,rg.ch);rg.type=rScore()[0].k;store.set('range',rg)}
+function rFinish(){rg.phase='done';rg.cl=rg.cl??rg.rl??rg.start;rg.ch=rg.ch??rg.rh??rg.start;rg.rl=Math.min(rg.rl??rg.cl,rg.cl);rg.rh=Math.max(rg.rh??rg.ch,rg.ch);rg.type=rScore()[0].k;rg.vt=rMezzo()?'Mz':rg.type;store.set('range',rg);setVoice(rg.vt)}
+function rMezzo(){const sc=rScore(),ks=[sc[0].k,sc[1].k].sort().join();return ks==='A,S'&&sc[0].s-sc[1].s<3}
 function rAns(k){
  rHist.push({...rg});const low=rg.phase==='low',m=rg.cur;
  if(k==='easy'){if(low)rg.cl=Math.min(rg.cl??m,m);else rg.ch=Math.max(rg.ch??m,m)}
@@ -843,14 +853,14 @@ function rAns(k){
 function rScore(){const lo=rg.cl,hi=rg.ch;return TYPES.map(([k,n,a,b])=>({k,n,s:Math.max(0,Math.min(hi,b)-Math.max(lo,a))-(Math.max(0,lo-a)+Math.max(0,b-hi))*.8-(Math.max(0,a-lo)+Math.max(0,hi-b))*.3})).sort((x,y)=>y.s-x.s)}
 function rRender(){
  const P=rg.phase;let st,pr,note='',info='',ctl;
- if(P==='start'){st='Before you start';pr='Is your speaking voice higher or lower?';ctl=B('hi','Higher','main')+B('lo','Lower');info='This only sets the first note.'}
+ if(P==='start'){st='Before you start';pr='Is your speaking voice higher or lower?';ctl=isHigh()?B('hi','Higher','main')+B('lo','Lower'):B('lo','Lower','main')+B('hi','Higher');info='This only sets the first note.'}
  else if(P!=='done'){st=P==='low'?'Going down':'Going up';pr='Sing this note on "ah". How did it feel?';note=nn(rg.cur);
   ctl=B('easy','Easy','main')+B('strain','Reached it, but it strained')+B('cant',"Couldn't sing it")+B('again','Play again')+(rHist.length?B('undo','Undo'):'')}
  else{const sc=rScore(),b=sc[0],s=sc[1],ib=TYPES.findIndex(x=>x[0]===b.k),is=TYPES.findIndex(x=>x[0]===s.k),btw=Math.abs(ib-is)===1&&b.s-s.s<3;
   const pair=[b,s].sort((x,y)=>TYPES.findIndex(t=>t[0]===x.k)-TYPES.findIndex(t=>t[0]===y.k));
   st='Your result';pr=btw?(pair[0].k==='S'&&pair[1].k==='A'?'Between soprano and alto (a mezzo-soprano)':`Between ${pair[0].n.toLowerCase()} and ${pair[1].n.toLowerCase()}`):`You're most likely a ${b.n.toLowerCase()}`;
   info=`Comfortable from ${nn(rg.cl)} to ${nn(rg.ch)}. You can reach ${nn(rg.rl)} to ${nn(rg.rh)}.`+(btw?` Either part can work; ${b.n.toLowerCase()} fits a little better.`:'');
-  ctl=B('use',`Sing ${b.n.toLowerCase()} in the exercises`,'main')+B('restart','Start over')}
+  info+=` Your voice is now set to ${VOICES[rg.vt||rg.type][0].toLowerCase()} everywhere in the app; you can change it at the top any time.`;ctl=B('restart','Start over')}
  $('#rStep').textContent=st;$('#rPrompt').textContent=pr;$('#rNote').textContent=note;$('#rInfo').textContent=info;$('#rCtl').innerHTML=ctl;
  let h=TYPES.map(([k,n,a,b])=>`<div class="rrow${P==='done'&&rg.type===k?' best':''}"><span>${n}</span><div class="trk"><span style="left:${pct(a)}%;width:${pct(b)-pct(a)}%"></span></div></div>`).join('');
  let you='';
@@ -870,9 +880,6 @@ $('#rCtl').addEventListener('click',e=>{
  else if(a==='again')rPlay();
  else if(a==='undo'){rg=rHist.pop();rRender();rPlay()}
  else if(a==='restart'){rg=fresh();rHist=[];store.set('range',null);rRender()}
- else if(a==='use'){const k=rg.type;vox=k==='S'||k==='A'?'hi':'lo';store.set('voice',vox);seg('#vox',vox);
-  if(!SETS[hs.n].includes(k))hs.n='5';if(hs.mv===k)hs.mv=k==='S'?'A':'S';hs.you=k;voiceSegs();ivReset();hReset();
-  $('#rInfo').textContent=`Saved. Exercises now use the ${vox==='hi'?'high':'low'} voice setting, and choir mode gives you the ${TYPES.find(t=>t[0]===k)[1].toLowerCase()} part.`}
 });
 rRender();
 
