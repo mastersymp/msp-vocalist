@@ -3,7 +3,7 @@
 "id": "amazing-grace",
 "title": "Amazing Grace",
 "author": "John Newton (1779)",
-"key": "G",
+"key": "",
 "note": "Public domain",
 "lyrics": "[Verse 1]\nAmazing grace! How sweet the sound\nThat saved a wretch like me!\nI once was lost, but now am found;\nWas blind, but now I see.\n\n[Verse 2]\n'Twas grace that taught my heart to fear,\nAnd grace my fears relieved;\nHow precious did that grace appear\nThe hour I first believed!\n\n[Verse 3]\nThrough many dangers, toils and snares,\nI have already come;\n'Tis grace hath brought me safe thus far,\nAnd grace will lead me home.\n\n[Verse 4]\nWhen we've been there ten thousand years,\nBright shining as the sun,\nWe've no less days to sing God's praise\nThan when we'd first begun."
 },
@@ -11,7 +11,7 @@
 "id": "holy-holy-holy",
 "title": "Holy, Holy, Holy",
 "author": "Reginald Heber (1826)",
-"key": "D",
+"key": "",
 "note": "Public domain",
 "lyrics": "[Verse 1]\nHoly, holy, holy! Lord God Almighty!\nEarly in the morning our song shall rise to Thee;\nHoly, holy, holy, merciful and mighty!\nGod in three Persons, blessed Trinity!\n\n[Verse 2]\nHoly, holy, holy! All the saints adore Thee,\nCasting down their golden crowns around the glassy sea;\nCherubim and seraphim falling down before Thee,\nWhich wert, and art, and evermore shalt be.\n\n[Verse 3]\nHoly, holy, holy! Lord God Almighty!\nAll Thy works shall praise Thy name, in earth, and sky, and sea;\nHoly, holy, holy, merciful and mighty!\nGod in three Persons, blessed Trinity!"
 },
@@ -19,7 +19,7 @@
 "id": "it-is-well",
 "title": "It Is Well with My Soul",
 "author": "Horatio Spafford (1873)",
-"key": "C",
+"key": "",
 "note": "Public domain",
 "lyrics": "[Verse 1]\nWhen peace, like a river, attendeth my way,\nWhen sorrows like sea billows roll;\nWhatever my lot, Thou hast taught me to say,\nIt is well, it is well with my soul.\n\n[Chorus]\nIt is well with my soul,\nIt is well, it is well with my soul.\n\n[Verse 2]\nThough Satan should buffet, though trials should come,\nLet this blest assurance control,\nThat Christ has regarded my helpless estate,\nAnd hath shed His own blood for my soul.\n\n[Chorus]\nIt is well with my soul,\nIt is well, it is well with my soul.\n\n[Verse 3]\nAnd Lord, haste the day when my faith shall be sight,\nThe clouds be rolled back as a scroll;\nThe trump shall resound, and the Lord shall descend,\nEven so, it is well with my soul.\n\n[Chorus]\nIt is well with my soul,\nIt is well, it is well with my soul."
 },
@@ -27,7 +27,7 @@
 "id": "come-thou-fount",
 "title": "Come, Thou Fount of Every Blessing",
 "author": "Robert Robinson (1758)",
-"key": "D",
+"key": "",
 "note": "Public domain",
 "lyrics": "[Verse 1]\nCome, Thou Fount of every blessing,\nTune my heart to sing Thy grace;\nStreams of mercy, never ceasing,\nCall for songs of loudest praise.\nTeach me some melodious sonnet,\nSung by flaming tongues above;\nPraise the mount! I'm fixed upon it,\nMount of Thy redeeming love.\n\n[Verse 2]\nO to grace how great a debtor\nDaily I'm constrained to be!\nLet Thy goodness, like a fetter,\nBind my wandering heart to Thee.\nProne to wander, Lord, I feel it,\nProne to leave the God I love;\nHere's my heart, O take and seal it,\nSeal it for Thy courts above."
 },
@@ -35,23 +35,23 @@
 "id": "we-exalt-thee",
 "title": "We Exalt Thee",
 "author": "Pete Sanchez Jr.",
-"key": "C",
-"note": "Chart in C (the chart says the original is in D). Repeat as needed; you can sing \"I exalt Thee\" near the end.",
+"key": "",
+"note": "Repeat as needed; you can sing \"I exalt Thee\" near the end.",
 "lyrics": "[Verse]\nFor Thou, O Lord,\nArt high above all the earth;\nThou art exalted far above\nAll gods.\n\n[Verse]\nFor Thou, O Lord,\nArt high above all the earth;\nThou art exalted far above\nAll gods.\n\n[Verse]\nFor Thou, O Lord,\nArt high above all the earth;\nThou art exalted far above\nAll gods.\n\n[Chorus]\nWe exalt Thee,\nWe exalt Thee,\nWe exalt Thee,\nO Lord.\n\nWe exalt Thee,\nWe exalt Thee,\nWe exalt Thee,\nO Lord."
 },
 {
 "id": "how-great-is-our-god",
 "title": "How Great Is Our God",
 "author": "Chris Tomlin",
-"key": "A",
-"note": "Key of A (chart uses capo 2).",
+"key": "",
+"note": "",
 "lyrics": "[Verse 1]\nThe splendor of a King, clothed in majesty,\nLet all the earth rejoice, all the earth rejoice.\nHe wraps Himself in light, and darkness tries to hide,\nAnd trembles at His voice, trembles at His voice.\n\n[Chorus]\nHow great is our God, sing with me,\nHow great is our God, and all will see,\nHow great, how great is our God.\n\n[Verse 2]\nAge to age He stands, and time is in His hands,\nBeginning and the end, beginning and the end.\nThe Godhead, three in one: Father, Spirit, Son,\nThe Lion and the Lamb, the Lion and the Lamb.\n\n[Chorus]\nHow great is our God, sing with me,\nHow great is our God, and all will see,\nHow great, how great is our God.\n\n[Bridge]\nName above all names,\nWorthy of all praise,\nMy heart will sing\nHow great is our God.\n\nName above all names,\nWorthy of all praise,\nMy heart will sing\nHow great is our God.\n\n[Chorus]\nHow great is our God, sing with me,\nHow great is our God, and all will see,\nHow great, how great is our God.\n(Sing 4 times)\n\n[Outro]\nHow great is our God, sing with me,\nHow great is our God, and all will see,\nHow great, how great is our God."
 },
 {
 "id": "blessed-be-the-lord-god-almighty",
 "title": "Blessed Be the Lord God Almighty",
 "author": "Bob Fitts",
-"key": "C",
+"key": "",
 "note": "Repeat as desired.",
 "lyrics": "[Intro]\nBlessed be the Lord God Almighty,\nWho was and is and is to come;\nBlessed be the Lord God Almighty,\nWho reigns forevermore.\n\n[Verse]\nFather in heaven, how we love You;\nWe lift Your name in all the earth.\nMay Your kingdom be established in our praises,\nAs Your people declare Your mighty works.\n\n[Chorus]\nBlessed be the Lord God Almighty,\nWho was and is and is to come;\nBlessed be the Lord God Almighty,\nWho reigns forevermore."
 },
@@ -59,15 +59,15 @@
 "id": "psalm-23-i-am-not-alone",
 "title": "Psalm 23 (I Am Not Alone)",
 "author": "People & Songs",
-"key": "C",
-"note": "Chart in C (the chart says the original is in E).",
+"key": "",
+"note": "",
 "lyrics": "[Verse 1]\nThe Lord is my Shepherd,\nHe goes before me,\nDefender behind me,\nI won't fear.\n\nI'm filled with anointing,\nMy cup's overflowing,\nNo weapon can harm me,\nI won't fear.\n\n[Chorus]\nHallelujah, I am not alone,\nHe's my Comfort,\nAlways holds me close.\n\n[Verse 2]\nHe always guides me\nThrough mountains and valleys,\nHis joy is refreshing,\nRestores my soul.\n\n[Verse 3]\nMercy and goodness\nGive me assurance\nThat I'll see His glory face to face.\n\n[Chorus]\nHallelujah, I am not alone,\nHe's my Comfort,\nAlways holds me close.\n(Repeat)\n\n[Bridge]\nYour Spirit lives within me,\nSo I will walk in Your peace;\nYour Spirit lives within me,\nMy victory, my victory.\n(Sing 4 times)\n\nMy victory, my victory,\nMy victory, my victory,\nMy victory, my victory,\nMy victory.\n\n[Chorus]\nHallelujah, I am not alone,\nHe's my Comfort,\nAlways holds me close.\n(Sing 3 times)"
 },
 {
 "id": "good-christian-men-rejoice",
 "title": "Good Christian Men, Rejoice",
 "author": "Traditional, translated by John M. Neale (1853)",
-"key": "C",
+"key": "",
 "note": "Public domain",
 "lyrics": "[Verse 1]\nGood Christian men, rejoice, with heart and soul and voice;\nGive ye heed to what we say: News! News! Jesus Christ is born today!\nOx and ass before Him bow, and He is in the manger now.\nChrist is born today! Christ is born today!\n\n[Verse 2]\nGood Christian men, rejoice, with heart and soul and voice;\nNow ye hear of endless bliss: Joy! Joy! Jesus Christ was born for this!\nHe hath opened heaven's door, and man is blessed evermore.\nChrist was born for this! Christ was born for this!\n\n[Verse 3]\nGood Christian men, rejoice, with heart and soul and voice;\nNow ye need not fear the grave: Peace! Peace! Jesus Christ was born to save!\nCalls you one and calls you all to gain His everlasting hall.\nChrist was born to save! Christ was born to save!"
 },
@@ -75,23 +75,23 @@
 "id": "god-rest-ye-merry-gentlemen",
 "title": "God Rest Ye Merry, Gentlemen",
 "author": "Traditional English carol",
-"key": "Am",
-"note": "Public domain. Chart in A minor (the chart's header says E minor).",
+"key": "",
+"note": "Public domain",
 "lyrics": "[Verse 1]\nGod rest you merry, gentlemen, let nothing you dismay,\nFor Jesus Christ our Saviour was born upon this day,\nTo save us all from Satan's power when we were gone astray.\n\n[Chorus]\nO tidings of comfort and joy, comfort and joy,\nO tidings of comfort and joy.\n\n[Verse 2]\nFrom God our heavenly Father a blessed angel came,\nAnd unto certain shepherds brought tidings of the same,\nHow that in Bethlehem was born the Son of God by name.\n\n[Chorus]\nO tidings of comfort and joy, comfort and joy,\nO tidings of comfort and joy.\n\n[Verse 3]\nThe shepherds at those tidings rejoiced much in mind,\nAnd left their flocks a-feeding in tempest, storm and wind,\nAnd went to Bethlehem straightway this blessed Babe to find.\n\n[Chorus]\nO tidings of comfort and joy, comfort and joy,\nO tidings of comfort and joy.\n\n[Verse 4]\nBut when to Bethlehem they came whereat this Infant lay,\nThey found Him in a manger where oxen feed on hay;\nHis mother Mary kneeling unto the Lord did pray.\n\n[Chorus]\nO tidings of comfort and joy, comfort and joy,\nO tidings of comfort and joy.\n\n[Verse 5]\nNow to the Lord sing praises, all you within this place,\nAnd with true love and brotherhood each other now embrace;\nThis holy tide of Christmas all other doth deface.\n\n[Chorus]\nO tidings of comfort and joy, comfort and joy,\nO tidings of comfort and joy."
 },
 {
 "id": "o-come-let-us-adore-him",
 "title": "O Come Let Us Adore Him",
 "author": "Hillsong Worship",
-"key": "C",
-"note": "Chart in C (the chart says the original is in D).",
+"key": "",
+"note": "",
 "lyrics": "[Verse 1]\nO come, all ye faithful,\nJoyful and triumphant,\nO come ye, O come ye\nTo Bethlehem.\nCome and behold Him,\nBorn the King of angels.\n\n[Pre-Chorus]\nO come let us adore Him,\nO come let us adore Him,\nO come let us adore Him,\nChrist the Lord.\n\n[Chorus]\nOh come, all ye faithful,\nCome let us adore Him;\nOh come, all ye faithful,\nCome let us adore Him.\n\n[Verse 2]\nSing, choirs of angels,\nSing in exultation,\nSing, all ye citizens\nOf heaven above:\nGlory to God,\nGlory in the highest.\n\n[Pre-Chorus]\nO come let us adore Him,\nO come let us adore Him,\nO come let us adore Him,\nChrist the Lord.\n\n[Chorus]\nOh come, all ye faithful,\nCome let us adore Him;\nOh come, all ye faithful,\nCome let us adore Him.\nOh sing hallelujah,\nCome let us adore Him;\nOh sing hallelujah,\nCome let us adore Him.\n\n[Verse 3]\nYes, Lord, we greet Thee,\nBorn this happy morning;\nJesus, to Thee\nBe all glory given;\nWord of the Father,\nNow in flesh appearing.\n\n[Pre-Chorus]\nO come let us adore Him,\nO come let us adore Him,\nO come let us adore Him,\nChrist the Lord.\n\n[Chorus (x2)]\nOh come, all ye faithful,\nCome let us adore Him;\nOh come, all ye faithful,\nCome let us adore Him.\nOh sing hallelujah,\nHe alone is worthy;\nOh sing hallelujah,\nHe alone is worthy."
 },
 {
 "id": "find-us-faithful",
 "title": "Find Us Faithful",
 "author": "Jon Mohr (sung by Steve Green)",
-"key": "C",
+"key": "",
 "note": "",
 "lyrics": "[Verse 1]\nWe're pilgrims on the journey of the narrow road,\nAnd those who've gone before us line the way,\nCheering on the faithful, encouraging the weary,\nTheir lives a stirring testament to God's sustaining grace.\n\n[Verse 2]\nSurrounded by so great a cloud of witnesses,\nLet us run the race not only for the prize,\nBut as those who've gone before us, let us leave to those behind us\nThe heritage of faithfulness passed on through godly lives.\n\n[Chorus]\nOh may all who come behind us find us faithful,\nMay the fire of our devotion light their way;\nMay the footprints that we leave lead them to believe,\nAnd the lives we live inspire them to obey.\nOh may all who come behind us find us faithful.\n\n[Verse 3]\nAfter all our hopes and dreams have come and gone,\nAnd our children sift through all we've left behind,\nMay the clues that they discover and the memories they uncover\nBecome the light that leads them to the road we each must find.\n\n[Chorus]\nOh may all who come behind us find us faithful,\nMay the fire of our devotion light their way;\nMay the footprints that we leave lead them to believe,\nAnd the lives we live inspire them to obey.\nOh may all who come behind us find us faithful."
 }
