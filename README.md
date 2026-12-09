@@ -9,10 +9,15 @@ A free, phone-first web app that helps vocalists in ministry train and practice.
 Tabs, in order:
 
 - **Drone** – a sustained pad in all 12 keys, major or minor (opens first).
+- **Pitch** – a live pitch meter: note lines, a dead-on indicator and a trail of the last few seconds.
 - **Range** – a two-minute range test that finds your voice type; the result sets your voice everywhere.
 - **Lyrics** – words-only song library, your own songs, set lists with a key per song (with a side panel of the whole set while performing), lyric import from PDF or photo, and song requests.
-- **Intervals** – name intervals by ear or sing them.
-- **Harmony** – sing a part over a melody and chords, by interval or as choir parts (S, A, T, Bar, B) in five styles.
+- **Train** – two exercises:
+  - **Intervals**: name intervals by ear or sing them.
+  - **Harmony**: sing a part over a melody and chords, by interval or as choir parts (S, A, T, Bar, B) in five styles.
+
+Pitch, Range and Train can listen through the microphone (pitch detection runs on the device; nothing is recorded or sent). "Can't use my microphone" switches back to self-rating.
+
 - **Vocal Remover** – makes a backing track (and optionally the vocal on its own) with an AI model that runs on the device.
 - **Guide** – a friendly how-to for every tab, install steps, feedback form and donation links.
 

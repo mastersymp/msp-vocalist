@@ -1,5 +1,5 @@
 // MSP Vocalist offline cache. Bump VERSION whenever you push a new index.html.
-const VERSION = 'vocalist-v11';
+const VERSION = 'vocalist-v12';
 const CORE = ['./', 'index.html', 'songs.json', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png', 'icons/icon-maskable-512.png', 'brand/msp-logo.png'];
 
 self.addEventListener('install', e => {

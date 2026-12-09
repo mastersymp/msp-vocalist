@@ -111,6 +111,23 @@ nav a.on{color:var(--wine2)}
 input[type=range]{width:100%;accent-color:var(--acc);min-height:40px}
 .tog{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:6px}
 .tog input{width:22px;height:22px;accent-color:var(--acc);flex:none}
+.microw{margin:2px 0 4px}.microw .seg button{font-size:13px;padding:7px 11px;min-height:38px}
+.tune{margin:12px auto 0;max-width:440px}
+.tn-bar{position:relative;height:22px;border-radius:11px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+.tn-ok{position:absolute;left:25%;width:50%;top:0;bottom:0;background:color-mix(in srgb,var(--acc) 20%,transparent)}
+.tn-bar::after{content:'';position:absolute;left:50%;top:3px;bottom:3px;width:2px;margin-left:-1px;background:var(--ink);opacity:.45}
+.tn-fill{position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--acc)}
+.tn-dot{position:absolute;top:50%;left:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--mute);opacity:.3;transition:left .08s linear}
+.tune[data-s=on] .tn-dot{background:var(--acc);opacity:1}.tune[data-s=sharp] .tn-dot,.tune[data-s=flat] .tn-dot{background:var(--gold);opacity:1}.tune[data-s=done] .tn-dot{background:var(--acc);opacity:1}
+.tn-lbl{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:2px}
+.tn-txt{font-weight:700;font-size:15px;margin-top:4px;min-height:1.3em;text-align:center}
+.mdlg{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}.mdlg[hidden]{display:none}
+.mbox{background:var(--paper);color:var(--ink);border-radius:16px;padding:20px 18px;max-width:440px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.35)}.mbox h2{margin:0 0 8px}
+#hRes{margin-top:10px}
+#trainBar{display:none;margin:14px 0 0}body.train #trainBar{display:inline-flex}#trainBar button{font-size:15px;padding:9px 18px}
+.pnote{font:800 clamp(52px,17vw,76px)/1 Figtree,system-ui,sans-serif;text-align:center;margin:4px 0 0}
+.pc{text-align:center;font-weight:700;font-size:16px;min-height:1.4em;color:var(--mute)}.pc.on{color:var(--acc)}
+#pCv{display:block;width:100%;height:270px;border-radius:12px;background:var(--soft);border:1px solid var(--line);margin-top:12px;touch-action:pan-y}
 .rnote{font:800 clamp(44px,14vw,64px)/1 Figtree,system-ui,sans-serif;margin:10px 0 2px}
 .rnote:empty{display:none}
 .rrow{display:grid;grid-template-columns:5.2em minmax(0,1fr);align-items:center;gap:8px;min-height:30px;font-size:14px;font-weight:600}
@@ -151,9 +168,29 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
 <aside id="setSide" aria-label="Whole set"><div class="sh"><b id="setOvSum">Whole set</b><button class="btn ib" id="setSideX" aria-label="Close">✕</button></div><ol id="setOvList"></ol></aside>
 <main>
 <div class="card" id="hello" hidden style="margin-top:12px"><p style="margin:12px 0 8px"><b>Welcome to MSP Vocalist!</b> New here? The quick guide shows what each tab does and how to get the most from it.</p><div class="row"><a class="btn main" href="#guide" id="helloGo">Show me how</a><a class="btn" href="#guide" id="helloInst" hidden>Install the app</a><button class="btn" id="helloX">Got it</button></div></div>
+<div class="seg" id="trainBar" role="tablist" aria-label="Train"><button data-v="intervals">Intervals</button><button data-v="harmony">Harmony</button></div>
+<section data-view="pitch">
+ <h1>Pitch meter</h1>
+ <p class="lede">Sing and see exactly where your pitch sits. The line shows the last few seconds, so you can see if a note wobbles, drifts or slides.</p>
+ <div class="microw"><div class="seg micSeg"><button data-v="on">🎤 Use my microphone</button><button data-v="off">Can’t use my microphone</button></div></div>
+ <div class="stage">
+  <div class="pnote" id="pNote">–</div>
+  <div class="pc" id="pCents">Tap Start, then sing</div>
+  <canvas id="pCv" aria-label="Pitch over the last few seconds, with a line for each note"></canvas>
+  <div class="tune" id="pTune" hidden><div class="tn-bar"><span class="tn-ok"></span><i class="tn-dot"></i><span class="tn-fill"></span></div><div class="tn-lbl"><span>Flat</span><span>Dead on</span><span>Sharp</span></div><div class="tn-txt"></div></div>
+  <div class="row" style="margin-top:14px"><button class="btn main" id="pGo">Start</button><button class="btn" id="pHear" hidden>Play the note</button></div>
+ </div>
+ <div class="card">
+  <label class="l" for="pTg">Aim for</label><select id="pTg"></select>
+  <p class="note" style="margin:8px 0 0">“Nearest note” follows whatever you sing. Pick a note to practise landing on it; its line is highlighted.</p>
+ </div>
+ <p class="note">Dead on means within 10 cents (a tenth of a semitone) of the note. Within 50 cents counts as on the note in Range and Train. If the drone is playing, headphones help the meter hear only you.</p>
+</section>
+
 <section data-view="intervals">
  <h1>Interval trainer</h1>
  <p class="lede">Hear two notes and name the distance between them, or hear one note and sing the interval yourself.</p>
+ <div class="microw"><div class="seg micSeg"><button data-v="on">🎤 Use my microphone</button><button data-v="off">Can’t use my microphone</button></div></div>
  <div class="row" style="justify-content:space-between;gap:12px">
   <div class="seg" id="ivMode"><button data-v="name">Name it</button><button data-v="sing">Sing it</button></div>
   <div class="score"><span><b id="ivRight">0</b>right</span><span><b id="ivStreak">0</b>streak</span><span><b id="ivBest">0</b>best</span></div>
@@ -163,6 +200,7 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
   <div class="prompt" id="ivPrompt"></div>
   <svg class="kb" id="ivKb" role="img" aria-label="Keyboard showing the notes"></svg>
   <div class="keyl"><span><i style="background:#e3b505"></i>First note</span><span><i style="background:#7cc242"></i>Second note</span></div>
+  <div class="tune" id="ivTune" hidden><div class="tn-bar"><span class="tn-ok"></span><i class="tn-dot"></i><span class="tn-fill"></span></div><div class="tn-lbl"><span>Flat</span><span>On the note</span><span>Sharp</span></div><div class="tn-txt"></div></div>
   <div class="hint" id="ivHint"></div>
   <div class="row" style="margin-top:14px" id="ivCtl"></div>
  </div>
@@ -172,17 +210,20 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
   <span class="l">Direction</span><div class="seg" id="ivDir"><button data-v="up">Up</button><button data-v="down">Down</button><button data-v="both">Both</button></div>
   <p class="note" id="ivSet"></p>
  </div>
- <p class="note">Four levels, starting with 2nds, 3rds, 5ths and octaves. In Sing it, you check yourself by ear. Song hints are for intervals going up.</p>
+ <p class="note">Four levels, starting with 2nds, 3rds, 5ths and octaves. In Sing it, the app listens and tells you when you land on the note. With the microphone off, you check yourself by ear. Song hints are for intervals going up.</p>
 </section>
 
 <section data-view="harmony">
  <h1>Find the harmony</h1>
  <p class="lede">Chords play under a melody. Find the harmony that fits each chord, then check yourself by hearing both parts together.</p>
+ <div class="microw"><div class="seg micSeg"><button data-v="on">🎤 Use my microphone</button><button data-v="off">Can’t use my microphone</button></div></div>
  <div class="stage" style="margin-top:0">
   <div class="sub" id="hStep"></div>
   <div class="prompt" id="hPrompt"></div>
   <div class="roll"><svg id="hRoll" role="img" aria-label="Piano roll of the melody and your part"></svg></div>
   <div class="keyl" id="hLeg" style="flex-wrap:wrap"></div>
+  <div class="tune" id="hTune" hidden><div class="tn-bar"><span class="tn-ok"></span><i class="tn-dot"></i><span class="tn-fill"></span></div><div class="tn-lbl"><span>Flat</span><span>On the note</span><span>Sharp</span></div><div class="tn-txt"></div></div>
+  <div class="hint" id="hRes" hidden></div>
   <div class="row" style="margin-top:14px">
    <button class="btn" id="hMel">1. Hear melody</button>
    <button class="btn" id="hSing">2. Sing with it</button>
@@ -217,14 +258,14 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
   </div>
   <p class="score" style="margin-top:14px"><span><b id="hGood">0</b>nailed</span><span><b id="hTries">0</b>tried</span></p>
  </div>
- <p class="note">Tip: start the drone pad in the same key for a bed of sound underneath.</p>
+ <p class="note">Tip: start the drone pad in the same key for a bed of sound underneath. With the microphone on, wear headphones if you can, so the app hears you and not the melody.</p>
  <p class="note">The melodies are short worship-style lines written for practice, two for each progression. Where a 3rd, 5th or 6th would clash with the chord, the app moves that note onto the chord and circles it. Your part stays in your voice range.</p>
 </section>
 
 <section data-view="guide" class="gd">
  <h1>How to use MSP Vocalist</h1>
  <p class="lede">Tools to help you grow as a singer in ministry, whether you're brand new or have led worship for years. Everything runs on your phone, and nothing you sing or load is uploaded. You can come back to this guide any time from the <b>Guide</b> tab.</p>
- <ul class="gtoc"><li><a href="#g-start">Getting started</a></li><li><a href="#g-install">Install for offline use</a></li><li><a href="#g-drone">Drone</a></li><li><a href="#g-range">Range</a></li><li><a href="#g-lyrics">Lyrics</a></li><li><a href="#g-intervals">Intervals</a></li><li><a href="#g-harmony">Harmony</a></li><li><a href="#g-remover">Vocal Remover</a></li><li><a href="#g-plan">Practice plan</a></li><li><a href="#g-feedback">Feedback and support</a></li></ul>
+ <ul class="gtoc"><li><a href="#g-start">Getting started</a></li><li><a href="#g-install">Install for offline use</a></li><li><a href="#g-drone">Drone</a></li><li><a href="#g-pitch">Pitch</a></li><li><a href="#g-range">Range</a></li><li><a href="#g-lyrics">Lyrics</a></li><li><a href="#g-intervals">Train: Intervals</a></li><li><a href="#g-harmony">Train: Harmony</a></li><li><a href="#g-mic">Microphone</a></li><li><a href="#g-remover">Vocal Remover</a></li><li><a href="#g-plan">Practice plan</a></li><li><a href="#g-feedback">Feedback and support</a></li></ul>
  <div class="card" id="g-start">
   <h2>Getting started</h2>
   <ul>
@@ -236,7 +277,7 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
  </div>
  <div class="card" id="g-install">
   <h2>Install for offline use</h2>
-  <p>Installing puts MSP Vocalist on your home screen. It then opens full screen like an app, and Drone, Range, Lyrics, Intervals and Harmony work with no internet, at church too. It picks up new songs and updates whenever you're online.</p>
+  <p>Installing puts MSP Vocalist on your home screen. It then opens full screen like an app, and Drone, Pitch, Range, Lyrics and Train work with no internet, at church too. It picks up new songs and updates whenever you're online.</p>
   <p class="note" id="instState" hidden></p>
   <div class="row" id="instRow" hidden><button class="btn main" id="instBtn">Install MSP Vocalist</button></div>
   <div class="row" id="updRow" hidden><button class="btn main" id="updBtn">Check for updates</button><span class="note" id="updMsg"></span></div>
@@ -259,21 +300,42 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
   </ul>
   <a class="btn go" href="#drone">Open Drone</a>
  </div>
+ <div class="card" id="g-pitch">
+  <h2>Pitch</h2>
+  <p>A live pitch meter. Sing and watch where your voice sits against the note lines.</p>
+  <ul>
+   <li>Tap <b>Start</b> and sing. The big letter is the nearest note, and the dot shows how far above or below it you are. It turns green when you’re dead on.</li>
+   <li>The line behind the dot is the last few seconds, so you can spot wobbles, slides and notes that drift flat at the end.</li>
+   <li>Choose a note under <b>Aim for</b> to practise landing on it. <b>Play the note</b> lets you hear it first.</li>
+  </ul>
+  <a class="btn go" href="#pitch">Open Pitch</a>
+ </div>
  <div class="card" id="g-range">
   <h2>Range</h2>
   <p>Find out which notes you can sing comfortably and which voice type you're closest to (soprano, mezzo-soprano, alto, tenor, baritone or bass, or in between).</p>
   <ul>
-   <li>Warm up first. The app plays a note; sing it on an easy "ah" and say how it felt. It goes down, then up. It takes about two minutes.</li>
+   <li>Warm up first. The app plays a note; sing it on an easy "ah" and hold it. With the microphone on, the note only counts once the app hears you hold it in tune for about a second. Then say how it felt. It goes down, then up. It takes about two minutes.</li>
    <li>Never push or strain. If a note hurts or cracks, tap "Couldn't sing it".</li>
    <li>When you finish, your voice type is set for you everywhere in the app, and exercises use the notes you said were comfortable. You can still change it with the menu at the top.</li>
   </ul>
   <a class="btn go" href="#range">Open Range</a>
  </div>
+ <div class="card" id="g-mic">
+  <h2>Microphone</h2>
+  <p>Pitch, Range and Train (Intervals and Harmony) can listen to you sing and tell you if you’re on the note, so you don’t have to judge yourself.</p>
+  <ul>
+   <li>Listening happens on your phone only. Nothing is recorded or sent anywhere.</li>
+   <li>The first time, a quick check asks for the microphone and has you sing any note.</li>
+   <li>A quiet room works best. Headphones help a lot in Harmony, so the app hears you and not the melody.</li>
+   <li>Can’t use the microphone, or rather not? Tap <b>Can’t use my microphone</b> at the top of those screens. Everything still works, and you rate yourself instead.</li>
+  </ul>
+  <button class="btn" id="gMicChk">Run the microphone check</button>
+ </div>
  <div class="card" id="g-lyrics">
   <h2>Lyrics</h2>
   <p>Song words in big, clear text for rehearsal or on stage.</p>
   <ul>
-   <li>Search the library, then tap a song. Use <b>A−</b> and <b>A+</b> to change the text size, and <b>Drone in this key</b> to sing over a pad.</li>
+   <li>Search the library, then tap a song. Use <b>A−</b> and <b>A+</b> to change the text size.</li>
    <li><b>Add my own song</b> saves a song on this phone only. Put section names in square brackets, like [Verse 1] or [Chorus].</li>
    <li><b>Set lists:</b> tap <b>Set lists</b>, then <b>New set list</b>. Name it (for example "Sunday 14 December"), tap <b>Add songs</b>, and pick the key for each song in that set. Use the arrows to change the order. On the day, tap <b>Start the set</b> and use <b>Next</b> and <b>Previous</b> to move through the songs. Tap the <b>☰</b> button between Previous and Next to open the whole set in a side panel on the left, with each song’s key, and jump to any song. On a wide screen it stays open beside the lyrics. <b>Drone in this key</b> uses the set list's key.</li>
    <li><b>Import PDF or photo</b> reads the words from a lyric sheet (a PDF, a scan, or a photo you take) and opens them as a new song for you to check and save. Chords are left out.</li>
@@ -282,23 +344,23 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
   <a class="btn go" href="#lyrics">Open Lyrics</a>
  </div>
  <div class="card" id="g-intervals">
-  <h2>Intervals</h2>
+  <h2>Train: Intervals</h2>
   <p>An interval is the distance between two notes. Hearing them well is the foundation for singing harmony and learning songs quickly.</p>
   <ul>
    <li><b>Name it:</b> listen to two notes and pick the interval.</li>
-   <li><b>Sing it:</b> you hear one note, sing the interval, then hear the answer and judge yourself honestly.</li>
+   <li><b>Sing it:</b> you hear one note, then sing the interval. With the microphone on, a needle shows if you’re flat or sharp, and the app marks it right once you hold the note. With it off, you hear the answer and judge yourself honestly.</li>
    <li>Start on <b>Beginner</b> and move up when your streak is steady. Choose whether notes go up, down or both.</li>
    <li>Song hints (like the start of a familiar tune) help you remember how each interval sounds.</li>
   </ul>
   <a class="btn go" href="#intervals">Open Intervals</a>
  </div>
  <div class="card" id="g-harmony">
-  <h2>Harmony</h2>
+  <h2>Train: Harmony</h2>
   <p>Practise finding a harmony part over a melody, just like singing on a worship team or in a choir.</p>
   <ol>
    <li><b>Hear melody:</b> listen to the tune with the chords underneath.</li>
-   <li><b>Sing with it:</b> the melody plays again while you sing your harmony. You get your starting note first.</li>
-   <li><b>Check:</b> hear the melody and the correct part together, with your part shown in gold. Then rate yourself.</li>
+   <li><b>Sing with it:</b> the melody plays again while you sing your harmony. You get your starting note first. With the microphone on, your singing shows as dots on the chart (green is in tune), and you get a score at the end.</li>
+   <li><b>Check:</b> hear the melody and the correct part together, with your part shown in gold. With the microphone off, rate yourself.</li>
   </ol>
   <ul>
    <li><b>By interval</b> gives you one part (for example a 3rd above). <b>Choir parts</b> lets you pick how many parts, who has the melody, which part you sing, and a harmony style.</li>
@@ -321,8 +383,8 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
   <h2>A 15-minute practice plan</h2>
   <ol>
    <li><b>Warm up (3 min):</b> hum and sing slow scales over the Drone.</li>
-   <li><b>Ear training (4 min):</b> a round of Intervals at your level.</li>
-   <li><b>Harmony (5 min):</b> learn one part with Harmony, slow first, then at Medium.</li>
+   <li><b>Ear training (4 min):</b> a round of Intervals (in Train) at your level.</li>
+   <li><b>Harmony (5 min):</b> learn one part with Harmony (in Train), slow first, then at Medium.</li>
    <li><b>Song (3 min):</b> sing a song from Lyrics over a backing track or the drone.</li>
   </ol>
   <p class="note">Questions or ideas? Email mastersymproductions@outlook.com.</p>
@@ -363,16 +425,18 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
 <section data-view="range">
  <h1>Find my range</h1>
  <p class="lede">Sing each note the app plays and say how it felt. We go down until you run out of notes, then up. It takes about two minutes.</p>
+ <div class="microw"><div class="seg micSeg"><button data-v="on">🎤 Use my microphone</button><button data-v="off">Can’t use my microphone</button></div></div>
  <div class="stage">
   <div class="sub" id="rStep"></div>
   <div class="prompt" id="rPrompt"></div>
   <div class="rnote" id="rNote"></div>
+  <div class="tune" id="rTune" hidden><div class="tn-bar"><span class="tn-ok"></span><i class="tn-dot"></i><span class="tn-fill"></span></div><div class="tn-lbl"><span>Flat</span><span>On the note</span><span>Sharp</span></div><div class="tn-txt"></div></div>
   <div class="sub" id="rInfo"></div>
   <div class="row" style="margin-top:14px" id="rCtl"></div>
  </div>
  <div class="card"><span class="l">Where you fit</span><div id="rChart"></div></div>
  <p class="note">Warm up first, and sing on an easy "ah". Never push or force a note. If it hurts or cracks, tap "Couldn't sing it".</p>
- <p class="note">These are typical choir ranges, and notes go a whole tone at a time. The app can’t hear you, so your result is only as good as your honest answers. Most voices sit between two types, and the result will say so.</p>
+ <p class="note">These are typical choir ranges, and notes go a whole tone at a time. <span id="rMicNote"></span> Most voices sit between two types, and the result will say so.</p>
 </section>
 <section data-view="lyrics">
  <div id="lyList">
@@ -494,13 +558,21 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
 
 <nav>
  <a href="#drone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M7 12h1.5l1.5-3 2 6 2-6 1.5 3H17"/></svg>Drone</a>
+ <a href="#pitch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h18M3 12h18M3 17h18" stroke-opacity=".45"/><path d="M3 16c3 0 4-8 7-8s3 5 6 5 3-1 5-1"/></svg>Pitch</a>
  <a href="#range"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20v-4M10 20v-8M15 20v-12M20 20V4"/></svg>Range</a>
  <a href="#lyrics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 11h16M4 16h10"/></svg>Lyrics</a>
- <a href="#intervals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="17" r="2.6"/><circle cx="17" cy="9" r="2.6"/><path d="M8.6 17V6M19.6 9V3"/></svg>Intervals</a>
- <a href="#harmony"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9c3-3 6 3 9 0s6-3 9 0M3 16c3-3 6 3 9 0s6-3 9 0"/></svg>Harmony</a>
+ <a href="#train"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="17" r="2.6"/><circle cx="17" cy="9" r="2.6"/><path d="M8.6 17V6M19.6 9V3"/></svg>Train</a>
  <a href="#backing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2M4 20 20 4"/></svg><span>Vocal<br>Remover</span></a>
  <a href="#guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5h.01"/></svg>Guide</a>
 </nav>
+
+<div id="micDlg" class="mdlg" hidden role="dialog" aria-modal="true" aria-labelledby="micH"><div class="mbox">
+ <h2 id="micH">Microphone check</h2>
+ <p id="micP">The app can listen while you sing and tell you if you’re on the note. Listening happens on this device only. Nothing is recorded or sent anywhere.</p>
+ <div class="tune" id="micTune" hidden><div class="tn-bar"><span class="tn-ok"></span><i class="tn-dot"></i><span class="tn-fill"></span></div><div class="tn-lbl"><span>Flat</span><span>On the note</span><span>Sharp</span></div><div class="tn-txt"></div></div>
+ <p class="note" id="micMsg"></p>
+ <div class="row" style="margin-top:10px"><button class="btn main" id="micGo">Allow microphone</button><button class="btn" id="micNo">Can’t use my microphone</button></div>
+</div></div>
 
 <script>
 {
@@ -515,7 +587,7 @@ function bindSeg(sel,v,fn){seg(sel,v);$$(sel+' button').forEach(b=>b.addEventLis
 let ac=null,master=null,bus=null;
 function audio(){
  if(!ac){const C=window.AudioContext||window.webkitAudioContext;ac=new C();const comp=ac.createDynamicsCompressor();master=ac.createGain();master.gain.value=.9;master.connect(comp);comp.connect(ac.destination);bus=ac.createGain();bus.connect(master)}
- try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+ try{if(navigator.audioSession)navigator.audioSession.type=MIC.stream?'play-and-record':'playback'}catch(e){}
  if(ac.state!=='running')ac.resume();
  return ac;
 }
@@ -544,6 +616,94 @@ function ooh(m,t,d,v=.2,pan=0,ah=false){
  lp.connect(g);let out=g;if(pan&&ac.createStereoPanner){const pn=ac.createStereoPanner();pn.pan.value=pan;g.connect(pn);out=pn}out.connect(bus);
 }
 
+/* ---------- microphone ---------- */
+// Pitch detection runs on the device (YIN). Nothing is recorded or uploaded.
+const micOK=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);
+const MIC={use:micOK&&store.get('mic','on')!=='off',checked:!!store.get('micok',false),stream:null,src:null,an:null,buf:null,from:0,cb:null,timer:0,noise:+store.get('micnoise',.004),hist:[]};
+const micUse=()=>MIC.use&&micOK;
+const mf=f=>69+12*Math.log2(f/440);
+function micSegs(){$$('.micSeg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.v==='on')===micUse()))))}
+function micSet(on){MIC.use=on&&micOK;store.set('mic',MIC.use?'on':'off');micSegs();if(!MIC.use){if(typeof pStop==='function')pStop();micStop()}rMic.heard=false;rRender();ivRender();hRender()}
+document.addEventListener('click',e=>{const b=e.target.closest('.micSeg button');if(!b)return;
+ if(b.dataset.v==='on'&&!micOK){hToast('This browser can’t use the microphone.');micSegs();return}
+ micSet(b.dataset.v==='on')});
+async function micStart(){
+ if(MIC.stream)return true;const a=audio();
+ try{if(navigator.audioSession)navigator.audioSession.type='play-and-record'}catch(e){}
+ try{MIC.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:false,autoGainControl:false}})}catch(e){MIC.stream=null;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(_){}return false}
+ MIC.src=a.createMediaStreamSource(MIC.stream);MIC.an=a.createAnalyser();MIC.an.fftSize=2048;MIC.src.connect(MIC.an);MIC.buf=new Float32Array(MIC.an.fftSize);
+ if(a.state!=='running')a.resume();return true;
+}
+function micStop(){clearInterval(MIC.timer);MIC.timer=0;MIC.cb=null;if(MIC.stream){MIC.stream.getTracks().forEach(t=>t.stop());MIC.stream=null}try{MIC.src&&MIC.src.disconnect()}catch(e){}MIC.src=MIC.an=null;
+ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}}
+function yin(b,sr){
+ const n=b.length,half=n>>1,minT=Math.max(2,Math.floor(sr/1300)),maxT=Math.min(half-2,Math.ceil(sr/62));let rms=0;for(let i=0;i<n;i++)rms+=b[i]*b[i];rms=Math.sqrt(rms/n);
+ if(rms<.002)return{rms,f:0,c:0};
+ const d=new Float32Array(maxT+2);for(let t=1;t<=maxT+1;t++){let s=0;for(let i=0;i<half;i++){const x=b[i]-b[i+t];s+=x*x}d[t]=s}
+ let run=0;d[0]=1;for(let t=1;t<=maxT+1;t++){run+=d[t];d[t]=run?d[t]*t/run:1}
+ let T=-1;for(let t=minT;t<=maxT;t++)if(d[t]<.15){while(t<maxT&&d[t+1]<d[t])t++;T=t;break}
+ if(T<0)return{rms,f:0,c:0};
+ const x0=d[T-1],x1=d[T],x2=d[T+1],den=x0+x2-2*x1,sh=den?(x0-x2)/(2*den):0;return{rms,f:sr/(T+sh),c:1-x1};
+}
+function micListen(cb){MIC.cb=cb;MIC.hist=[];clearInterval(MIC.timer);MIC.timer=setInterval(micTick,40)}
+function micPause(sec){MIC.from=ac.currentTime+sec+.25;MIC.hist=[]}
+function micTick(){
+ if(!MIC.an||!MIC.cb)return;MIC.an.getFloatTimeDomainData(MIC.buf);
+ const r=yin(MIC.buf,ac.sampleRate),t=ac.currentTime,quiet=t<MIC.from;let m=null;
+ if(!quiet&&r.f&&r.rms>Math.max(.006,MIC.noise*2.5))m=mf(r.f);
+ MIC.hist.push(m);if(MIC.hist.length>5)MIC.hist.shift();
+ const v=MIC.hist.filter(x=>x!=null).sort((a,b)=>a-b);
+ MIC.cb(v.length>=3?v[v.length>>1]:null,{t,rms:r.rms,quiet});
+}
+// progress (0..1) toward holding a note; short drop-outs are forgiven
+function holder(need=.9){let st=null,last=0;const f=(ok,t)=>{if(ok){if(st==null)st=t;last=t}else if(st!=null&&t-last>.25)st=null;return st==null?0:Math.min(1,(last-st)/need)};f.reset=()=>{st=null};return f}
+function tune(el,o){
+ el.hidden=false;const dot=el.querySelector('.tn-dot'),tx=el.querySelector('.tn-txt');el.querySelector('.tn-fill').style.width=((o.hold||0)*100)+'%';
+ if(o.done){el.dataset.s='done';dot.style.left='50%';tx.textContent=o.msg||'Got it!';return}
+ if(o.m==null||o.target==null){el.dataset.s='';dot.style.left='50%';tx.textContent=o.idle||'Listening… sing when you’re ready';return}
+ const c=(o.m-o.target)*100;dot.style.left=(50+Math.max(-100,Math.min(100,c))/2)+'%';
+ const s=Math.abs(c)<=50?'on':c>0?'sharp':'flat';el.dataset.s=s;
+ tx.textContent=o.msg||(s==='on'?'On the note. Hold it…':Math.abs(c)<100?(s==='sharp'?'A little sharp. Come down slightly':'A little flat. Go up slightly'):`You’re singing ${nn(Math.round(o.m))}. `+(s==='sharp'?'Come down':'Go higher'));
+}
+function micFail(){micSet(false);hToast('The microphone is blocked, so it’s switched off. To use it, allow the microphone for this site in your browser settings, then tap Use my microphone.',7000)}
+// make sure the mic is on; runs the one-time check the first time. Resolves true if listening is possible.
+let micDone=null;
+async function micEnsure(force){
+ if(!micUse())return false;if(MIC.stream&&!force)return true;
+ if(MIC.checked&&!force){const ok=await micStart();if(!ok)micFail();return ok}
+ return new Promise(res=>{micDone=res;micDlg('intro')});
+}
+let mcs=null;
+function micDlg(step){
+ const d=$('#micDlg'),go=$('#micGo'),no=$('#micNo'),msg=$('#micMsg'),tu=$('#micTune');d.hidden=false;
+ if(step==='intro'){$('#micP').hidden=false;tu.hidden=true;msg.textContent='Your browser will ask to use the microphone. Tap Allow.';go.textContent='Allow microphone';go.hidden=false;no.textContent='Can’t use my microphone';go.focus();mcs=null}
+}
+function micDlgClose(ok){$('#micDlg').hidden=true;if(MIC.cb===micChkFrame)MIC.cb=null;clearTimeout(mcs&&mcs.to);mcs=null;const r=micDone;micDone=null;if(r)r(ok)}
+async function micChkRun(){
+ const go=$('#micGo'),msg=$('#micMsg'),tu=$('#micTune');
+ if(mcs&&mcs.phase==='done'){micDlgClose(true);return}
+ if(mcs&&mcs.phase==='sing'){MIC.checked=true;store.set('micok',true);micDlgClose(true);return}
+ go.hidden=true;msg.textContent='Starting the microphone…';
+ if(!await micStart()){go.hidden=false;go.textContent='Try again';msg.textContent='The microphone is blocked or not available. Allow the microphone for this site in your browser settings and tap Try again, or tap Can’t use my microphone.';return}
+ $('#micP').hidden=true;msg.textContent='Stay quiet for a moment while we check the room…';tu.hidden=true;
+ mcs={phase:'quiet',rms:[],hold:holder(1),t0:ac.currentTime};MIC.from=0;micListen(micChkFrame);
+}
+function micChkFrame(m,info){
+ const c=mcs;if(!c)return;const tu=$('#micTune'),msg=$('#micMsg'),go=$('#micGo');
+ if(c.phase==='quiet'){c.rms.push(info.rms);if(info.t-c.t0>1.5){const v=c.rms.slice(5).sort((a,b)=>a-b);MIC.noise=Math.min(.03,v[v.length>>1]||.004);store.set('micnoise',MIC.noise);
+   c.phase='sing';c.t1=info.t;MIC.noise>.012?msg.textContent='Now sing any note on “ah” and hold it. (It’s a little noisy where you are; a quieter spot or headphones will help.)':msg.textContent='Now sing any note on “ah” and hold it.';tune(tu,{m:null,idle:'Listening…'})}return}
+ if(c.phase==='sing'){
+  const tg=m==null?null:Math.round(m),p=c.hold(m!=null&&Math.abs(m-tg)<.5,info.t);
+  tune(tu,{m,target:tg,hold:p,msg:m!=null?`We hear ${nn(tg)}. Keep holding…`:null,idle:'Listening…'});
+  if(p>=1){c.phase='done';MIC.checked=true;store.set('micok',true);MIC.cb=null;tune(tu,{done:1,hold:1,msg:`We heard you sing ${nn(tg)}. You’re all set.`});
+   msg.textContent=(MIC.noise>.012?'It’s a bit noisy where you are, so a quieter room will help. ':'')+'Tip: headphones work best in Harmony, so the app hears you and not the melody.';go.hidden=false;go.textContent='Start';go.focus()}
+  else if(info.t-c.t1>8&&go.hidden){msg.textContent='We can’t hear you clearly yet. Move closer to the phone and sing a little louder, on one steady note.';go.hidden=false;go.textContent='Continue anyway'}
+ }
+}
+$('#micGo').onclick=micChkRun;
+$('#micNo').onclick=()=>{micSet(false);micDlgClose(false)};
+$('#gMicChk').onclick=async()=>{if(!micOK){hToast('This browser can’t use the microphone.');return}if(!micUse())micSet(true);await micEnsure(true);micStop()};
+
 /* ---------- voice range ---------- */
 const VOICES={S:['Soprano',60,79],Mz:['Mezzo-soprano',57,77],A:['Alto',53,74],T:['Tenor',48,67],Bar:['Baritone',45,64],B:['Bass',40,60]};
 let vt=store.get('vtype',null);if(!VOICES[vt]){const rr=store.get('range',null);vt=rr&&rr.phase==='done'&&VOICES[rr.vt||rr.type]?(rr.vt||rr.type):(store.get('voice','hi')==='lo'?'Bar':'A')}
@@ -560,17 +720,32 @@ $('#vox').addEventListener('change',e=>{const v=e.target.value;if(v==='?'){e.tar
 /* ---------- intervals ---------- */
 const IV=[['Unison',''],['Minor 2nd','the Jaws theme'],['Major 2nd','Happy Birthday ("-py birth-")'],['Minor 3rd','Greensleeves ("A-las")'],['Major 3rd','Kumbaya ("Kum-ba")'],['Perfect 4th','Amazing Grace ("A-maz-")'],['Tritone','Maria from West Side Story ("Ma-ri-")'],['Perfect 5th','Twinkle Twinkle ("-kle twin-")'],['Minor 6th',''],['Major 6th','My Bonnie ("My Bon-")'],['Minor 7th','Somewhere from West Side Story ("There\'s a")'],['Major 7th',''],['Octave','Somewhere Over the Rainbow ("Some-where")']];
 const LV=[[2,4,7,12],[2,3,4,5,7,9,12],[1,2,3,4,5,7,8,9,10,11,12],[1,2,3,4,5,6,7,8,9,10,11,12]];
-const iv={mode:'name',lvl:+store.get('lvl',0),dir:store.get('dir','up'),q:null,phase:'idle',ok:false,right:0,streak:0,best:+store.get('best',0),last:-1};
+const ivMic=()=>iv.mode==='sing'&&micUse()&&!!MIC.stream;
+function ivFrame(m,info){
+ const q=iv.q,el=$('#ivTune');if(!q||iv.phase!=='ask'||iv.mode!=='sing')return;
+ if(info.quiet){tune(el,{m:null,idle:'Listen to the note…'});return}
+ if(!iv.t0)iv.t0=info.t;
+ const p=iv.hold(m!=null&&Math.abs(m-q.target)<=.5,info.t);let msg=null;
+ if(m!=null&&Math.abs(m-q.target)>.5){const k=Math.round(m)-q.root;
+  if(Math.abs(m-q.root)<=.5&&q.s)msg='That’s the first note. Now move to the interval';
+  else if(Math.abs(Math.abs(m-q.target)-12)<=.5)msg='Right note, but an octave '+(m>q.target?'too high':'too low');
+  else if(Math.abs(k)<=12&&k)msg=`That’s a ${IV[Math.abs(k)][0].toLowerCase()} ${k>0?'up':'down'}. `+(m>q.target?'Come down':'Go higher')}
+ if(p>=1){ivScore(true);iv.phase='done';iv.heard=true;ivRender();tune(el,{done:1,hold:1,msg:'Got it! You hit '+nn(q.target)});ivPlay();return}
+ tune(el,{m,target:q.target,hold:p,msg,idle:info.t-iv.t0>12?'Stuck? Tap Hear the note, or Show me.':'Listening… sing and hold the note'});
+}
+const iv={hold:holder(.8),t0:0,heard:false,mode:'name',lvl:+store.get('lvl',0),dir:store.get('dir','up'),q:null,phase:'idle',ok:false,right:0,streak:0,best:+store.get('best',0),last:-1};
 const B=(a,t,c='')=>`<button class="btn ${c}" data-a="${a}">${t}</button>`;
 function ivReset(){iv.q=null;iv.phase='idle';ivAnswers();ivRender()}
 function ivNew(){
  const set=LV[iv.lvl];let s;do{s=set[rnd(0,set.length-1)]}while(set.length>1&&s===iv.last);iv.last=s;
  const d=iv.dir==='both'?(Math.random()<.5?'up':'down'):iv.dir,[vl,vh]=vRange();
  const r=d==='up'?[vl+2,vh-s-2]:[vl+s+2,vh-2],root=rnd(Math.min(r[0],r[1]),Math.max(r[0],r[1]));
- iv.q={root,s,d,target:root+(d==='up'?s:-s)};iv.phase='ask';ivAnswers();ivRender();ivPlay();
+ iv.q={root,s,d,target:root+(d==='up'?s:-s)};iv.phase='ask';iv.hold.reset();iv.t0=0;ivAnswers();ivRender();ivPlay();
+ if(ivMic()){micListen(ivFrame)}
 }
 function ivPlay(together){
  const a=audio();hush();const t=a.currentTime+.06,q=iv.q;if(!q)return;
+ if(MIC.stream)micPause(together?2.3:(iv.mode==='name'||iv.phase!=='ask')?2.8:1.7);iv.hold&&iv.hold.reset();
  if(together){piano(q.root,t,2.2);piano(q.target,t,2.2);return}
  piano(q.root,t,1.6);if(iv.mode==='name'||iv.phase!=='ask')piano(q.target,t+.9,1.8);
 }
@@ -583,6 +758,7 @@ function ivRender(){
   marks[q.root]='#e3b505';
   if(P==='ask'){
    if(nm){st='Listen, then pick an answer below';pr='Which interval was that?';ctl=B('replay','Hear again')+B('together','Both at once')}
+   else if(ivMic()){st='Sing it and hold it. The app is listening';pr=`Sing a ${IV[q.s][0].toLowerCase()} ${q.s?(q.d==='up'?'above':'below'):'(same note)'} this note`;ctl=B('replay','Hear the note')+B('show','Show me')}
    else{st='Sing it, then reveal the answer';pr=`Sing a ${IV[q.s][0].toLowerCase()} ${q.s?(q.d==='up'?'above':'below'):'(same note)'} this note`;ctl=B('replay','Hear the note')+B('reveal','Reveal','main')}
   }else{
    marks[q.target]=q.s?'#7cc242':'#e3b505';pr=ivName(q);
@@ -594,6 +770,8 @@ function ivRender(){
  $('#ivStep').textContent=st;$('#ivPrompt').textContent=pr;$('#ivCtl').innerHTML=ctl;$('#ivHint').textContent=hint;
  const ms=q?[q.root,q.target]:[60];drawKb($('#ivKb'),Math.min(...ms)-Math.min(...ms)%12,marks);
  $('#ivAns').classList.toggle('off',P!=='ask');
+ const tu=$('#ivTune');if(!(iv.mode==='sing'&&micUse()&&q&&(P==='ask'||(P==='done'&&iv.heard))))tu.hidden=true;else if(P==='ask'&&tu.hidden)tune(tu,{m:null,idle:'Listen to the note…'});
+ if(P!=='done')iv.heard=false;
 }
 function drawKb(svg,low,marks){
  const W=[0,2,4,5,7,9,11],wh=[],bl=[];let x=0;
@@ -614,14 +792,15 @@ $('#ivAns').addEventListener('click',e=>{
  if(!ok)$(`#ivAns [data-s="${iv.q.s}"]`).classList.add('ok');
  ivScore(ok);iv.phase='done';ivRender();if(!ok)ivPlay();
 });
-$('#ivCtl').addEventListener('click',e=>{
+$('#ivCtl').addEventListener('click',async e=>{
  const a=e.target.closest('button')?.dataset.a;if(!a)return;
- if(a==='next')ivNew();else if(a==='replay')ivPlay();else if(a==='together')ivPlay(true);
+ if(a==='next'){if(iv.mode==='sing'&&micUse())await micEnsure();ivNew()}else if(a==='replay')ivPlay();
+ else if(a==='show'){ivScore(false);iv.phase='done';ivRender();ivPlay()}else if(a==='together')ivPlay(true);
  else if(a==='reveal'){iv.phase='reveal';ivRender();ivPlay()}
  else if(a==='yes'||a==='no'){ivScore(a==='yes');ivNew()}
 });
 function ivSetText(){$('#ivSet').textContent='This level: '+LV[iv.lvl].map(s=>IV[s][0]).join(', ')+'.'}
-bindSeg('#ivMode',iv.mode,v=>{iv.mode=v;hush();ivReset()});
+bindSeg('#ivMode',iv.mode,v=>{iv.mode=v;hush();if(v!=='sing')micStop();ivReset()});
 bindSeg('#ivLvl',iv.lvl,v=>{iv.lvl=+v;store.set('lvl',iv.lvl);ivSetText();ivReset()});
 bindSeg('#ivDir',iv.dir,v=>{iv.dir=v;store.set('dir',v);ivReset()});
 ivSetText();ivReset();
@@ -799,11 +978,36 @@ function schedulePass(kind,s,L){
 let play=null,raf=0,geo={W:300,T:1};
 function firstNote(t){const m=hLines().you[0].m,bd=60/+hs.tempo;piano(m,t,bd*2.5,.25);sing(m,t,bd*2,.16,'you')}
 function hPlay(kind){
+ if(hsc){hsc=null;if(MIC.cb===hFrame)MIC.cb=null;$('#hTune').hidden=true}
  const a=audio();hush();const L=hLines(),bd=60/+hs.tempo;let t0=a.currentTime+.08;
  if(hs.startNote&&kind==='sing'){firstNote(t0);t0+=bd*3}
  for(let i=0;i<4;i++)click(t0+i*bd,i===0);
  const s=t0+bd*4;schedulePass(kind,s,L);
  play={s,bd,total:L.total,kind,L,loop:hs.loop,queued:false};cancelAnimationFrame(raf);tick();
+}
+let hsc=null,hTrLast=[];
+function hScoreStart(){if(!(micUse()&&MIC.stream&&play&&play.kind==='sing'))return;
+ hsc={s0:play.s,bd:play.bd,total:play.total,L:play.L,lastB:-1,n:0,v:0,g:0,ch:hs.prog.map(()=>({v:0,g:0,c:0})),tr:[]};MIC.from=play.s;MIC.hist=[];$('#hRes').hidden=true;micListen(hFrame);hDraw()}
+function hExp(b){const L=hsc.L.you;for(const e of L)if(b>=e.b&&b<e.b+e.len)return e.m;return null}
+function hFrame(m,info){
+ const c=hsc,tu=$('#hTune');if(!c)return;if(info.quiet){tune(tu,{m:null,idle:'Get ready… sing your part when the melody starts'});return}
+ let b=(info.t-c.s0)/c.bd;if(play&&play.loop)b=((b%c.total)+c.total)%c.total;else if(b>c.total){hScoreEnd();return}
+ if(b<c.lastB){c.tr=[];hDraw()}c.lastB=b;
+ const exp=hExp(b);if(exp==null)return;c.n++;
+ let fm=null,ok=false;if(m!=null){const d=((m-exp+6)%12+12)%12-6;fm=exp+d;ok=Math.abs(d)<=.5;c.v++;if(ok)c.g++;const k=Math.min(c.ch.length-1,Math.floor(b/4));c.ch[k].v++;if(ok)c.ch[k].g++;else c.ch[k].c+=d}
+ tune(tu,{m:fm,target:exp,idle:'Sing your part'});
+ if(fm!=null){c.tr.push([b,fm,ok]);hDot(b,fm,ok)}
+}
+function hDot(b,m,ok){const g=$('#hTr');if(!g||!geo.Y)return;const x=8+b/geo.T*(geo.W-16),el=document.createElementNS('http://www.w3.org/2000/svg','circle');el.setAttribute('cx',x);el.setAttribute('cy',geo.Y(m));el.setAttribute('r',2.6);el.setAttribute('fill',ok?'#7cc242':'#ff8a65');g.appendChild(el)}
+function hScoreEnd(){
+ const c=hsc;if(!c)return;hsc=null;hTrLast=c.tr;if(MIC.cb===hFrame)MIC.cb=null;$('#hTune').hidden=true;
+ const res=$('#hRes');res.hidden=false;
+ if(c.n<10||c.v<c.n*.25){res.textContent='We could hardly hear you that time. Sing a little louder, move closer to the phone, or try headphones.';return}
+ const pc=Math.round(c.g/c.v*100);let worst=null;c.ch.forEach((x,i)=>{if(x.v>4){const r=x.g/x.v;if(!worst||r<worst.r)worst={r,i,x}}});
+ let t=`You were in tune ${pc}% of the time you sang.`;
+ if(pc>=70)t+=' Nicely done! That counts as nailed.';else if(pc>=45)t+=' Getting there.';else t+=' Keep at it: try My part alone, Slow speed or Loop.';
+ if(worst&&worst.r<.6&&pc<90){const off=worst.x.c/Math.max(1,worst.x.v-worst.x.g);t+=` Watch chord ${worst.i+1} (${chordName(hs.prog[worst.i])}), where you were mostly ${off>0?'sharp':'flat'}.`}
+ res.textContent=t;hs.tries++;if(pc>=70)hs.good++;$('#hGood').textContent=hs.good;$('#hTries').textContent=hs.tries;
 }
 function tick(){
  const line=$('#hHead');if(!play||!line)return;
@@ -812,19 +1016,20 @@ function tick(){
   if(b>=play.total&&play.queued){play.s+=play.total*play.bd;play.queued=false;b-=play.total}}
  const x=8+Math.max(0,Math.min(b,play.total))/geo.T*(geo.W-16);
  line.setAttribute('x1',x);line.setAttribute('x2',x);line.style.opacity=b<0||b>play.total?0:1;
- if(b>play.total+.3){play=null;line.style.opacity=0;return}
+ if(b>play.total+.3){play=null;line.style.opacity=0;if(hsc)hScoreEnd();return}
  raf=requestAnimationFrame(tick);
 }
 const roll=$('#hRoll');
 function hDraw(){
  const W=roll.clientWidth||300,H=roll.clientHeight||190,L=hLines(),all=[L.mel,L.you,...L.others].flat().map(e=>e.m),lo=Math.min(...all)-2,hi=Math.max(...all)+2,T=L.total;
- geo={W,T};const top=30,X=b=>8+b/T*(W-16),Y=m=>top+(hi-m)/(hi-lo)*(H-top-10),rh=Math.max(5,Math.min(12,(H-top-10)/(hi-lo)*1.4)),tn=L.T;
- let s='';
+ const top=30,X=b=>8+b/T*(W-16),Y=m=>top+(hi-m)/(hi-lo)*(H-top-10),rh=Math.max(5,Math.min(12,(H-top-10)/(hi-lo)*1.4)),tn=L.T;
+ const Yc=m=>Math.max(top,Math.min(H-6,Y(m)));geo={W,T,Y:Yc};let s='';
  hs.prog.forEach((r,i)=>{const x=X(i*4);if(i)s+=`<line x1="${x}" x2="${x}" y1="6" y2="${H-6}" stroke="#fff" stroke-opacity=".18"/>`;s+=`<text x="${x+6}" y="20" font-size="14" font-weight="700" fill="#fff">${chordName(r)}<tspan fill-opacity=".55" font-weight="600" font-size="12"> ${r}</tspan></text>`});
  for(let m=lo;m<=hi;m++)if(((m-tn)%12+12)%12===0)s+=`<line x1="0" x2="${W}" y1="${Y(m)}" y2="${Y(m)}" stroke="#fff" stroke-opacity=".25" stroke-dasharray="3 5"/>`;
  const bar=(n,m,c,op=1)=>`<rect x="${X(n.b)+1.5}" y="${Y(m)-rh/2}" width="${Math.max(4,X(n.b+n.len)-X(n.b)-3)}" height="${rh}" rx="${rh/2}" fill="${c}" fill-opacity="${op}"/>`;
  L.others.forEach(a=>a.forEach(e=>s+=bar(e,e.m,'#fff',.3)));L.mel.forEach(e=>s+=bar(e,e.m,'#fff'));
  if(hs.revealed)L.you.forEach(e=>{s+=bar(e,e.m,'#e3b505');if(e.bent)s+=`<circle cx="${X(e.b)+1.5+rh/2}" cy="${Y(e.m)}" r="${rh/2+3}" fill="none" stroke="#fff" stroke-width="1.5"/>`});
+ s+='<g id="hTr">'+((hsc&&hsc.tr)||hTrLast).map(([b,m,ok])=>`<circle cx="${X(b)}" cy="${Yc(m)}" r="2.6" fill="${ok?'#7cc242':'#ff8a65'}"/>`).join('')+'</g>';
  s+=`<line id="hHead" x1="8" x2="8" y1="4" y2="${H-4}" stroke="#e3b505" stroke-width="2" style="opacity:0"/>`;
  roll.innerHTML=s;
 }
@@ -848,20 +1053,20 @@ function hRender(){
  $('#hAll').textContent=c?'All parts together':'All harmonies together';
  $('#hSing').textContent=c?'2. Sing with the others':'2. Sing with it';$('#hChk').textContent=c?'3. Check: all parts':'3. Check: both parts';
  ['#hMel','#hSing','#hChk'].forEach((id,i)=>$(id).classList.toggle('main',i===st));
- $('#hPart').hidden=!hs.revealed;$('#hSelf').hidden=!hs.revealed;
+ $('#hPart').hidden=!hs.revealed;$('#hSelf').hidden=!hs.revealed||micUse();if(!hsc)$('#hTune').hidden=true;
  $('#hLeg').innerHTML=c?`<span><i style="background:#fff"></i>Melody (${VN[hs.mv]})</span><span><i style="background:#8a8a7e"></i>Other parts</span><span><i style="background:#e3b505"></i>You (${VN[hs.you]}), shown after you check</span>`:`<span><i style="background:#fff"></i>Melody</span><span><i style="background:#e3b505"></i>Your part (shown after you check)</span>`+(OFF[hs.part]!=null?`<span><i style="background:none;border:1.5px solid currentColor;border-radius:50%"></i>Moved to fit the chord</span>`:'');
  $('#hGood').textContent=hs.good;$('#hTries').textContent=hs.tries;
  hDraw();
 }
-function hReset(){play=null;hs.step=0;hs.revealed=false;hRender()}
+function hReset(){play=null;if(hsc){hsc=null;if(MIC.cb===hFrame)MIC.cb=null}hTrLast=[];$('#hRes').hidden=true;hs.step=0;hs.revealed=false;hRender()}
 $('#hMel').onclick=()=>{hPlay('mel');if(hs.step<1)hs.step=1;hRender()};
-$('#hSing').onclick=()=>{hPlay('sing');if(hs.step<2)hs.step=2;hRender()};
+$('#hSing').onclick=async()=>{if(micUse()&&!await micEnsure()){}hTrLast=[];hPlay('sing');if(hs.step<2)hs.step=2;hRender();hScoreStart()};
 $('#hChk').onclick=()=>{hs.revealed=true;hs.step=3;hRender();hPlay('both')};
 $('#hPart').onclick=()=>hPlay('part');
 $('#hAll').onclick=()=>{hs.revealed=true;hs.step=3;hRender();hPlay('all')};
-$('#hStop').onclick=()=>{hush();play=null;hDraw()};
+$('#hStop').onclick=()=>{hush();play=null;if(hsc)hScoreEnd();hDraw()};
 $('#hNew').onclick=()=>{hush();hs.var++;hGen();hReset()};
-$('#hFirst').onclick=()=>{const a=audio();hush();firstNote(a.currentTime+.05)};
+$('#hFirst').onclick=()=>{const a=audio();hush();if(MIC.stream)micPause(2);firstNote(a.currentTime+.05)};
 $('#hStart').onchange=e=>{hs.startNote=e.target.checked};
 $('#hLoop').onchange=e=>{hs.loop=e.target.checked;if(play)play.loop=hs.loop};
 $('#hSelf').addEventListener('click',e=>{const r=e.target.closest('[data-r]');if(!r)return;hs.tries++;hs.good+=+r.dataset.r;hush();hs.var++;hGen();hReset()});
@@ -934,11 +1139,23 @@ const R0=36,R1=86,pct=m=>(m-R0)/(R1-R0)*100;
 const fresh=()=>({phase:'start',start:57,cur:57,cl:null,ch:null,rl:null,rh:null,type:null});
 let rg=fresh(),rHist=[];
 {const sv=store.get('range',null);if(sv&&sv.phase==='done')rg=sv}
-function rPlay(){const a=audio();hush();const t=a.currentTime+.05;piano(rg.cur,t,1.2,.28);voice(rg.cur,t+.05,2.4,.14,3.5)}
-function rFinish(){rg.phase='done';rg.cl=rg.cl??rg.rl??rg.start;rg.ch=rg.ch??rg.rh??rg.start;rg.rl=Math.min(rg.rl??rg.cl,rg.cl);rg.rh=Math.max(rg.rh??rg.ch,rg.ch);rg.type=rScore()[0].k;rg.vt=rMezzo()?'Mz':rg.type;store.set('range',rg);setVoice(rg.vt)}
+function rPlay(){const a=audio();hush();const t=a.currentTime+.05;piano(rg.cur,t,1.2,.28);voice(rg.cur,t+.05,2.4,.14,3.5);
+ if(micUse()&&MIC.stream&&(rg.phase==='low'||rg.phase==='high')){rMic.hold.reset();rMic.t0=0;micPause(2.75);micListen(rFrame)}}
+const rMic={heard:false,hold:holder(.9),t0:0,used:false};
+function rFrame(m,info){
+ const el=$('#rTune');if(rg.phase!=='low'&&rg.phase!=='high')return;
+ if(rMic.heard){tune(el,{done:1,hold:1,msg:'Got it! Now tap how it felt.'});return}
+ if(info.quiet){tune(el,{m:null,idle:'Listen to the note…'});return}
+ if(!rMic.t0)rMic.t0=info.t;
+ const p=rMic.hold(m!=null&&Math.abs(m-rg.cur)<=.5,info.t);let msg=null;
+ if(m!=null&&Math.abs(Math.abs(m-rg.cur)-12)<=.5)msg='Right note, but an octave '+(m>rg.cur?'higher':'lower')+'. Sing the note you hear';
+ if(p>=1){rMic.heard=true;rMic.used=true;rRender();return}
+ tune(el,{m,target:rg.cur,hold:p,msg,idle:info.t-rMic.t0>10?'Can’t reach it? That’s fine. Tap Couldn’t sing it.':'Now sing it on “ah” and hold it'});
+}
+function rFinish(){rg.phase='done';rg.mic=rMic.used&&micUse();if(MIC.cb===rFrame)micStop();rg.cl=rg.cl??rg.rl??rg.start;rg.ch=rg.ch??rg.rh??rg.start;rg.rl=Math.min(rg.rl??rg.cl,rg.cl);rg.rh=Math.max(rg.rh??rg.ch,rg.ch);rg.type=rScore()[0].k;rg.vt=rMezzo()?'Mz':rg.type;store.set('range',rg);setVoice(rg.vt)}
 function rMezzo(){const sc=rScore(),ks=[sc[0].k,sc[1].k].sort().join();return ks==='A,S'&&sc[0].s-sc[1].s<3}
 function rAns(k){
- rHist.push({...rg});const low=rg.phase==='low',m=rg.cur;
+ rHist.push({...rg});rMic.heard=false;const low=rg.phase==='low',m=rg.cur;
  if(k==='easy'){if(low)rg.cl=Math.min(rg.cl??m,m);else rg.ch=Math.max(rg.ch??m,m)}
  if(k!=='cant'){if(low)rg.rl=Math.min(rg.rl??m,m);else rg.rh=Math.max(rg.rh??m,m)}
  const next=low?m-2:m+2;
@@ -949,13 +1166,18 @@ function rScore(){const lo=rg.cl,hi=rg.ch;return TYPES.map(([k,n,a,b])=>({k,n,s:
 function rRender(){
  const P=rg.phase;let st,pr,note='',info='',ctl;
  if(P==='start'){st='Before you start';pr='Is your speaking voice higher or lower?';ctl=isHigh()?B('hi','Higher','main')+B('lo','Lower'):B('lo','Lower','main')+B('hi','Higher');info='This only sets the first note.'}
- else if(P!=='done'){st=P==='low'?'Going down':'Going up';pr='Sing this note on "ah". How did it feel?';note=nn(rg.cur);
-  ctl=B('easy','Easy','main')+B('strain','Reached it, but it strained')+B('cant',"Couldn't sing it")+B('again','Play again')+(rHist.length?B('undo','Undo'):'')}
+ else if(P!=='done'){st=P==='low'?'Going down':'Going up';note=nn(rg.cur);
+  const lis=micUse()&&!!MIC.stream;
+  if(lis&&!rMic.heard){pr='Sing this note on "ah" and hold it';ctl=B('cant',"Couldn't sing it")+B('again','Play again')+(rHist.length?B('undo','Undo'):'')}
+  else{pr=lis?'Got it! How did it feel?':'Sing this note on "ah". How did it feel?';ctl=B('easy','Easy','main')+B('strain','Reached it, but it strained')+B('cant',"Couldn't sing it")+B('again','Play again')+(rHist.length?B('undo','Undo'):'')}}
  else{const sc=rScore(),b=sc[0],s=sc[1],ib=TYPES.findIndex(x=>x[0]===b.k),is=TYPES.findIndex(x=>x[0]===s.k),btw=Math.abs(ib-is)===1&&b.s-s.s<3;
   const pair=[b,s].sort((x,y)=>TYPES.findIndex(t=>t[0]===x.k)-TYPES.findIndex(t=>t[0]===y.k));
   st='Your result';pr=btw?(pair[0].k==='S'&&pair[1].k==='A'?'Between soprano and alto (a mezzo-soprano)':`Between ${pair[0].n.toLowerCase()} and ${pair[1].n.toLowerCase()}`):`You're most likely a ${b.n.toLowerCase()}`;
   info=`Comfortable from ${nn(rg.cl)} to ${nn(rg.ch)}. You can reach ${nn(rg.rl)} to ${nn(rg.rh)}.`+(btw?` Either part can work; ${b.n.toLowerCase()} fits a little better.`:'');
   info+=` Your voice is now set to ${VOICES[rg.vt||rg.type][0].toLowerCase()} everywhere in the app; you can change it at the top any time.`;ctl=B('restart','Start over')}
+ {const tu=$('#rTune');if(!(micUse()&&MIC.stream&&(P==='low'||P==='high')))tu.hidden=true;else if(rMic.heard)tune(tu,{done:1,hold:1,msg:'Got it! Now tap how it felt.'})}
+ $('#rMicNote').textContent=micUse()?'With the microphone on, a note only counts once the app hears you hold it in tune.':'The microphone is off, so the app can’t hear you, and your result is only as good as your honest answers.';
+ if(P==='done'&&rg.mic)info+=' Every note was checked with your microphone.';
  $('#rStep').textContent=st;$('#rPrompt').textContent=pr;$('#rNote').textContent=note;$('#rInfo').textContent=info;$('#rCtl').innerHTML=ctl;
  let h=TYPES.map(([k,n,a,b])=>`<div class="rrow${P==='done'&&rg.type===k?' best':''}"><span>${n}</span><div class="trk"><span style="left:${pct(a)}%;width:${pct(b)-pct(a)}%"></span></div></div>`).join('');
  let you='';
@@ -968,15 +1190,68 @@ function rRender(){
  h+=`<p class="note" style="margin:6px 0 0">Gold is where you're comfortable; the outline is everything you can reach.</p>`;
  $('#rChart').innerHTML=h;
 }
-$('#rCtl').addEventListener('click',e=>{
+$('#rCtl').addEventListener('click',async e=>{
  const a=e.target.closest('button')?.dataset.a;if(!a)return;
- if(a==='hi'||a==='lo'){rg=fresh();rg.start=rg.cur=a==='hi'?57:45;rg.phase='low';rHist=[];rRender();rPlay()}
+ if(a==='hi'||a==='lo'){if(micUse())await micEnsure();rg=fresh();rg.start=rg.cur=a==='hi'?57:45;rg.phase='low';rHist=[];rMic.heard=false;rMic.used=false;rRender();rPlay()}
  else if(a==='easy'||a==='strain'||a==='cant')rAns(a);
  else if(a==='again')rPlay();
- else if(a==='undo'){rg=rHist.pop();rRender();rPlay()}
+ else if(a==='undo'){rg=rHist.pop();rMic.heard=false;rRender();rPlay()}
  else if(a==='restart'){rg=fresh();rHist=[];store.set('range',null);rRender()}
 });
-rRender();
+rRender();micSegs();
+/* ---------- pitch meter ---------- */
+const pm={on:false,tg:store.get('ptg',''),hist:[],cur:null,center:null,raf:0,col:null};
+{const[vl,vh]=VOICES[vt].slice(1);let o='<option value="">Nearest note</option>';for(let m=36;m<=84;m++)o+=`<option value="${m}">${nn(m)}</option>`;$('#pTg').innerHTML=o;$('#pTg').value=pm.tg}
+$('#pTg').onchange=e=>{pm.tg=e.target.value;store.set('ptg',pm.tg);$('#pHear').hidden=!pm.tg;pm.center=null;pDraw()};
+$('#pHear').hidden=!pm.tg;
+function pCols(){const el=document.createElement('i');document.body.appendChild(el);const g=v=>{el.style.color=v;return getComputedStyle(el).color};
+ pm.col={ink:g('var(--ink)'),mute:g('var(--mute)'),line:g('var(--line)'),acc:g('var(--acc)'),gold:g('var(--gold)'),bg:g('var(--soft)')};el.remove()}
+function pFrame(m,info){pm.hist.push([info.t,m]);const cut=info.t-6;while(pm.hist.length&&pm.hist[0][0]<cut)pm.hist.shift();pm.cur=m;pText(m)}
+function pText(m){
+ const tg=pm.tg===''?null:+pm.tg,N=$('#pNote'),C=$('#pCents'),tu=$('#pTune');
+ if(m==null){C.classList.remove('on');C.textContent=pm.on?'Listening… sing a note':'Tap Start, then sing';if(tg==null)N.textContent='–';tune(tu,{m:null,idle:pm.on?'Listening…':' '});return}
+ const ref=tg??Math.round(m),c=Math.round((m-ref)*100),dead=Math.abs(c)<=10;
+ N.textContent=nn(tg??ref);
+ let t;if(tg!=null&&Math.abs(c)>=100){const k=Math.round(m-tg);t=`You’re on ${nn(Math.round(m))}, ${Math.abs(k)} semitone${Math.abs(k)===1?'':'s'} ${k>0?'above':'below'}`}
+ else t=dead?'Dead on ✓':`${c>0?'+':'−'}${Math.abs(c)} cents ${c>0?'sharp':'flat'}`;
+ C.textContent=t;C.classList.toggle('on',dead);
+ tune(tu,{m,target:ref,msg:dead?'Dead on':Math.abs(c)<=50?'Close':c>0?'Sharp':'Flat'});tu.dataset.s=dead?'on':Math.abs(c)<=50?'on':c>0?'sharp':'flat';
+}
+function pDraw(){
+ const cv=$('#pCv');if(!cv||!cv.isConnected)return;const r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1,W=r.width,H=r.height;if(!W)return;
+ if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+ if(!pm.col)pCols();const k=pm.col,x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
+ const tg=pm.tg===''?null:+pm.tg,want=tg??(pm.cur??(pm.center??60));
+ pm.center=pm.center==null?want:pm.center+(want-pm.center)*.12;
+ const span=8,lo=pm.center-span/2,Y=m=>H-((m-lo)/span)*H,L=44,R=W-26,now=ac?ac.currentTime:0;
+ x.font='600 12px Figtree,system-ui,sans-serif';x.textBaseline='middle';
+ for(let m=Math.floor(lo)-1;m<=Math.ceil(lo+span)+1;m++){const y=Y(m);if(y<-10||y>H+10)continue;const nat=[0,2,4,5,7,9,11].includes(((m%12)+12)%12),isT=tg===m;
+  x.strokeStyle=isT?k.acc:k.line;x.globalAlpha=isT?1:nat?1:.55;x.lineWidth=isT?3:nat?1.4:1;x.setLineDash(nat||isT?[]:[4,5]);x.beginPath();x.moveTo(L,y);x.lineTo(W-6,y);x.stroke();x.setLineDash([]);
+  x.globalAlpha=1;x.fillStyle=isT?k.acc:nat?k.ink:k.mute;x.fillText(nn(m),6,y)}
+ // dead-on band around the nearest note
+ const ref=tg??(pm.cur!=null?Math.round(pm.cur):null);
+ if(ref!=null){x.fillStyle=k.acc;x.globalAlpha=.13;x.fillRect(L,Y(ref+.1),W-6-L,Y(ref-.1)-Y(ref+.1));x.globalAlpha=1}
+ // trail
+ x.lineWidth=3;x.lineJoin='round';x.lineCap='round';let pen=false;x.strokeStyle=k.gold;x.beginPath();
+ for(const[t,m]of pm.hist){if(m==null){pen=false;continue}const px=R-(now-t)/6*(R-L),py=Y(m);if(px<L)continue;if(!pen){x.moveTo(px,py);pen=true}else x.lineTo(px,py)}
+ x.stroke();
+ // indicator
+ if(pm.cur!=null){const m=pm.cur,c=Math.abs((m-(tg??Math.round(m)))*100),col=c<=10?k.acc:c<=50?k.gold:'#e8603c',py=Math.max(8,Math.min(H-8,Y(m)));
+  if(c<=10){x.fillStyle=k.acc;x.globalAlpha=.25;x.beginPath();x.arc(R,py,15,0,7);x.fill();x.globalAlpha=1}
+  x.fillStyle=col;x.beginPath();x.arc(R,py,8,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=2;x.stroke()}
+}
+function pLoop(){pDraw();if(pm.on)pm.raf=requestAnimationFrame(pLoop)}
+async function pStart(){
+ if(!micUse()){hToast('The pitch meter needs the microphone. Tap Use my microphone to turn it on.',5000);return}
+ if(!await micEnsure())return;
+ pm.on=true;pm.hist=[];pm.cur=null;MIC.from=0;micListen(pFrame);$('#pGo').textContent='Stop';$('#pGo').classList.remove('main');pText(null);wake(true);cancelAnimationFrame(pm.raf);pLoop();
+}
+function pStop(){if(!pm.on)return;pm.on=false;if(MIC.cb===pFrame)micStop();cancelAnimationFrame(pm.raf);pm.cur=null;$('#pGo').textContent='Start';$('#pGo').classList.add('main');pText(null);if(!pad)wake(false);pDraw()}
+$('#pGo').onclick=()=>pm.on?pStop():pStart();
+$('#pHear').onclick=()=>{if(pm.tg==='')return;const a=audio();hush();if(MIC.stream)micPause(1.6);piano(+pm.tg,a.currentTime+.05,1.4,.3)};
+new ResizeObserver(()=>pDraw()).observe($('#pCv'));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{pm.col=null;pDraw()});
+
 
 /* ---------- lyrics ---------- */
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1216,16 +1491,19 @@ $('#aiVox').addEventListener('change',()=>aiRender());
 aiEnter();
 
 /* ---------- tabs ---------- */
-const VIEWS=['drone','intervals','harmony','range','lyrics','backing','guide'];
+const VIEWS=['drone','pitch','train','intervals','harmony','range','lyrics','backing','guide'];
 function route(){
  let v=location.hash.slice(1);if(!VIEWS.includes(v))v='drone';
+ if(v==='train')v=store.get('trainSub','intervals')==='harmony'?'harmony':'intervals';
+ const tr=v==='intervals'||v==='harmony';if(tr)store.set('trainSub',v);document.body.classList.toggle('train',tr);seg('#trainBar',v);
  $$('section[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
  document.body.classList.toggle('setmode',v==='lyrics'&&!$('#lySong').hidden&&!!(cur&&cur.set));if(typeof setSide==='function')setSide(false);
- $$('nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+v;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- hush();play=null;if(v==='harmony')hDraw();if(v==='guide'){store.set('helloSeen',true);$('#hello').hidden=true}scrollTo(0,0);
+ $$('nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+(tr?'train':v);a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ hush();play=null;if(hsc){hsc=null}pStop();micStop();if(!$('#micDlg').hidden)micDlgClose(false);if(v==='harmony')hDraw();if(v==='guide'){store.set('helloSeen',true);$('#hello').hidden=true}scrollTo(0,0);
 }
 $('section[data-view=guide]').addEventListener('click',e=>{const a=e.target.closest('.gtoc a,a.gjump');if(!a)return;e.preventDefault();const t=document.getElementById(a.getAttribute('href').slice(1));if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
 addEventListener('hashchange',route);
+$('#trainBar').addEventListener('click',e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.v});
 if(!store.get('helloSeen',false))$('#hello').hidden=false;
 const helloDone=()=>{store.set('helloSeen',true);$('#hello').hidden=true};$('#helloGo').addEventListener('click',helloDone);$('#helloX').onclick=helloDone;
 /* ---------- install and offline ---------- */
