@@ -314,7 +314,8 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
   <div id="donBox" hidden>
    <h2>Support MSP Vocalist</h2>
    <p>MSP Vocalist is free. If it helps you or your team, you can support its work with a gift.</p>
-   <a class="btn main" id="donBtn" href="#" target="_blank" rel="noopener">Give a donation</a>
+   <div class="row" id="donBtns"></div>
+   <p class="note" id="donNote" hidden></p>
   </div>
  </div>
 </section>
@@ -1143,8 +1144,11 @@ instUI();
 if('serviceWorker' in navigator&&(location.hostname==='mastersymp.github.io'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 /* ---------- feedback and donation ---------- */
-const DONATE_URL='';// MSP's donation page. Leave empty to hide the donation button.
-if(DONATE_URL){$('#donBox').hidden=false;$('#donBtn').href=DONATE_URL}
+// MSP's donation options. Fill in url (a link) and/or note (e.g. a Lynk handle). Options with neither stay hidden.
+const DONATE=[{label:'Give in USD',url:'',note:''},{label:'Give in JMD',url:'',note:''}];
+{const on=DONATE.filter(d=>d.url||d.note);if(on.length){$('#donBox').hidden=false;
+ $('#donBtns').innerHTML=on.filter(d=>d.url).map(d=>`<a class="btn main" href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.label)}</a>`).join('');
+ const notes=on.filter(d=>d.note).map(d=>`${d.label}: ${d.note}`);if(notes.length){$('#donNote').hidden=false;$('#donNote').textContent=notes.join(' · ')}}}
 let fbType='Bug';bindSeg('#fbType',fbType,v=>{fbType=v;fbLink()});
 $('#fbNote').textContent=`Feedback goes to ${RQ}.`;
 $('#fbDev').value=(()=>{const u=navigator.userAgent;const os=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':'';
