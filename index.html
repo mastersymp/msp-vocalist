@@ -6,6 +6,12 @@
 <title>MSP Vocalist</title>
 <meta name="claude:search" content="A phone-first app for singers in ministry. An interval trainer where you name intervals by ear or sing them back, a find-the-harmony exercise that plays a melody and lets you sing a part above or below it, and a drone pad that holds a sustained chord in any of the 12 keys, major or minor, a range finder that tells you if you are a soprano, alto, tenor, baritone or bass, a lyrics library with your own songs and song requests, and a vocal remover for songs on your phone, using an AI model that runs on the device. All sound is made in the browser; a green and gold design with a bottom tab bar, like an ear-training or tuning app.">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MSP Vocalist">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141410" media="(prefers-color-scheme: dark)">
 <style>
@@ -120,7 +126,7 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
  <button id="chip" title="Stop the drone">Drone</button>
 </header>
 <main>
-<div class="card" id="hello" hidden style="margin-top:12px"><p style="margin:12px 0 8px"><b>Welcome to MSP Vocalist!</b> New here? The quick guide shows what each tab does and how to get the most from it.</p><div class="row"><a class="btn main" href="#guide" id="helloGo">Show me how</a><button class="btn" id="helloX">Got it</button></div></div>
+<div class="card" id="hello" hidden style="margin-top:12px"><p style="margin:12px 0 8px"><b>Welcome to MSP Vocalist!</b> New here? The quick guide shows what each tab does and how to get the most from it.</p><div class="row"><a class="btn main" href="#guide" id="helloGo">Show me how</a><a class="btn" href="#guide" id="helloInst" hidden>Install the app</a><button class="btn" id="helloX">Got it</button></div></div>
 <section data-view="intervals">
  <h1>Interval trainer</h1>
  <p class="lede">Hear two notes and name the distance between them, or hear one note and sing the interval yourself.</p>
@@ -194,15 +200,28 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
 <section data-view="guide" class="gd">
  <h1>How to use MSP Vocalist</h1>
  <p class="lede">Tools to help you grow as a singer in ministry, whether you're brand new or have led worship for years. Everything runs on your phone, and nothing you sing or load is uploaded. You can come back to this guide any time from the <b>Guide</b> tab.</p>
- <ul class="gtoc"><li><a href="#g-start">Getting started</a></li><li><a href="#g-drone">Drone</a></li><li><a href="#g-range">Range</a></li><li><a href="#g-lyrics">Lyrics</a></li><li><a href="#g-intervals">Intervals</a></li><li><a href="#g-harmony">Harmony</a></li><li><a href="#g-remover">Vocal Remover</a></li><li><a href="#g-plan">Practice plan</a></li></ul>
+ <ul class="gtoc"><li><a href="#g-start">Getting started</a></li><li><a href="#g-install">Install for offline use</a></li><li><a href="#g-drone">Drone</a></li><li><a href="#g-range">Range</a></li><li><a href="#g-lyrics">Lyrics</a></li><li><a href="#g-intervals">Intervals</a></li><li><a href="#g-harmony">Harmony</a></li><li><a href="#g-remover">Vocal Remover</a></li><li><a href="#g-plan">Practice plan</a></li></ul>
  <div class="card" id="g-start">
   <h2>Getting started</h2>
   <ul>
    <li><b>Pick your voice:</b> use the menu at the top to choose Soprano, Mezzo-soprano, Alto, Tenor, Baritone or Bass. Every exercise then plays in your range: intervals, harmony parts and the drone's key note. Not sure? Choose "Not sure? (Range test)" and the Range test will work it out and set it for you.</li>
    <li><b>No sound on iPhone?</b> Flip off silent mode (the switch on the side) and turn the volume up.</li>
    <li><b>Use headphones</b> when you can. You'll hear the notes more clearly, and the people around you will thank you.</li>
-   <li><b>Add it to your home screen</b> so it opens like an app: in Safari tap Share, then Add to Home Screen; in Chrome tap the menu, then Add to Home screen.</li>
+   <li><b>Install it</b> so it opens like an app and works without internet. See <a href="#g-install" class="gjump">Install for offline use</a> below.</li>
   </ul>
+ </div>
+ <div class="card" id="g-install">
+  <h2>Install for offline use</h2>
+  <p>Installing puts MSP Vocalist on your home screen. It then opens full screen like an app, and Drone, Range, Lyrics, Intervals and Harmony work with no internet, at church too. It picks up new songs and updates whenever you're online.</p>
+  <p class="note" id="instState" hidden></p>
+  <div class="row" id="instRow" hidden><button class="btn main" id="instBtn">Install MSP Vocalist</button></div>
+  <ul>
+   <li><b>iPhone or iPad (Safari):</b> tap the Share button (the square with an arrow), scroll down, tap <b>Add to Home Screen</b>, then <b>Add</b>. It must be Safari; on iPhone other browsers may not offer it.</li>
+   <li><b>Android (Chrome):</b> tap the <b>Install</b> button above if you see it, or tap the <b>⋮</b> menu, then <b>Install app</b> or <b>Add to Home screen</b>.</li>
+   <li><b>Computer (Chrome or Edge):</b> click the <b>Install</b> button above, or the install icon at the right end of the address bar.</li>
+  </ul>
+  <p>Open the app once while you're online after installing, so it can save itself for offline use. From then on, open it from the home-screen icon.</p>
+  <p class="note">The Vocal Remover's AI engine is a separate one-time download from inside that tab. Once downloaded, it works offline too.</p>
  </div>
  <div class="card" id="g-drone">
   <h2>Drone</h2>
@@ -1016,10 +1035,25 @@ function route(){
  $$('nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+v;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  hush();play=null;if(v==='harmony')hDraw();if(v==='guide'){store.set('helloSeen',true);$('#hello').hidden=true}scrollTo(0,0);
 }
-$('section[data-view=guide]').addEventListener('click',e=>{const a=e.target.closest('.gtoc a');if(!a)return;e.preventDefault();const t=document.getElementById(a.getAttribute('href').slice(1));if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
+$('section[data-view=guide]').addEventListener('click',e=>{const a=e.target.closest('.gtoc a,a.gjump');if(!a)return;e.preventDefault();const t=document.getElementById(a.getAttribute('href').slice(1));if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
 addEventListener('hashchange',route);
 if(!store.get('helloSeen',false))$('#hello').hidden=false;
 const helloDone=()=>{store.set('helloSeen',true);$('#hello').hidden=true};$('#helloGo').addEventListener('click',helloDone);$('#helloX').onclick=helloDone;
+/* ---------- install and offline ---------- */
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let instEvt=null;
+function instUI(){const st=$('#instState');
+ if(standalone()){st.hidden=false;st.innerHTML='<b>Installed.</b> You’re using the installed app, so it works offline.';$('#instRow').hidden=true;$('#helloInst').hidden=true;return}
+ $('#instRow').hidden=!instEvt;$('#helloInst').hidden=!(instEvt||isIOS);
+ st.hidden=!isIOS;if(isIOS)st.innerHTML='<b>On this iPhone or iPad:</b> use Safari’s Share button, then Add to Home Screen (steps below).'}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;instUI()});
+addEventListener('appinstalled',()=>{instEvt=null;instUI()});
+$('#instBtn').onclick=async()=>{if(!instEvt)return;instEvt.prompt();try{await instEvt.userChoice}catch(e){}instEvt=null;instUI()};
+$('#helloInst').addEventListener('click',e=>{e.preventDefault();store.set('helloSeen',true);$('#hello').hidden=true;location.hash='guide';setTimeout(()=>{const t=$('#g-install');if(t)t.scrollIntoView({block:'start'})},60)});
+instUI();
+if('serviceWorker' in navigator&&(location.hostname==='mastersymp.github.io'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+
 route();
 }
 </script>

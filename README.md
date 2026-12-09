@@ -31,6 +31,10 @@ Each song is one entry in the list. Copy an existing entry, change the title and
 
 The remover reuses the stem splitter from [MSP Musician](https://github.com/mastersymp/msp-musician): HTDemucs v4 (ONNX) in a Web Worker, loaded from `/msp-musician/stems/`. Because both apps are on `mastersymp.github.io`, they share the worker, the one-time ~190 MB download (cache `msp-stems-engine-v1`) and the agreement (`msp-stems-ok`). The model weights are for personal, non-commercial use only, so the app shows an agreement screen before first use. If the splitter files in MSP Musician move or change their API, update the remover here too.
 
+## Install and offline
+
+The app is an installable web app (`manifest.webmanifest`, icons in `icons/`). `sw.js` saves the app, `songs.json` and fonts for offline use; the page and `songs.json` are fetched fresh when online. Bump `VERSION` in `sw.js` when you add new files that should be saved offline. The Guide tab explains how to install on iPhone, Android and computers.
+
 ## Hosting
 
 Served with GitHub Pages from the `main` branch (root folder). No build step.
