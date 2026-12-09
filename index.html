@@ -215,12 +215,13 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
   <p>Installing puts MSP Vocalist on your home screen. It then opens full screen like an app, and Drone, Range, Lyrics, Intervals and Harmony work with no internet, at church too. It picks up new songs and updates whenever you're online.</p>
   <p class="note" id="instState" hidden></p>
   <div class="row" id="instRow" hidden><button class="btn main" id="instBtn">Install MSP Vocalist</button></div>
+  <div class="row" id="updRow" hidden><button class="btn main" id="updBtn">Check for updates</button><span class="note" id="updMsg"></span></div>
   <ul>
    <li><b>iPhone or iPad (Safari):</b> tap the Share button (the square with an arrow), scroll down, tap <b>Add to Home Screen</b>, then <b>Add</b>. It must be Safari; on iPhone other browsers may not offer it.</li>
    <li><b>Android (Chrome):</b> tap the <b>Install</b> button above if you see it, or tap the <b>⋮</b> menu, then <b>Install app</b> or <b>Add to Home screen</b>.</li>
    <li><b>Computer (Chrome or Edge):</b> click the <b>Install</b> button above, or the install icon at the right end of the address bar.</li>
   </ul>
-  <p>Open the app once while you're online after installing, so it can save itself for offline use. From then on, open it from the home-screen icon.</p>
+  <p>Open the app once while you're online after installing, so it can save itself for offline use. From then on, open it from the home-screen icon. Once installed, this spot shows a <b>Check for updates</b> button to get the newest version right away.</p>
   <p class="note">The Vocal Remover's AI engine is a separate one-time download from inside that tab. Once downloaded, it works offline too.</p>
  </div>
  <div class="card" id="g-drone">
@@ -1044,13 +1045,20 @@ const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator
 const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 let instEvt=null;
 function instUI(){const st=$('#instState');
- if(standalone()){st.hidden=false;st.innerHTML='<b>Installed.</b> You’re using the installed app, so it works offline.';$('#instRow').hidden=true;$('#helloInst').hidden=true;return}
+ if(standalone()){st.hidden=false;st.innerHTML='<b>Installed.</b> You’re using the installed app, so it works offline. It updates itself when you’re online; tap below to get the newest version now.';$('#instRow').hidden=true;$('#updRow').hidden=false;$('#helloInst').hidden=true;return}
  $('#instRow').hidden=!instEvt;$('#helloInst').hidden=!(instEvt||isIOS);
  st.hidden=!isIOS;if(isIOS)st.innerHTML='<b>On this iPhone or iPad:</b> use Safari’s Share button, then Add to Home Screen (steps below).'}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;instUI()});
 addEventListener('appinstalled',()=>{instEvt=null;instUI()});
 $('#instBtn').onclick=async()=>{if(!instEvt)return;instEvt.prompt();try{await instEvt.userChoice}catch(e){}instEvt=null;instUI()};
 $('#helloInst').addEventListener('click',e=>{e.preventDefault();store.set('helloSeen',true);$('#hello').hidden=true;location.hash='guide';setTimeout(()=>{const t=$('#g-install');if(t)t.scrollIntoView({block:'start'})},60)});
+$('#updBtn').onclick=async()=>{const b=$('#updBtn'),m=$('#updMsg');if(!navigator.onLine){m.textContent='You’re offline. Connect to the internet and try again.';return}
+ b.disabled=true;m.textContent='Checking…';
+ try{const reg='serviceWorker' in navigator&&await navigator.serviceWorker.getRegistration();
+  if(reg){await reg.update();const nw=reg.installing||reg.waiting;if(nw)await new Promise(r=>{if(nw.state==='activated')return r();nw.addEventListener('statechange',()=>{if(nw.state==='activated')r()});setTimeout(r,8000)})}
+  const keys=await caches.keys();for(const k of keys)if(k.startsWith('vocalist-')){const c=await caches.open(k);for(const u of ['index.html','./','songs.json'])await c.delete(u)}
+  m.textContent='Updating…';setTimeout(()=>location.reload(),300)}
+ catch(e){b.disabled=false;m.textContent='Couldn’t check right now. Try again in a moment.'}};
 instUI();
 if('serviceWorker' in navigator&&(location.hostname==='mastersymp.github.io'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 
