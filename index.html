@@ -112,7 +112,11 @@ textarea.inp{line-height:1.5;font-family:inherit}
 .song{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:12px 2px;min-height:56px;cursor:pointer}
 .song b{display:block;font-size:17px}.song span{font-size:14px;color:var(--mute)}
 .setrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;border-bottom:1px solid var(--line);padding:8px 0}.setrow .n{width:22px;color:var(--mute);font-weight:700;text-align:right;flex:none}.setrow .t{flex:1 1 calc(100% - 30px);min-width:0}.setrow select{margin-left:28px}.setrow .t b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.setrow select{min-height:40px;font-size:14px;padding:0 6px;max-width:96px}.setrow .ib{min-height:40px;min-width:36px;padding:0 8px;border-radius:10px}
-#setOv{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:0 0 10px;background:var(--paper)}#setOv summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center}#setOvList{margin:6px 0 2px;padding-left:24px}#setOvList li{margin:2px 0}#setOvList button{border:0;background:none;padding:6px 4px;text-align:left;width:100%;cursor:pointer;font-size:15px;color:inherit;border-radius:8px}#setOvList li.on button{background:var(--soft);font-weight:700}#setOvList .k{color:var(--mute);font-weight:600;margin-left:6px}
+#setOvList{margin:6px 0 2px;padding-left:24px}#setOvList li{margin:2px 0}#setOvList button{border:0;background:none;padding:6px 4px;text-align:left;width:100%;cursor:pointer;font-size:15px;color:inherit;border-radius:8px}#setOvList li.on button{background:var(--soft);font-weight:700}#setOvList .k{color:var(--mute);font-weight:600;margin-left:6px}
+#setSide{position:fixed;top:0;bottom:0;right:0;width:min(300px,84vw);z-index:20;background:var(--paper);border-left:1px solid var(--line);box-shadow:-8px 0 24px rgba(0,0,0,.18);padding:calc(14px + env(safe-area-inset-top)) 14px 90px;overflow:auto;transform:translateX(105%);transition:transform .22s ease;visibility:hidden}
+#setSide.open{transform:none;visibility:visible}#setSide .sh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}#setSide .sh b{font-size:17px}
+#setScrim{position:fixed;inset:0;z-index:19;background:rgba(0,0,0,.35)}#setPos::before{content:'☰ ';}
+@media (min-width:1000px){body.setmode #setSide{transform:none;visibility:visible;top:96px;bottom:72px;z-index:4;box-shadow:none;border:1px solid var(--line);border-radius:14px;right:16px;padding:12px}body.setmode #setSideX{display:none}body.setmode main{margin-right:332px;margin-left:auto}}
 .grp{font-size:13px;color:var(--mute);font-weight:700;margin:18px 0 0}
 .lyr{font-size:var(--ls,22px);line-height:1.45}
 .lyr h3{font:700 13px Figtree,sans-serif;color:var(--wine2);margin:1.2em 0 .3em;letter-spacing:.02em}
@@ -129,6 +133,8 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
  <button id="hdrApp" class="hicon" hidden></button>
 </header>
 <div id="hToast" role="status" hidden></div>
+<div id="setScrim" hidden></div>
+<aside id="setSide" aria-label="Whole set"><div class="sh"><b id="setOvSum">Whole set</b><button class="btn ib" id="setSideX" aria-label="Close">✕</button></div><ol id="setOvList"></ol></aside>
 <main>
 <div class="card" id="hello" hidden style="margin-top:12px"><p style="margin:12px 0 8px"><b>Welcome to MSP Vocalist!</b> New here? The quick guide shows what each tab does and how to get the most from it.</p><div class="row"><a class="btn main" href="#guide" id="helloGo">Show me how</a><a class="btn" href="#guide" id="helloInst" hidden>Install the app</a><button class="btn" id="helloX">Got it</button></div></div>
 <section data-view="intervals">
@@ -225,7 +231,7 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
    <li><b>Android (Chrome):</b> tap the <b>Install</b> button above if you see it, or tap the <b>⋮</b> menu, then <b>Install app</b> or <b>Add to Home screen</b>.</li>
    <li><b>Computer (Chrome or Edge):</b> click the <b>Install</b> button above, or the install icon at the right end of the address bar.</li>
   </ul>
-  <p>Open the app once while you're online after installing, so it can save itself for offline use. From then on, open it from the home-screen icon. You can also use the button at the top right: it installs the app, and once installed it becomes a refresh button that checks for updates.</p>
+  <p>Open the app once while you're online after installing, so it can save itself for offline use. From then on, open it from the home-screen icon. The refresh arrows at the top right get the newest version in one tap, any time.</p>
   <p class="note">The Vocal Remover's AI engine is a separate one-time download from inside that tab. Once downloaded, it works offline too.</p>
  </div>
  <div class="card" id="g-drone">
@@ -255,7 +261,7 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
   <ul>
    <li>Search the library, then tap a song. Use <b>A−</b> and <b>A+</b> to change the text size, and <b>Drone in this key</b> to sing over a pad.</li>
    <li><b>Add my own song</b> saves a song on this phone only. Put section names in square brackets, like [Verse 1] or [Chorus].</li>
-   <li><b>Set lists:</b> tap <b>Set lists</b>, then <b>New set list</b>. Name it (for example "Sunday 14 December"), tap <b>Add songs</b>, and pick the key for each song in that set. Use the arrows to change the order. On the day, tap <b>Start the set</b> and use <b>Next</b> and <b>Previous</b> to move through the songs. Tap <b>all songs</b> above the lyrics to see the whole set with its keys and jump to any song. <b>Drone in this key</b> uses the set list's key.</li>
+   <li><b>Set lists:</b> tap <b>Set lists</b>, then <b>New set list</b>. Name it (for example "Sunday 14 December"), tap <b>Add songs</b>, and pick the key for each song in that set. Use the arrows to change the order. On the day, tap <b>Start the set</b> and use <b>Next</b> and <b>Previous</b> to move through the songs. Tap the <b>☰</b> button between Previous and Next to open the whole set in a side panel, with each song’s key, and jump to any song. On a wide screen it stays open beside the lyrics. <b>Drone in this key</b> uses the set list's key.</li>
    <li><b>Import PDF or photo</b> reads the words from a lyric sheet (a PDF, a scan, or a photo you take) and opens them as a new song for you to check and save. Chords are left out.</li>
    <li><b>Request a song</b> asks for one to be added to the library for everyone. You can type or paste the lyrics, or fill them from a PDF or photo. Only request songs your church is allowed to use.</li>
   </ul>
@@ -386,8 +392,7 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
  </div>
  <div id="lySong" hidden>
   <button class="btn" id="lyBack" style="margin-bottom:10px">← All songs</button>
-  <div class="row" id="setNav" hidden style="justify-content:space-between;margin:0 0 8px"><button class="btn" id="setPrev">← Previous</button><span class="note" id="setPos"></span><button class="btn main" id="setNext">Next →</button></div>
-  <details id="setOv" hidden><summary id="setOvSum">Whole set</summary><ol id="setOvList"></ol></details>
+  <div class="row" id="setNav" hidden style="justify-content:space-between;margin:0 0 8px"><button class="btn" id="setPrev">← Previous</button><button class="btn" id="setPos" aria-label="Show the whole set"></button><button class="btn main" id="setNext">Next →</button></div>
   <h1 id="lyTitle"></h1>
   <p class="lede" id="lyMeta"></p>
   <div class="row" style="margin-bottom:6px"><button class="btn" id="lySmall" aria-label="Smaller text">A−</button><button class="btn" id="lyBig" aria-label="Bigger text">A+</button><button class="btn" id="lyDrone">Drone in this key</button><button class="btn" id="lyEdit" hidden>Edit</button><button class="btn" id="lyDel" hidden>Delete</button><button class="btn" id="lyLib" hidden>Copy for library</button></div>
@@ -961,7 +966,7 @@ const KEYOPTS=['','C','C♯/D♭','D','E♭','E','F','F♯/G♭','G','A♭','A',
 ['#fK','#rK'].forEach(id=>$(id).innerHTML=KEYOPTS.map(k=>`<option value="${esc(k)}">${k||'Not sure'}</option>`).join(''));
 let lib=[],mine=store.get('mysongs',[]),cur=null,lsz=+store.get('lysize',22);
 fetch('songs.json').then(r=>r.json()).then(d=>{lib=Array.isArray(d)?d:[];lyRender()}).catch(()=>{lyRender()});
-function lyShow(which){$('#lySet').hidden=which!=='set';$('#lyList').hidden=which!=='list';$('#lySong').hidden=which!=='song';$('#lyForm').hidden=which!=='form';$('#rqForm').hidden=which!=='req';scrollTo(0,0)}
+function lyShow(which){document.body.classList.toggle('setmode',which==='song'&&!!(cur&&cur.set));if(which!=='song')setSide(false);$('#lySet').hidden=which!=='set';$('#lyList').hidden=which!=='list';$('#lySong').hidden=which!=='song';$('#lyForm').hidden=which!=='form';$('#rqForm').hidden=which!=='req';scrollTo(0,0)}
 function lyRender(){
  const q=$('#lySearch').value.trim().toLowerCase(),f=s=>!q||(s.title+' '+(s.author||'')+' '+(s.lyrics||'')).toLowerCase().includes(q);
  const item=(s,i,own)=>`<button class="song" data-i="${i}" data-own="${own?1:0}"><b>${esc(s.title)}</b><span>${esc(s.author||'')}${s.key?' · Key of '+esc(s.key):''}</span></button>`;
@@ -970,7 +975,7 @@ function lyRender(){
 }
 function lyOpen(s,own,i,o={}){
  const key=o.key??s.key;cur={s,own,i,key,set:o.set||null};$('#lyTitle').textContent=s.title;$('#lyMeta').textContent=[s.author,key&&'Key of '+key+(o.set&&key!==s.key?' (set list key)':''),o.set?'':s.note].filter(Boolean).join(' · ');
- $('#setNav').hidden=!o.set;$('#setOv').hidden=!o.set;if(o.set)setOvRender(o.set);$('#lyBack').textContent=o.set?'← Set list':'← All songs';if(o.set){const st=sets.find(x=>x.id===o.set.id);$('#setPos').textContent=`${o.set.pos+1} of ${st.items.length}`;$('#setPrev').disabled=o.set.pos===0;$('#setNext').disabled=o.set.pos>=st.items.length-1}
+ $('#setNav').hidden=!o.set;if(o.set)setOvRender(o.set);else setSide(false);$('#lyBack').textContent=o.set?'← Set list':'← All songs';if(o.set){const st=sets.find(x=>x.id===o.set.id);$('#setPos').textContent=`${o.set.pos+1} of ${st.items.length}`;$('#setPrev').disabled=o.set.pos===0;$('#setNext').disabled=o.set.pos>=st.items.length-1}
  const parts=String(s.lyrics||'').split(/\n(?=\s*\[)/);
  $('#lyText').innerHTML=parts.map(p=>{const m=p.match(/^\s*\[([^\]]+)\]\s*\n?([\s\S]*)$/);const lab=m?m[1]:'',body=(m?m[2]:p).trim();
   return (lab?`<h3>${esc(lab)}</h3>`:'')+`<p class="${/chorus|refrain/i.test(lab)?'ch':''}">${esc(body)}</p>`}).join('');
@@ -1037,9 +1042,12 @@ $('#setSongs').addEventListener('click',e=>{const row=e.target.closest('.setrow'
  const mv=e.target.closest('[data-mv]');if(mv){const j=k+ +mv.dataset.mv;if(j<0||j>=it.length)return;[it[k],it[j]]=[it[j],it[k]];setSave();setRenderSongs();return}
  if(e.target.closest('[data-rm]')){it.splice(k,1);setSave();setRenderSongs();return}
  if(e.target.closest('.t'))setGo(k)});
-function setOvRender(o){const st=sets.find(x=>x.id===o.id);if(!st)return;$('#setOvSum').textContent=`${st.name||'This set'}: all ${st.items.length} songs`;
+function setOvRender(o){const st=sets.find(x=>x.id===o.id);if(!st)return;$('#setOvSum').textContent=`${st.name||'This set'} · ${st.items.length} songs`;
  $('#setOvList').innerHTML=st.items.map((it,k)=>{const r=setSong(it);return `<li class="${k===o.pos?'on':''}"><button data-go="${k}"${r?'':' disabled'}>${esc(r?r.s.title:(it.title||'Missing song'))}<span class="k">${it.key?'Key of '+esc(it.key):''}</span></button></li>`}).join('')}
-$('#setOvList').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;$('#setOv').open=false;setGo(+b.dataset.go)});
+$('#setOvList').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;setSide(false);setGo(+b.dataset.go)});
+function setSide(open){if(open&&document.body.classList.contains('setmode')&&matchMedia('(min-width:1000px)').matches)return;$('#setSide').classList.toggle('open',open);$('#setScrim').hidden=!open}
+$('#setPos').onclick=()=>setSide(!$('#setSide').classList.contains('open'));$('#setSideX').onclick=$('#setScrim').onclick=()=>setSide(false);
+addEventListener('keydown',e=>{if(e.key==='Escape')setSide(false)});
 function setGo(pos){const it=setCur.items[pos];if(!it)return;const r=setSong(it);if(!r){$('#setPos').textContent='';return pos<setCur.items.length-1?setGo(pos+1):null}
  if(pad)padStop();lyOpen(r.s,r.own,r.i,{key:it.key,set:{id:setCur.id,pos}})}
 $('#setStart').onclick=()=>{const k=setCur.items.findIndex(it=>setSong(it));if(k>=0)setGo(k)};
@@ -1187,6 +1195,7 @@ const VIEWS=['drone','intervals','harmony','range','lyrics','backing','guide'];
 function route(){
  let v=location.hash.slice(1);if(!VIEWS.includes(v))v='drone';
  $$('section[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
+ document.body.classList.toggle('setmode',v==='lyrics'&&!$('#lySong').hidden&&!!(cur&&cur.set));if(typeof setSide==='function')setSide(false);
  $$('nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+v;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  hush();play=null;if(v==='harmony')hDraw();if(v==='guide'){store.set('helloSeen',true);$('#hello').hidden=true}scrollTo(0,0);
 }
@@ -1199,7 +1208,7 @@ const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator
 const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 let instEvt=null;
 function instUI(){const st=$('#instState');
- if(standalone()){st.hidden=false;st.innerHTML='<b>Installed.</b> You’re using the installed app, so it works offline. It updates itself when you’re online; tap below, or the refresh button at the top, to get the newest version now.';$('#instRow').hidden=true;$('#updRow').hidden=false;$('#helloInst').hidden=true;return}
+ if(standalone()){st.hidden=false;st.innerHTML='<b>Installed.</b> You’re using the installed app, so it works offline. It updates itself when you’re online; tap the refresh arrows at the top to get the newest version now.';$('#instRow').hidden=true;$('#updRow').hidden=false;$('#helloInst').hidden=true;return}
  $('#instRow').hidden=!instEvt;$('#helloInst').hidden=!(instEvt||isIOS);
  st.hidden=!isIOS;if(isIOS)st.innerHTML='<b>On this iPhone or iPad:</b> use Safari’s Share button, then Add to Home Screen (steps below).'}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;instUI()});
@@ -1217,12 +1226,8 @@ $('#updBtn').onclick=()=>{const b=$('#updBtn');b.disabled=true;doUpdate(t=>$('#u
 let hTT=0;function hToast(t,ms=3500){const el=$('#hToast');el.textContent=t;el.hidden=false;clearTimeout(hTT);hTT=setTimeout(()=>el.hidden=true,ms)}
 const IC_INST='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>';
 const IC_UPD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>';
-function hdrApp(){const b=$('#hdrApp'),inst=standalone();b.hidden=false;b.innerHTML=inst?IC_UPD:IC_INST;
- const lab=inst?'Check for updates':'Install the app';b.title=lab;b.setAttribute('aria-label',lab)}
-$('#hdrApp').onclick=async()=>{const b=$('#hdrApp');
- if(standalone()){if(b.classList.contains('spin'))return;b.classList.add('spin');doUpdate(t=>hToast(t),()=>b.classList.remove('spin'));return}
- if(instEvt){instEvt.prompt();try{await instEvt.userChoice}catch(e){}instEvt=null;instUI();hdrApp();return}
- location.hash='guide';setTimeout(()=>{const t=$('#g-install');if(t)t.scrollIntoView({block:'start'})},60)};
+function hdrApp(){const b=$('#hdrApp');b.hidden=false;b.innerHTML=IC_UPD;b.title='Refresh: get the newest version';b.setAttribute('aria-label','Refresh and get the newest version')}
+$('#hdrApp').onclick=()=>{const b=$('#hdrApp');if(b.classList.contains('spin'))return;b.classList.add('spin');doUpdate(t=>hToast(t),()=>b.classList.remove('spin'))};
 addEventListener('appinstalled',hdrApp);hdrApp();
 instUI();
 if('serviceWorker' in navigator&&(location.hostname==='mastersymp.github.io'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
