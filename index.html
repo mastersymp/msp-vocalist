@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MSP Vocalist</title>
-<meta name="claude:search" content="A phone-first practice app prototype for singers. An interval trainer where you name intervals by ear or sing them back, a find-the-harmony exercise that plays a melody and lets you sing a part above or below it, and a drone pad that holds a sustained chord in any of the 12 keys, major or minor, a range finder that tells you if you are a soprano, alto, tenor, baritone or bass, a lyrics library with your own songs and song requests, and a karaoke-style vocal remover for songs on your phone. All sound is made in the browser; a wine-red and gold design with a bottom tab bar, like an ear-training or tuning app.">
+<meta name="claude:search" content="A phone-first app for singers in ministry. An interval trainer where you name intervals by ear or sing them back, a find-the-harmony exercise that plays a melody and lets you sing a part above or below it, and a drone pad that holds a sustained chord in any of the 12 keys, major or minor, a range finder that tells you if you are a soprano, alto, tenor, baritone or bass, a lyrics library with your own songs and song requests, and a vocal remover for songs on your phone, with a quick karaoke mode and a studio-quality AI mode. All sound is made in the browser; a wine-red and gold design with a bottom tab bar, like an ear-training or tuning app.">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a warm, encouraging coach for church singers; calm, never gamey
@@ -57,6 +57,9 @@ h1{font:600 clamp(28px,7vw,36px)/1.08 Fraunces,Georgia,serif;margin:4px 0 6px;te
 .keyl{display:flex;gap:14px;font-size:13px;margin-top:6px;opacity:.85}.keyl i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 select{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-size:16px;max-width:100%}
 .note{font-size:13px;color:var(--mute)}
+[hidden]{display:none!important}
+.pbar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0 4px}.pbar i{display:block;height:100%;width:0;background:var(--brass);transition:width .3s}
+.vrlist{padding-left:18px;margin:8px 0}.vrlist li{margin:6px 0}
 .guess{font-size:13px;color:var(--mute);border-left:3px solid var(--brass);padding-left:10px;margin:16px 0}
 .hint{margin-top:12px;font-size:15px;background:rgba(255,255,255,.12);border-radius:12px;padding:8px 12px}
 .hint:empty{display:none}
@@ -251,6 +254,7 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
 <section data-view="backing">
  <h1>Vocal remover</h1>
  <p class="lede">Load a song from your phone to get a backing track to sing over. It runs on your phone; nothing is uploaded.</p>
+ <div class="seg" id="vrWay"><button data-v="quick">Quick</button><button data-v="studio">Studio quality</button></div>
  <div class="stage">
   <label class="btn main" style="display:inline-flex;align-items:center;cursor:pointer">Choose a song file<input type="file" id="vrFile" accept="audio/*" hidden></label>
   <div class="prompt" id="vrName" style="margin-top:12px">No song loaded</div>
@@ -259,12 +263,50 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
   <input type="range" id="vrSeek" min="0" max="1" step="0.1" value="0" aria-label="Position" style="margin-top:10px">
   <div class="row" style="justify-content:space-between"><span class="sub" id="vrTime">0:00 / 0:00</span><button class="btn main" id="vrPlay" disabled>Play</button></div>
  </div>
+ <div id="vrQuick">
  <div class="card">
   <label class="l" for="vrAmt">How much vocal to remove</label><input type="range" id="vrAmt" min="0" max="100" value="100">
   <label class="tog"><input type="checkbox" id="vrBass" checked> Keep the bass and kick drum</label>
  </div>
- <p class="note">How it works: most songs put the lead vocal in the center of the stereo mix. This cancels whatever is in the center, then adds the low end back. Backing vocals panned left or right, and echo on the voice, may still be heard. It can't work on mono recordings or voice memos.</p>
- <p class="guess">Guess: this is the classic karaoke method, which runs on the phone. The real app will also offer the AI stem splitter from MSP Musician for much cleaner results; it can’t load inside this preview. Saving the backing track as a file isn't possible in this preview.</p>
+ <p class="note">How Quick works: most songs put the lead vocal in the center of the stereo mix. Quick cancels whatever is in the center, then adds the low end back. It's instant, but backing vocals panned left or right, and echo on the voice, may still be heard, and it can't work on mono recordings or voice memos. For a much cleaner result you can save as a file, use Studio quality.</p>
+ </div>
+ <div id="vrStudio" hidden>
+ <div class="card" id="aiWhere" hidden><p class="note">Studio quality runs in the published app at mastersymp.github.io/msp-vocalist. It can't load here.</p></div>
+ <div class="card" id="aiGate" hidden>
+  <h2 class="h2">Before you start</h2>
+  <ul class="vrlist note">
+   <li><b>Quality:</b> AI pulls the voice away from the band. Expect a little bleed: you may hear a faint trace of the singer, or the band may sound slightly washy. Results vary from song to song.</li>
+   <li><b>Personal practice only:</b> use backing tracks for your own rehearsal and learning. They are <b>not for commercial use</b>: don't sell, publish, stream or share tracks made from recordings you don't own the rights to.</li>
+   <li><b>The engine:</b> it's the same one MSP Musician uses, built on Meta's Demucs model, whose weights are licensed for personal and research use only.</li>
+   <li><b>Your device does the work:</b> it needs a one-time download of about 190 MB (use Wi-Fi). Nothing is uploaded. It's fastest on a laptop in Chrome or Edge; phones work too but take longer, and the app must stay open until it finishes.</li>
+  </ul>
+  <label class="tog"><input type="checkbox" id="aiAgreeBox"> I understand the quality to expect, and I'll only use backing tracks for personal, non-commercial practice.</label>
+  <div class="row" style="margin-top:10px"><button class="btn main" id="aiAgree" disabled>Agree and continue</button></div>
+ </div>
+ <div id="aiMain" hidden>
+  <div class="card">
+   <span class="l">1. The engine</span>
+   <p class="note" id="aiEng" style="margin:0">Checking…</p>
+   <div class="pbar" id="aiDlBar" hidden><i></i></div>
+   <div class="row" style="margin-top:8px"><button class="btn main" id="aiDl" hidden>Download (about 190 MB)</button><button class="btn" id="aiRm" hidden>Remove from this device</button></div>
+  </div>
+  <div class="card">
+   <span class="l">2. Make the backing track</span>
+   <p class="note" id="aiSong" style="margin:0">Choose a song file above first.</p>
+   <label class="tog"><input type="checkbox" id="aiVox"> Also save the vocal on its own (handy for learning the part)</label>
+   <div class="row" style="margin-top:10px"><button class="btn main" id="aiGo" disabled>Make backing track</button><button class="btn" id="aiStop" hidden>Stop</button></div>
+   <div class="pbar" id="aiBar" hidden><i></i></div>
+   <p class="note" id="aiProg"></p>
+   <p class="note" id="aiSpeed"></p>
+  </div>
+  <div class="card" id="aiRes" hidden>
+   <span class="l">3. Your tracks</span>
+   <div id="aiList"></div>
+   <p class="note">Download saves an MP3 to your phone or computer. On iPhone, it goes to the Files app (Downloads).</p>
+  </div>
+ </div>
+ <p class="note">How Studio quality works: an AI model listens to the whole song and separates the voice from the instruments, then mixes drums, bass and everything else back together without the vocal. Backing vocals are removed too. It runs fully on your device, so it takes a few minutes.</p>
+ </div>
 </section>
 </main>
 
@@ -818,13 +860,13 @@ function vrUI(){$('#vrPlay').textContent=vr.playing?'Pause':'Play';$('#vrPlay').
  $('#vrSeek').max=d||1;if(!vr.seeking)$('#vrSeek').value=Math.min(p,d);$('#vrTime').textContent=`${fmt(p)} / ${fmt(d)}`}
 function vrTick(){if(!vr.playing)return;vrUI();setTimeout(vrTick,250)}
 $('#vrFile').addEventListener('change',async e=>{
- const f=e.target.files[0];if(!f)return;vrStop();$('#vrName').textContent='Loading…';$('#vrWarn').textContent='';
+ const f=e.target.files[0];if(!f)return;vr.file=f;aiReset();vrStop();$('#vrName').textContent='Loading…';$('#vrWarn').textContent='';
  try{const a=audio(),ab=await f.arrayBuffer();vr.buf=await new Promise((ok,no)=>{const p=a.decodeAudioData(ab,ok,no);if(p&&p.then)p.then(ok,no)});vr.off=0;
   $('#vrName').textContent=f.name.replace(/\.[^.]+$/,'');
   let mono=vr.buf.numberOfChannels<2;if(!mono){const L=vr.buf.getChannelData(0),R=vr.buf.getChannelData(1);let d=0,s=0;for(let i=0;i<L.length;i+=97){d+=Math.abs(L[i]-R[i]);s+=Math.abs(L[i])+Math.abs(R[i])}mono=s===0||d/s<.01}
-  $('#vrWarn').textContent=mono?'This file is mono (both sides are the same), so the vocal can’t be separated. Try a stereo studio recording.':'Ready. Tap Play, then switch between Vocals removed and Original.';
- }catch(err){vr.buf=null;$('#vrName').textContent='Couldn’t open that file';$('#vrWarn').textContent='Try an MP3, WAV or AAC file that isn’t copy-protected.'}
- vrUI();
+  $('#vrWarn').textContent=mono?'This file is mono (both sides are the same), so Quick can’t separate the vocal. Try Studio quality, or a stereo studio recording.':'Ready. Tap Play, then switch between Vocals removed and Original.';
+ }catch(err){vr.buf=null;vr.file=null;$('#vrName').textContent='Couldn’t open that file';$('#vrWarn').textContent='Try an MP3, WAV or AAC file that isn’t copy-protected.'}
+ vrUI();aiRender();
 });
 $('#vrPlay').onclick=()=>{if(!vr.buf)return;if(vr.playing)vrStop(true);else vrStart()};
 $('#vrSeek').addEventListener('input',()=>{vr.seeking=true;$('#vrTime').textContent=`${fmt(+$('#vrSeek').value)} / ${fmt(vr.buf?vr.buf.duration:0)}`});
@@ -833,6 +875,70 @@ bindSeg('#vrMode',vr.mode,v=>{vr.mode=v;vrGains()});
 $('#vrAmt').oninput=()=>{vr.amt=+$('#vrAmt').value/100;vrGains()};
 $('#vrBass').onchange=e=>{vr.bass=e.target.checked;vrGains()};
 vrUI();
+
+/* ---------- studio quality: MSP Musician's AI splitter (same site, shared engine) ---------- */
+const AIC='msp-stems-engine-v1',AIB='/msp-musician/stems/',AIOK='msp-stems-ok';
+const AI={files:null,worker:null,ready:false,busy:false,sources:null,urls:[],gpu:null};
+const aiHere=()=>(location.hostname==='mastersymp.github.io'||location.hostname==='localhost')&&'caches' in window&&'Worker' in window;
+const aiOk=()=>{try{return !!localStorage.getItem(AIOK)}catch(e){return false}};
+const aiPhone=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<900;
+const mb=n=>Math.round(n/1048576)+' MB';
+async function aiManifest(){if(AI.files)return AI.files;const r=await fetch(AIB+'manifest.json',{cache:'no-cache'}).catch(()=>caches.match(AIB+'manifest.json'));if(!r||!r.ok)throw new Error('manifest');AI.files=await r.json();return AI.files}
+async function aiHave(){try{const m=await aiManifest(),c=await caches.open(AIC);for(const f of m.files)if(!await c.match(AIB+f.path))return false;return true}catch(e){return false}}
+async function aiEnter(){const here=aiHere();$('#aiWhere').hidden=here;if(!here){$('#aiGate').hidden=$('#aiMain').hidden=true;return}
+ $('#aiGate').hidden=aiOk();$('#aiMain').hidden=!aiOk();if(aiOk())aiRender()}
+$('#aiAgreeBox').onchange=e=>{$('#aiAgree').disabled=!e.target.checked};
+$('#aiAgree').onclick=()=>{try{localStorage.setItem(AIOK,JSON.stringify({at:new Date().toISOString(),from:'msp-vocalist'}))}catch(e){}aiEnter()};
+async function aiRender(){if($('#aiMain').hidden)return;const have=await aiHave();AI.have=have;
+ if(AI.gpu==null){try{AI.gpu=!!(navigator.gpu&&await navigator.gpu.requestAdapter())}catch(e){AI.gpu=false}}
+ if(!AI.busy||!AI.dl)$('#aiEng').innerHTML=have?'<b>Ready.</b> The engine is saved on this device and works offline. If you already downloaded it in MSP Musician on this browser, it’s shared.':'Not downloaded yet. It’s a one-time download of about 190 MB, saved on this device for later. Use Wi-Fi.';
+ $('#aiDl').hidden=have;$('#aiRm').hidden=!have||AI.busy;
+ $('#aiSong').textContent=vr.file?'Song: '+vr.file.name.replace(/\.[^.]+$/,'')+(vr.buf?' · '+fmt(vr.buf.duration):''):'Choose a song file above first.';
+ $('#aiGo').disabled=!have||!vr.file||AI.busy;
+ const min=vr.buf?vr.buf.duration/60:5,f=aiPhone?(AI.gpu?[1.8,2.6]:[5,9]):(AI.gpu?[.4,1]:[3.5,6]),a=Math.max(1,Math.round(f[0]*min)),b=Math.max(1,Math.round(f[1]*min));
+ $('#aiSpeed').textContent=(vr.buf?'This song':'A 5-minute song')+` should take about ${a}–${b} minutes on this device.`+(aiPhone?' Keep the app open and the screen on until it finishes; switching apps stops it.':'')+(AI.gpu?'':' A laptop with Chrome or Edge is much faster.')}
+$('#aiDl').onclick=async()=>{if(AI.busy)return;AI.busy=AI.dl=true;$('#aiDl').disabled=true;const bar=$('#aiDlBar');bar.hidden=false;
+ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+ try{const m=await aiManifest(),c=await caches.open(AIC),total=m.files.reduce((a,f)=>a+f.size,0);let got=0;
+  for(const f of m.files){const url=AIB+f.path;if(await c.match(url)){got+=f.size;continue}
+   const r=await fetch(url,{cache:'no-cache'});if(!r.ok)throw new Error(f.path);const rd=r.body.getReader(),parts=[];
+   for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;bar.firstChild.style.width=(got/total*100).toFixed(1)+'%';$('#aiEng').textContent='Downloading… '+mb(got)+' of '+mb(total)}
+   await c.put(url,new Response(new Blob(parts),{headers:{'Content-Type':f.type||'application/octet-stream'}}))}}
+ catch(e){$('#aiEng').textContent=e&&e.name==='QuotaExceededError'?'Not enough space on this device for the engine.':'The download stopped. Check your connection and tap Download again; it picks up where it left off.'}
+ AI.busy=AI.dl=false;$('#aiDl').disabled=false;bar.hidden=true;aiRender()};
+$('#aiRm').onclick=async()=>{if(!confirm('Remove the AI engine from this device? MSP Musician shares it, so it will need downloading again there too.'))return;aiKill();await caches.delete(AIC);aiRender()};
+async function aiPCM(f){const tmp=new OfflineAudioContext(2,1,44100),d=await tmp.decodeAudioData(await f.arrayBuffer());let l=d.getChannelData(0),r=d.numberOfChannels>1?d.getChannelData(1):l;
+ if(d.sampleRate!==44100||d.numberOfChannels!==2){const oc=new OfflineAudioContext(2,Math.ceil(d.duration*44100),44100),src=oc.createBufferSource();src.buffer=d;src.connect(oc.destination);src.start();const o=await oc.startRendering();l=o.getChannelData(0);r=o.getChannelData(1)}
+ return{l:l.slice(),r:r===l?l.slice():r.slice()}}
+function aiKill(){if(AI.worker){AI.worker.terminate();AI.worker=null;AI.ready=false}}
+async function aiWorker(){if(AI.worker&&AI.ready)return AI.worker;aiKill();$('#aiProg').textContent='Loading the engine…';
+ const m=await aiManifest(),c=await caches.open(AIC),parts=[];for(const f of m.files.filter(x=>x.model)){const r=await c.match(AIB+f.path);if(!r)throw new Error('missing');parts.push(await r.blob())}
+ const buf=new Uint8Array(await new Blob(parts).arrayBuffer());parts.length=0;
+ const w=new Worker(AIB+(m.files.find(x=>/worker/.test(x.path))||{path:'stems-worker.v5.js'}).path,{type:'module'});AI.worker=w;
+ await new Promise((res,rej)=>{w.onmessage=e=>{if(e.data.type==='ready'){AI.ready=true;if(e.data.sources)AI.sources=e.data.sources;res()}else if(e.data.type==='error')rej(new Error(e.data.message))};w.onerror=e=>rej(new Error(e.message||'worker'));w.postMessage({type:'init',model:buf.buffer},[buf.buffer])});
+ return w}
+function aiReset(){AI.urls.forEach(u=>URL.revokeObjectURL(u));AI.urls=[];AI.out=null;$('#aiRes').hidden=true;$('#aiList').innerHTML='';if(!AI.busy)$('#aiProg').textContent=''}
+const aiFmtT=x=>{x=Math.round(x);return x>=60?Math.floor(x/60)+' min '+(x%60)+' s':x+' s'};
+$('#aiGo').onclick=async()=>{if(!vr.file||AI.busy)return;vrStop(true);aiReset();AI.busy=true;$('#aiGo').disabled=true;$('#aiRm').hidden=true;$('#aiStop').hidden=false;const bar=$('#aiBar');bar.hidden=false;bar.firstChild.style.width='0%';
+ let wl=null;try{wl=navigator.wakeLock&&await navigator.wakeLock.request('screen')}catch(e){}
+ try{const w=await aiWorker(),t0=Date.now(),src=AI.sources||['drums','bass','other','vocals'];
+  const outs=[{key:'mix',label:'Backing track',parts:src.filter(k=>k!=='vocals')}];if($('#aiVox').checked&&src.includes('vocals'))outs.push({key:'vocals',label:'Vocal only',parts:['vocals']});
+  const out=await new Promise((res,rej)=>{w.onmessage=e=>{const m=e.data;
+    if(m.type==='progress'){const f=m.f,el=(Date.now()-t0)/1000,left=f>0.04?el/f-el:0;bar.firstChild.style.width=(f*92).toFixed(1)+'%';$('#aiProg').textContent=`Removing the vocal… ${Math.round(f*100)}%`+(left?` · about ${aiFmtT(left)} left`:'')+(aiPhone?' · keep this screen open':'')}
+    else if(m.type==='encoding')$('#aiProg').textContent='Saving the track…';
+    else if(m.type==='done')res(m);else if(m.type==='error')rej(new Error(m.message))};
+   aiPCM(vr.file).then(({l,r})=>w.postMessage({type:'run',left:l,right:r,overlap:aiPhone?0.1:0.25,chunk:30,bitrate:(aiPhone?192:256)*1000,format:'mp3',outputs:outs},[l.buffer,r.buffer])).catch(rej)});
+  bar.firstChild.style.width='100%';$('#aiProg').textContent='Done in '+aiFmtT((Date.now()-t0)/1000)+'.';aiShow(outs,out.stems)}
+ catch(e){if(AI.busy)$('#aiProg').textContent=/memory|allocation|Aborted/i.test(e.message||'')?'This device ran out of memory. Try a shorter song, or use a laptop.':'Something went wrong. Try again, or try another file.';aiKill()}
+ try{wl&&wl.release()}catch(e){}AI.busy=false;$('#aiStop').hidden=true;bar.hidden=true;aiRender()};
+$('#aiStop').onclick=()=>{AI.busy=false;aiKill();$('#aiProg').textContent='Stopped.';$('#aiStop').hidden=true;$('#aiBar').hidden=true;aiRender()};
+function aiShow(outs,stems){const base=(vr.file?vr.file.name.replace(/\.[^.]+$/,''):'Song').replace(/[\\/:*?"<>|]+/g,'').trim()||'Song';
+ $('#aiList').innerHTML=outs.filter(o=>stems[o.key]).map(o=>{const u=URL.createObjectURL(new Blob([stems[o.key]],{type:'audio/mpeg'}));AI.urls.push(u);
+  return `<div style="margin:10px 0"><b>${o.label}</b><audio controls preload="metadata" src="${u}" style="width:100%;margin:6px 0"></audio><a class="btn main" href="${u}" download="${(base+' - '+o.label).replace(/"/g,'')}.mp3">Download</a></div>`}).join('');
+ $('#aiRes').hidden=false}
+bindSeg('#vrWay',store.get('vrWay','quick'),v=>{store.set('vrWay',v);vrWayUI()});
+function vrWayUI(){const st=store.get('vrWay','quick')==='studio';$('#vrQuick').hidden=st;$('#vrStudio').hidden=!st;$('#vrMode').hidden=st;$('#vrSeek').hidden=st;$('#vrTime').parentNode.hidden=st;if(st){vrStop(true);aiEnter()}}
+vrWayUI();
 
 /* ---------- tabs ---------- */
 const VIEWS=['intervals','harmony','drone','range','lyrics','backing'];
