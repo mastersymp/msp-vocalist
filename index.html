@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MSP Vocalist</title>
-<meta name="claude:search" content="A phone-first app for singers in ministry. An interval trainer where you name intervals by ear or sing them back, a find-the-harmony exercise that plays a melody and lets you sing a part above or below it, and a drone pad that holds a sustained chord in any of the 12 keys, major or minor, a range finder that tells you if you are a soprano, alto, tenor, baritone or bass, a lyrics library with your own songs and song requests, and a vocal remover for songs on your phone, using an AI model that runs on the device. All sound is made in the browser; a wine-red and gold design with a bottom tab bar, like an ear-training or tuning app.">
+<meta name="claude:search" content="A phone-first app for singers in ministry. An interval trainer where you name intervals by ear or sing them back, a find-the-harmony exercise that plays a melody and lets you sing a part above or below it, and a drone pad that holds a sustained chord in any of the 12 keys, major or minor, a range finder that tells you if you are a soprano, alto, tenor, baritone or bass, a lyrics library with your own songs and song requests, and a vocal remover for songs on your phone, using an AI model that runs on the device. All sound is made in the browser; a green and gold design with a bottom tab bar, like an ear-training or tuning app.">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;900&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a warm, encouraging coach for church singers; calm, never gamey
    IDEA: a music stand in a sanctuary at evening: wine cloth, brass lamp light
    PICTURE: each tool is its own picture: a keyboard, a piano roll, a key wheel
    COLOUR and TYPE: wine fields, white ground, brass accent; Fraunces titles, Figtree text
-   LAYOUT: one phone column, wine top bar, bottom tab bar, one tool per screen */
+   LAYOUT: one phone column, green top bar, bottom tab bar, one tool per screen */
 :root{color-scheme:light dark;
- --bg:light-dark(#fbf8f6,#140a10);--card:light-dark(#fff,#21121a);--ink:light-dark(#22141b,#f6ecf0);--mute:light-dark(#6d5a63,#b9a3ad);
- --line:light-dark(#eadde3,#3a2430);--wine:light-dark(#6b1d3f,#4e1530);--wine2:light-dark(#8e2a55,#e07aa4);--brass:#f2b233;
- --ok:light-dark(#0d7a5f,#43c7a0);--bad:light-dark(#c2372b,#ff7b6e);--chip:light-dark(#f3e9ee,#2d1823)}
+ --bg:light-dark(#f8f8f2,#0d1009);--card:light-dark(#fff,#171c11);--ink:light-dark(#1a1f10,#f0f2e6);--mute:light-dark(#5a6249,#a8b096);
+ --line:light-dark(#e2e5d4,#2b3320);--wine:light-dark(#234d0b,#15300a);--wine2:light-dark(#3d6a0a,#e3c04a);--brass:#e3b505;
+ --ok:light-dark(#0d7a5f,#43c7a0);--bad:light-dark(#c2372b,#ff7b6e);--chip:light-dark(#eef0e1,#232a19)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -32,11 +32,11 @@ header .seg{background:rgba(255,255,255,.14)}
 .seg button{border:0;background:none;border-radius:999px;padding:8px 13px;min-height:40px;cursor:pointer;font-weight:600;font-size:14px}
 .seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.18)}
 header .seg button{color:#fff}
-header .seg button[aria-pressed=true]{background:#fff;color:#6b1d3f}
+header .seg button[aria-pressed=true]{background:#fff;color:#234d0b}
 header{column-gap:8px}header .seg button{padding:7px 9px;font-size:13px}
 #helpBtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:none;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;text-decoration:none;font-weight:700;font-size:18px}
 .gd h2{font:600 21px/1.2 Fraunces,Georgia,serif;margin:22px 0 4px}.gd ul,.gd ol{padding-left:20px;margin:6px 0}.gd li{margin:6px 0}.gd .go{margin-top:6px}
-#chip{display:none;border:0;border-radius:999px;background:var(--brass);color:#2a1206;font-weight:700;font-size:14px;padding:8px 13px;min-height:40px;cursor:pointer}
+#chip{display:none;border:0;border-radius:999px;background:var(--brass);color:#1a2400;font-weight:700;font-size:14px;padding:8px 13px;min-height:40px;cursor:pointer}
 #chip.on{display:inline-block}
 main{max-width:640px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-left)) 24px}
 section[data-view]{display:none}section.on{display:block}
@@ -49,7 +49,7 @@ h1{font:600 clamp(28px,7vw,36px)/1.08 Fraunces,Georgia,serif;margin:4px 0 6px;te
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .btn{border:0;border-radius:14px;padding:12px 16px;min-height:48px;font-weight:700;cursor:pointer;background:var(--chip)}
 .stage .btn{background:rgba(255,255,255,.15);color:#fff}
-.btn.main,.stage .btn.main{background:var(--brass);color:#2a1206}
+.btn.main,.stage .btn.main{background:var(--brass);color:#1a2400}
 :focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
 .grid.off .ans{opacity:.45}
@@ -76,12 +76,12 @@ nav a svg{width:26px;height:26px}
 nav a.on{color:var(--wine2)}
 .wheel{position:relative;width:min(100%,340px);aspect-ratio:1;margin:4px auto 10px}
 .wheel .k{position:absolute;width:19%;aspect-ratio:1;border-radius:50%;border:0;transform:translate(-50%,-50%);background:rgba(255,255,255,.13);color:#fff;font-weight:700;font-size:15px;cursor:pointer;padding:0}
-.wheel .k[aria-pressed=true]{background:var(--brass);color:#2a1206}
-.hub{position:absolute;inset:28%;border-radius:50%;border:0;background:#fff;color:#6b1d3f;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.wheel .k[aria-pressed=true]{background:var(--brass);color:#1a2400}
+.hub{position:absolute;inset:28%;border-radius:50%;border:0;background:#fff;color:#234d0b;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.35)}
 .hub .kn{font:600 clamp(26px,8vw,38px)/1 Fraunces,serif}
 .hub .st{font-size:13px;font-weight:600;opacity:.75;margin-top:6px}
 .hub.on{animation:breathe 4s ease-in-out infinite}
-@keyframes breathe{50%{box-shadow:0 0 0 14px rgba(242,178,51,.28),0 8px 30px rgba(0,0,0,.35)}}
+@keyframes breathe{50%{box-shadow:0 0 0 14px rgba(227,181,5,.28),0 8px 30px rgba(0,0,0,.35)}}
 @media (prefers-reduced-motion:reduce){.hub.on{animation:none}}
 input[type=range]{width:100%;accent-color:var(--wine2);min-height:40px}
 .tog{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:6px}
@@ -105,7 +105,7 @@ textarea.inp{line-height:1.5;font-family:inherit}
 .lyr h3{font:700 13px Figtree,sans-serif;color:var(--wine2);margin:1.2em 0 .3em;letter-spacing:.02em}
 .lyr p{margin:0;white-space:pre-wrap}
 .lyr .ch{border-left:4px solid var(--brass);padding-left:12px}
-.stage .seg button{color:#fff}.stage .seg button[aria-pressed=true]{background:#fff;color:#6b1d3f}
+.stage .seg button{color:#fff}.stage .seg button[aria-pressed=true]{background:#fff;color:#234d0b}
 a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
 </style>
 </head>
@@ -129,7 +129,7 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
   <div class="sub" id="ivStep"></div>
   <div class="prompt" id="ivPrompt"></div>
   <svg class="kb" id="ivKb" role="img" aria-label="Keyboard showing the notes"></svg>
-  <div class="keyl"><span><i style="background:#f2b233"></i>First note</span><span><i style="background:#ff7aa8"></i>Second note</span></div>
+  <div class="keyl"><span><i style="background:#e3b505"></i>First note</span><span><i style="background:#7cc242"></i>Second note</span></div>
   <div class="hint" id="ivHint"></div>
   <div class="row" style="margin-top:14px" id="ivCtl"></div>
  </div>
@@ -474,12 +474,12 @@ function ivRender(){
  $('#ivRight').textContent=iv.right;$('#ivStreak').textContent=iv.streak;$('#ivBest').textContent=iv.best;
  if(!q){st='Ready when you are';pr=nm?'Listen to two notes, then name the interval':'Hear one note, then sing the interval shown';ctl=B('next','Start','main')}
  else{
-  marks[q.root]='#f2b233';
+  marks[q.root]='#e3b505';
   if(P==='ask'){
    if(nm){st='Listen, then pick an answer below';pr='Which interval was that?';ctl=B('replay','Hear again')+B('together','Both at once')}
    else{st='Sing it, then reveal the answer';pr=`Sing a ${IV[q.s][0].toLowerCase()} ${q.s?(q.d==='up'?'above':'below'):'(same note)'} this note`;ctl=B('replay','Hear the note')+B('reveal','Reveal','main')}
   }else{
-   marks[q.target]=q.s?'#ff7aa8':'#f2b233';pr=ivName(q);
+   marks[q.target]=q.s?'#7cc242':'#e3b505';pr=ivName(q);
    if(q.d==='up'&&IV[q.s][1])hint='Think of '+IV[q.s][1];
    if(P==='reveal'){st='Did you land on the second note?';ctl=B('yes','I matched it','main')+B('no','I was off')+B('replay','Hear again')}
    else{st=iv.ok?'Correct':'Not quite. Here it is again';ctl=B('next','Next','main')+B('replay','Hear again')+B('together','Both at once')}
@@ -493,9 +493,9 @@ function drawKb(svg,low,marks){
  const W=[0,2,4,5,7,9,11],wh=[],bl=[];let x=0;
  for(let m=low;m<=low+24;m++){if(W.includes(m%12)){wh.push([m,x]);x+=20}else bl.push([m,x-6])}
  svg.setAttribute('viewBox',`0 0 ${x} 92`);
- svg.innerHTML=wh.map(([m,x])=>`<rect x="${x+.5}" y="1" width="19" height="90" rx="3" fill="${marks[m]||'#fff'}" stroke="#2a1020" stroke-opacity=".35"/>`).join('')
-  +bl.map(([m,x])=>`<rect x="${x}" y="1" width="12" height="56" rx="2" fill="${marks[m]||'#2a1020'}"/>`).join('')
-  +`<text x="3" y="86" font-size="9" fill="#6b1d3f" opacity=".6">C</text>`;
+ svg.innerHTML=wh.map(([m,x])=>`<rect x="${x+.5}" y="1" width="19" height="90" rx="3" fill="${marks[m]||'#fff'}" stroke="#141a0c" stroke-opacity=".35"/>`).join('')
+  +bl.map(([m,x])=>`<rect x="${x}" y="1" width="12" height="56" rx="2" fill="${marks[m]||'#141a0c'}"/>`).join('')
+  +`<text x="3" y="86" font-size="9" fill="#234d0b" opacity=".6">C</text>`;
 }
 function ivAnswers(){
  const g=$('#ivAns');if(iv.mode!=='name'){g.innerHTML='';return}
@@ -718,8 +718,8 @@ function hDraw(){
  for(let m=lo;m<=hi;m++)if(((m-tn)%12+12)%12===0)s+=`<line x1="0" x2="${W}" y1="${Y(m)}" y2="${Y(m)}" stroke="#fff" stroke-opacity=".25" stroke-dasharray="3 5"/>`;
  const bar=(n,m,c,op=1)=>`<rect x="${X(n.b)+1.5}" y="${Y(m)-rh/2}" width="${Math.max(4,X(n.b+n.len)-X(n.b)-3)}" height="${rh}" rx="${rh/2}" fill="${c}" fill-opacity="${op}"/>`;
  L.others.forEach(a=>a.forEach(e=>s+=bar(e,e.m,'#fff',.3)));L.mel.forEach(e=>s+=bar(e,e.m,'#fff'));
- if(hs.revealed)L.you.forEach(e=>{s+=bar(e,e.m,'#f2b233');if(e.bent)s+=`<circle cx="${X(e.b)+1.5+rh/2}" cy="${Y(e.m)}" r="${rh/2+3}" fill="none" stroke="#fff" stroke-width="1.5"/>`});
- s+=`<line id="hHead" x1="8" x2="8" y1="4" y2="${H-4}" stroke="#f2b233" stroke-width="2" style="opacity:0"/>`;
+ if(hs.revealed)L.you.forEach(e=>{s+=bar(e,e.m,'#e3b505');if(e.bent)s+=`<circle cx="${X(e.b)+1.5+rh/2}" cy="${Y(e.m)}" r="${rh/2+3}" fill="none" stroke="#fff" stroke-width="1.5"/>`});
+ s+=`<line id="hHead" x1="8" x2="8" y1="4" y2="${H-4}" stroke="#e3b505" stroke-width="2" style="opacity:0"/>`;
  roll.innerHTML=s;
 }
 const hro=new ResizeObserver(hDraw);hro.observe(roll);
@@ -743,7 +743,7 @@ function hRender(){
  $('#hSing').textContent=c?'2. Sing with the others':'2. Sing with it';$('#hChk').textContent=c?'3. Check: all parts':'3. Check: both parts';
  ['#hMel','#hSing','#hChk'].forEach((id,i)=>$(id).classList.toggle('main',i===st));
  $('#hPart').hidden=!hs.revealed;$('#hSelf').hidden=!hs.revealed;
- $('#hLeg').innerHTML=c?`<span><i style="background:#fff"></i>Melody (${VN[hs.mv]})</span><span><i style="background:rgba(255,255,255,.3)"></i>Other parts</span><span><i style="background:#f2b233"></i>You (${VN[hs.you]}), shown after you check</span>`:`<span><i style="background:#fff"></i>Melody</span><span><i style="background:#f2b233"></i>Your part (shown after you check)</span>`+(OFF[hs.part]!=null?`<span><i style="background:none;border:1.5px solid currentColor;border-radius:50%"></i>Moved to fit the chord</span>`:'');
+ $('#hLeg').innerHTML=c?`<span><i style="background:#fff"></i>Melody (${VN[hs.mv]})</span><span><i style="background:rgba(255,255,255,.3)"></i>Other parts</span><span><i style="background:#e3b505"></i>You (${VN[hs.you]}), shown after you check</span>`:`<span><i style="background:#fff"></i>Melody</span><span><i style="background:#e3b505"></i>Your part (shown after you check)</span>`+(OFF[hs.part]!=null?`<span><i style="background:none;border:1.5px solid currentColor;border-radius:50%"></i>Moved to fit the chord</span>`:'');
  $('#hGood').textContent=hs.good;$('#hTries').textContent=hs.tries;
  hDraw();
 }
