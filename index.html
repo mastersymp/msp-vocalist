@@ -648,22 +648,29 @@ function micSet(on){MIC.use=on&&micOK;store.set('mic',MIC.use?'on':'off');micSeg
 document.addEventListener('click',e=>{const b=e.target.closest('.micSeg button');if(!b)return;
  if(b.dataset.v==='on'&&!micOK){hToast('This browser can’t use the microphone.');micSegs();return}
  micSet(b.dataset.v==='on')});
-async function micStart(){
- if(MIC.stream)return true;const a=audio();
+async function micStart(aec=false){
+ if(MIC.stream&&MIC.aec===aec)return true;if(MIC.stream)micStop();MIC.aec=aec;const a=audio();
  try{if(navigator.audioSession)navigator.audioSession.type='play-and-record'}catch(e){}
- try{MIC.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:false,autoGainControl:false}})}catch(e){MIC.stream=null;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(_){}return false}
- MIC.src=a.createMediaStreamSource(MIC.stream);MIC.an=a.createAnalyser();MIC.an.fftSize=2048;MIC.src.connect(MIC.an);MIC.buf=new Float32Array(MIC.an.fftSize);
+ try{MIC.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:aec,noiseSuppression:false,autoGainControl:false}})}catch(e){MIC.stream=null;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(_){}return false}
+ MIC.src=a.createMediaStreamSource(MIC.stream);MIC.an=a.createAnalyser();MIC.an.fftSize=4096;MIC.src.connect(MIC.an);MIC.buf=new Float32Array(MIC.an.fftSize);
  if(a.state!=='running')a.resume();return true;
 }
 function micStop(){clearInterval(MIC.timer);MIC.timer=0;MIC.cb=null;if(MIC.stream){MIC.stream.getTracks().forEach(t=>t.stop());MIC.stream=null}try{MIC.src&&MIC.src.disconnect()}catch(e){}MIC.src=MIC.an=null;
  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}}
-function yin(b,sr){
- const n=b.length,half=n>>1,minT=Math.max(2,Math.floor(sr/1300)),maxT=Math.min(half-2,Math.ceil(sr/62));let rms=0;for(let i=0;i<n;i++)rms+=b[i]*b[i];rms=Math.sqrt(rms/n);
+// YIN pitch detection. Works on a 2x-downsampled 4096-sample window (about 85 ms) so low bass notes get several periods;
+// falls back to the deepest dip when the voice is noisy, and corrects notes read an octave too high.
+let YB=null;
+function yin(b0,sr0){
+ let b=b0,sr=sr0;if(sr0>=32000){const m=b0.length>>1;if(!YB||YB.length!==m)YB=new Float32Array(m);for(let i=0;i<m;i++)YB[i]=(b0[2*i]+b0[2*i+1])*.5;b=YB;sr=sr0/2}
+ const n=b.length,half=n>>1,minT=Math.max(2,Math.floor(sr/1300)),maxT=Math.min(half-2,Math.ceil(sr/52));let rms=0;for(let i=0;i<n;i++)rms+=b[i]*b[i];rms=Math.sqrt(rms/n);
  if(rms<.002)return{rms,f:0,c:0};
  const d=new Float32Array(maxT+2);for(let t=1;t<=maxT+1;t++){let s=0;for(let i=0;i<half;i++){const x=b[i]-b[i+t];s+=x*x}d[t]=s}
  let run=0;d[0]=1;for(let t=1;t<=maxT+1;t++){run+=d[t];d[t]=run?d[t]*t/run:1}
- let T=-1;for(let t=minT;t<=maxT;t++)if(d[t]<.15){while(t<maxT&&d[t+1]<d[t])t++;T=t;break}
- if(T<0)return{rms,f:0,c:0};
+ let T=-1,G=minT;for(let t=minT;t<=maxT;t++)if(d[t]<d[G])G=t;
+ for(let t=minT;t<=maxT;t++)if(d[t]<.15){while(t<maxT&&d[t+1]<d[t])t++;T=t;break}
+ if(T<0){if(d[G]>=.35)return{rms,f:0,c:0};for(let t=minT;t<=maxT;t++)if(d[t]<Math.max(.2,d[G]*1.25)){while(t<maxT&&d[t+1]<d[t])t++;T=t;break}}
+ // octave check: a much deeper dip at twice the period means T was an octave too high
+ if(T!==G&&d[G]<d[T]*.5&&d[T]>.1&&Math.abs(G/T-2)<.08)T=G;
  const x0=d[T-1],x1=d[T],x2=d[T+1],den=x0+x2-2*x1,sh=den?(x0-x2)/(2*den):0;return{rms,f:sr/(T+sh),c:1-x1};
 }
 function micListen(cb){MIC.cb=cb;MIC.hist=[];clearInterval(MIC.timer);MIC.timer=setInterval(micTick,40)}
@@ -671,7 +678,7 @@ function micPause(sec){MIC.from=ac.currentTime+sec+.25;MIC.hist=[]}
 function micTick(){
  if(!MIC.an||!MIC.cb)return;MIC.an.getFloatTimeDomainData(MIC.buf);
  const r=yin(MIC.buf,ac.sampleRate),t=ac.currentTime,quiet=t<MIC.from;let m=null;
- if(!quiet&&r.f&&r.rms>Math.max(.006,MIC.noise*2.5))m=mf(r.f);
+ if(!quiet&&r.f&&r.rms>Math.max(.004,MIC.noise*2.2))m=mf(r.f);
  MIC.hist.push(m);if(MIC.hist.length>5)MIC.hist.shift();
  const v=MIC.hist.filter(x=>x!=null).sort((a,b)=>a-b);
  MIC.cb(v.length>=3?v[v.length>>1]:null,{t,rms:r.rms,quiet});
@@ -689,10 +696,12 @@ function tune(el,o){
 function micFail(){micSet(false);hToast('The microphone is blocked, so it’s switched off. To use it, allow the microphone for this site in your browser settings, then tap Use my microphone.',7000)}
 // make sure the mic is on; runs the one-time check the first time. Resolves true if listening is possible.
 let micDone=null;
-async function micEnsure(force){
- if(!micUse())return false;if(MIC.stream&&!force)return true;
- if(MIC.checked&&!force){const ok=await micStart();if(!ok)micFail();return ok}
- return new Promise(res=>{micDone=res;micDlg('intro')});
+// aec: echo cancelling on (only Harmony, where the melody plays while you sing). Off elsewhere: it filters out low bass notes.
+async function micEnsure(force,aec=false){
+ if(!micUse())return false;if(MIC.stream&&MIC.aec===aec&&!force)return true;
+ if(MIC.checked&&!force){const ok=await micStart(aec);if(!ok)micFail();return ok}
+ const ok=await new Promise(res=>{micDone=res;micDlg('intro')});
+ if(ok&&MIC.aec!==aec&&!(await micStart(aec))){micFail();return false}return ok;
 }
 let mcs=null;
 function micDlg(step){
@@ -1081,7 +1090,7 @@ function hRender(){
 }
 function hReset(){play=null;if(hsc){hsc=null;if(MIC.cb===hFrame)MIC.cb=null}hTrLast=[];$('#hRes').hidden=true;hs.step=0;hs.revealed=false;hRender()}
 $('#hMel').onclick=()=>{hPlay('mel');if(hs.step<1)hs.step=1;hRender()};
-$('#hSing').onclick=async()=>{if(micUse()&&!await micEnsure()){}hTrLast=[];hPlay('sing');if(hs.step<2)hs.step=2;hRender();hScoreStart()};
+$('#hSing').onclick=async()=>{if(micUse()&&!await micEnsure(false,true)){}hTrLast=[];hPlay('sing');if(hs.step<2)hs.step=2;hRender();hScoreStart()};
 $('#hChk').onclick=()=>{hs.revealed=true;hs.step=3;hRender();hPlay('both')};
 $('#hPart').onclick=()=>hPlay('part');
 $('#hAll').onclick=()=>{hs.revealed=true;hs.step=3;hRender();hPlay('all')};
