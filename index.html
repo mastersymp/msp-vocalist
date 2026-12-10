@@ -134,6 +134,7 @@ input[type=range]{width:100%;accent-color:var(--acc);min-height:40px}
 .trk{position:relative;height:14px;background:var(--chip);border-radius:7px}
 .trk span{position:absolute;top:0;bottom:0;border-radius:7px;background:var(--wine2);opacity:.45}
 .rrow.best .trk span{opacity:1}.rrow.best{color:var(--wine2)}
+.vdef{padding-left:1.2em;margin:8px 0}.vdef li{margin:6px 0}details.vbox{margin-top:12px}details.vbox summary{cursor:pointer;font-weight:700;color:var(--wine2);min-height:40px;display:flex;align-items:center}.rrow.you .trk span.fals{background:none;border:2px dashed var(--brass);opacity:.8;top:6px;bottom:6px}
 .rrow.you{margin-top:6px}.rrow.you .trk span.reach{background:none;border:2px solid var(--brass);opacity:1}.rrow.you .trk span.comf{background:var(--brass);opacity:1;top:3px;bottom:3px}
 .trk i{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;background:var(--ink);border-radius:2px}
 .axis{position:relative;height:20px;margin-left:calc(5.2em + 8px);font-size:12px;color:var(--mute)}.axis b{position:absolute;transform:translateX(-50%);font-weight:600}
@@ -316,6 +317,17 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
   <ul>
    <li>Warm up first. The app plays a note; sing it on an easy "ah" and hold it. With the microphone on, the note only counts once the app hears you hold it in tune for about a second. Then say how it felt. It goes down, then up. It takes about two minutes.</li>
    <li>Never push or strain. If a note hurts or cracks, tap "Couldn't sing it".</li>
+   <li>Going up, if you can only reach a note by flipping into falsetto, tap <b>Only in falsetto</b>. Those notes show as a dashed band and in your result, but your voice type comes from your full voice.</li>
+  </ul>
+  <p><b>Chest voice, head voice and falsetto</b></p>
+  <ul class="vdef">
+   <li><b>Chest voice</b> is the voice you speak with. It covers your low and middle notes, sounds full and strong, and you can often feel a buzz in your chest.</li>
+   <li><b>Head voice</b> is how you sing higher notes while the sound stays clear and connected. It feels lighter, and the buzz moves up into your face and head. Most sopranos and altos sing their top notes here.</li>
+   <li><b>Falsetto</b> is a light, airy, flute-like sound that you flip into above your normal voice. It’s hard to make it loud or strong. It is most common in men’s voices.</li>
+   <li><b>Mixed voice</b> (or "mix") is a blend of chest and head voice. Many worship singers use it to sing high notes with power.</li>
+  </ul>
+  <p>In the range test, chest, head and mixed voice all count as your <b>full voice</b>. Falsetto notes are shown separately and don’t change your voice type, because songs are rarely written for a singer’s falsetto.</p>
+  <ul>
    <li>When you finish, your voice type is set for you everywhere in the app, and exercises use the notes you said were comfortable. You can still change it with the menu at the top.</li>
   </ul>
   <a class="btn go" href="#range">Open Range</a>
@@ -433,6 +445,15 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
   <div class="tune" id="rTune" hidden><div class="tn-bar"><span class="tn-ok"></span><i class="tn-dot"></i><span class="tn-fill"></span></div><div class="tn-lbl"><span>Flat</span><span>On the note</span><span>Sharp</span></div><div class="tn-txt"></div></div>
   <div class="sub" id="rInfo"></div>
   <div class="row" style="margin-top:14px" id="rCtl"></div>
+  <details class="vbox" id="rDef"><summary>ⓘ Chest voice, head voice and falsetto: what’s the difference?</summary>
+  <ul class="vdef">
+   <li><b>Chest voice</b> is the voice you speak with. It covers your low and middle notes, sounds full and strong, and you can often feel a buzz in your chest.</li>
+   <li><b>Head voice</b> is how you sing higher notes while the sound stays clear and connected. It feels lighter, and the buzz moves up into your face and head. Most sopranos and altos sing their top notes here.</li>
+   <li><b>Falsetto</b> is a light, airy, flute-like sound that you flip into above your normal voice. It’s hard to make it loud or strong. It is most common in men’s voices.</li>
+   <li><b>Mixed voice</b> (or "mix") is a blend of chest and head voice. Many worship singers use it to sing high notes with power.</li>
+  </ul>
+  <p>In the range test, chest, head and mixed voice all count as your <b>full voice</b>. Falsetto notes are shown separately and don’t change your voice type, because songs are rarely written for a singer’s falsetto.</p>
+  </details>
  </div>
  <div class="card"><span class="l">Where you fit</span><div id="rChart"></div></div>
  <p class="note">Warm up first, and sing on an easy "ah". Never push or force a note. If it hurts or cracks, tap "Couldn't sing it".</p>
@@ -1136,7 +1157,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ac&&ac.st
 const NN=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'],nn=m=>NN[m%12]+(Math.floor(m/12)-1);
 const TYPES=[['S','Soprano',60,81],['A','Alto',53,74],['T','Tenor',48,69],['Bar','Baritone',45,65],['B','Bass',40,64]];
 const R0=36,R1=86,pct=m=>(m-R0)/(R1-R0)*100;
-const fresh=()=>({phase:'start',start:57,cur:57,cl:null,ch:null,rl:null,rh:null,type:null});
+const fresh=()=>({phase:'start',start:57,cur:57,cl:null,ch:null,rl:null,rh:null,fh:null,type:null});
 let rg=fresh(),rHist=[];
 {const sv=store.get('range',null);if(sv&&sv.phase==='done')rg=sv}
 function rPlay(){const a=audio();hush();const t=a.currentTime+.05;piano(rg.cur,t,1.2,.28);voice(rg.cur,t+.05,2.4,.14,3.5);
@@ -1157,7 +1178,8 @@ function rMezzo(){const sc=rScore(),ks=[sc[0].k,sc[1].k].sort().join();return ks
 function rAns(k){
  rHist.push({...rg});rMic.heard=false;const low=rg.phase==='low',m=rg.cur;
  if(k==='easy'){if(low)rg.cl=Math.min(rg.cl??m,m);else rg.ch=Math.max(rg.ch??m,m)}
- if(k!=='cant'){if(low)rg.rl=Math.min(rg.rl??m,m);else rg.rh=Math.max(rg.rh??m,m)}
+ if(k==='fals')rg.fh=Math.max(rg.fh??m,m);
+ else if(k!=='cant'){if(low)rg.rl=Math.min(rg.rl??m,m);else rg.rh=Math.max(rg.rh??m,m)}
  const next=low?m-2:m+2;
  if(k==='cant'||next<R0||next>R1){if(low){rg.phase='high';rg.cur=rg.start+2}else rFinish()}else rg.cur=next;
  rRender();if(rg.phase!=='done')rPlay();
@@ -1169,11 +1191,12 @@ function rRender(){
  else if(P!=='done'){st=P==='low'?'Going down':'Going up';note=nn(rg.cur);
   const lis=micUse()&&!!MIC.stream;
   if(lis&&!rMic.heard){pr='Sing this note on "ah" and hold it';ctl=B('cant',"Couldn't sing it")+B('again','Play again')+(rHist.length?B('undo','Undo'):'')}
-  else{pr=lis?'Got it! How did it feel?':'Sing this note on "ah". How did it feel?';ctl=B('easy','Easy','main')+B('strain','Reached it, but it strained')+B('cant',"Couldn't sing it")+B('again','Play again')+(rHist.length?B('undo','Undo'):'')}}
+  else{pr=lis?'Got it! How did it feel?':'Sing this note on "ah". How did it feel?';ctl=B('easy','Easy','main')+B('strain','Reached it, but it strained')+(P==='high'?B('fals','Only in falsetto'):'')+B('cant',"Couldn't sing it")+B('again','Play again')+(rHist.length?B('undo','Undo'):'')}
+  if(P==='high'&&rg.cur>=rg.start+6)info='Sing in your full voice if you can. If you can only get the note by flipping into a light, airy falsetto, tap Only in falsetto.';}
  else{const sc=rScore(),b=sc[0],s=sc[1],ib=TYPES.findIndex(x=>x[0]===b.k),is=TYPES.findIndex(x=>x[0]===s.k),btw=Math.abs(ib-is)===1&&b.s-s.s<3;
   const pair=[b,s].sort((x,y)=>TYPES.findIndex(t=>t[0]===x.k)-TYPES.findIndex(t=>t[0]===y.k));
   st='Your result';pr=btw?(pair[0].k==='S'&&pair[1].k==='A'?'Between soprano and alto (a mezzo-soprano)':`Between ${pair[0].n.toLowerCase()} and ${pair[1].n.toLowerCase()}`):`You're most likely a ${b.n.toLowerCase()}`;
-  info=`Comfortable from ${nn(rg.cl)} to ${nn(rg.ch)}. You can reach ${nn(rg.rl)} to ${nn(rg.rh)}.`+(btw?` Either part can work; ${b.n.toLowerCase()} fits a little better.`:'');
+  info=`Full voice: comfortable from ${nn(rg.cl)} to ${nn(rg.ch)}, and you can reach ${nn(rg.rl)} to ${nn(rg.rh)}.`+(rg.fh!=null&&rg.fh>rg.rh?` Falsetto up to ${nn(rg.fh)}.`:'')+(btw?` Either part can work; ${b.n.toLowerCase()} fits a little better.`:'');
   info+=` Your voice is now set to ${VOICES[rg.vt||rg.type][0].toLowerCase()} everywhere in the app; you can change it at the top any time.`;ctl=B('restart','Start over')}
  {const tu=$('#rTune');if(!(micUse()&&MIC.stream&&(P==='low'||P==='high')))tu.hidden=true;else if(rMic.heard)tune(tu,{done:1,hold:1,msg:'Got it! Now tap how it felt.'})}
  $('#rMicNote').textContent=micUse()?'With the microphone on, a note only counts once the app hears you hold it in tune.':'The microphone is off, so the app can’t hear you, and your result is only as good as your honest answers.';
@@ -1182,18 +1205,19 @@ function rRender(){
  let h=TYPES.map(([k,n,a,b])=>`<div class="rrow${P==='done'&&rg.type===k?' best':''}"><span>${n}</span><div class="trk"><span style="left:${pct(a)}%;width:${pct(b)-pct(a)}%"></span></div></div>`).join('');
  let you='';
  if(P!=='start'){const s0=rg.start,rl=rg.rl??s0,rh=rg.rh??s0,cl=rg.cl??s0,ch=rg.ch??s0;
+  if(rg.fh!=null&&rg.fh>rh)you+=`<span class="fals" style="left:${pct(rh)}%;width:${Math.max(1.5,pct(rg.fh)-pct(rh))}%"></span>`;
   if(rg.rl!=null||rg.rh!=null)you+=`<span class="reach" style="left:${pct(rl)}%;width:${Math.max(1.5,pct(rh)-pct(rl))}%"></span>`;
   if(rg.cl!=null||rg.ch!=null)you+=`<span class="comf" style="left:${pct(cl)}%;width:${Math.max(1.5,pct(ch)-pct(cl))}%"></span>`;
   if(P!=='done')you+=`<i style="left:${pct(rg.cur)}%"></i>`}
  h+=`<div class="rrow you"><span>You</span><div class="trk">${you}</div></div>`;
  h+=`<div class="axis">${[36,48,60,72,84].map(m=>`<b style="left:${pct(m)}%">${nn(m)}</b>`).join('')}</div>`;
- h+=`<p class="note" style="margin:6px 0 0">Gold is where you're comfortable; the outline is everything you can reach.</p>`;
+ h+=`<p class="note" style="margin:6px 0 0">Gold is where you're comfortable; the outline is everything you can reach in full voice${rg.fh!=null?'; the dashed band is falsetto':''}.</p>`;
  $('#rChart').innerHTML=h;
 }
 $('#rCtl').addEventListener('click',async e=>{
  const a=e.target.closest('button')?.dataset.a;if(!a)return;
  if(a==='hi'||a==='lo'){if(micUse())await micEnsure();rg=fresh();rg.start=rg.cur=a==='hi'?57:45;rg.phase='low';rHist=[];rMic.heard=false;rMic.used=false;rRender();rPlay()}
- else if(a==='easy'||a==='strain'||a==='cant')rAns(a);
+ else if(a==='easy'||a==='strain'||a==='cant'||a==='fals')rAns(a);
  else if(a==='again')rPlay();
  else if(a==='undo'){rg=rHist.pop();rMic.heard=false;rRender();rPlay()}
  else if(a==='restart'){rg=fresh();rHist=[];store.set('range',null);rRender()}
