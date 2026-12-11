@@ -122,6 +122,7 @@ input[type=range]{width:100%;accent-color:var(--acc);min-height:40px}
 .tn-lbl{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:2px}
 .tn-txt{font-weight:700;font-size:15px;margin-top:4px;min-height:1.3em;text-align:center}
 .mdlg{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}.mdlg[hidden]{display:none}
+.wn-list{max-height:min(60vh,460px);overflow:auto;margin:4px 0 12px}.wn-e h3{font:700 15px/1.3 Figtree,system-ui,sans-serif;margin:12px 0 2px;color:var(--mute)}.wn-e ul{padding-left:20px;margin:4px 0}.wn-e li{margin:6px 0}
 .mbox{background:var(--paper);color:var(--ink);border-radius:16px;padding:20px 18px;max-width:440px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.35)}.mbox h2{margin:0 0 8px}
 #hRes{margin-top:10px}
 #trainBar{display:none;margin:14px 0 0}body.train #trainBar{display:inline-flex}#trainBar button{font-size:15px;padding:9px 18px}
@@ -284,7 +285,12 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
 <section data-view="guide" class="gd">
  <h1>How to use MSP Vocalist</h1>
  <p class="lede">Tools to help you grow as a singer in ministry, whether you're brand new or have led worship for years. Everything runs on your phone, and nothing you sing or load is uploaded. You can come back to this guide any time from the <b>Guide</b> tab.</p>
- <ul class="gtoc"><li><a href="#g-start">Getting started</a></li><li><a href="#g-install">Install for offline use</a></li><li><a href="#g-drone">Drone</a></li><li><a href="#g-pitch">Pitch</a></li><li><a href="#g-range">Range</a></li><li><a href="#g-lyrics">Lyrics</a></li><li><a href="#g-intervals">Train: Intervals</a></li><li><a href="#g-harmony">Train: Harmony</a></li><li><a href="#g-mic">Microphone</a></li><li><a href="#g-remover">Audio Tools</a></li><li><a href="#g-plan">Practice plan</a></li><li><a href="#g-feedback">Feedback and support</a></li></ul>
+ <ul class="gtoc"><li><a href="#g-new">What’s new</a></li><li><a href="#g-start">Getting started</a></li><li><a href="#g-install">Install for offline use</a></li><li><a href="#g-drone">Drone</a></li><li><a href="#g-pitch">Pitch</a></li><li><a href="#g-range">Range</a></li><li><a href="#g-lyrics">Lyrics</a></li><li><a href="#g-intervals">Train: Intervals</a></li><li><a href="#g-harmony">Train: Harmony</a></li><li><a href="#g-mic">Microphone</a></li><li><a href="#g-remover">Audio Tools</a></li><li><a href="#g-plan">Practice plan</a></li><li><a href="#g-feedback">Feedback and support</a></li></ul>
+ <div class="card" id="g-new">
+  <h2>What’s new</h2>
+  <p>The latest changes to MSP Vocalist. When the app updates, a short note pops up once to tell you what changed.</p>
+  <div id="wnGuide"></div>
+ </div>
  <div class="card" id="g-start">
   <h2>Getting started</h2>
   <ul>
@@ -723,6 +729,12 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
  <div class="tune" id="micTune" hidden><div class="tn-bar"><span class="tn-ok"></span><i class="tn-dot"></i><span class="tn-fill"></span></div><div class="tn-lbl"><span>Flat</span><span>On the note</span><span>Sharp</span></div><div class="tn-txt"></div></div>
  <p class="note" id="micMsg"></p>
  <div class="row" style="margin-top:10px"><button class="btn main" id="micGo">Allow microphone</button><button class="btn" id="micNo">Can’t use my microphone</button></div>
+</div></div>
+
+<div id="wnDlg" class="mdlg" hidden role="dialog" aria-modal="true" aria-labelledby="wnH"><div class="mbox">
+ <h2 id="wnH">What’s new in MSP Vocalist</h2>
+ <div class="wn-list" id="wnList"></div>
+ <div class="row"><button class="btn main" id="wnOk">Got it</button><a class="btn" href="#g-new" id="wnAll">See all changes</a></div>
 </div></div>
 
 <script>
@@ -1920,6 +1932,39 @@ addEventListener('hashchange',route);
 $('#trainBar').addEventListener('click',e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.v});
 if(!store.get('helloSeen',false))$('#hello').hidden=false;
 const helloDone=()=>{store.set('helloSeen',true);$('#hello').hidden=true};$('#helloGo').addEventListener('click',helloDone);$('#helloX').onclick=helloDone;
+/* ---------- what's new ----------
+   To announce an update: add a new entry at the TOP of CHANGES with a new, later id (date plus a letter if
+   there are two on one day, e.g. '2026-12-12b'). Write each line for singers, not programmers.
+   Everyone who already uses the app sees it once after they update; new users don't (they get the welcome card). */
+const CHANGES=[
+ {id:'2026-12-11',date:'11 December 2026',items:[
+  'Vocal Remover is now Audio Tools. Change a song’s key or slow it down, record your own harmony parts over a track, and search, slow down and loop YouTube videos.',
+  'A “What’s new” note like this one now pops up after an update. You can read past changes any time in the Guide.']},
+ {id:'2026-12-10b',date:'10 December 2026',items:[
+  'The microphone hears low notes much better, so basses and baritones get steadier pitch feedback.',
+  'Range now has a “Only in falsetto” answer when you go up. Your falsetto shows as a dashed band and doesn’t change your voice type.',
+  'New tap-to-open notes in Range (and in the Guide) explain chest voice, head voice, falsetto and mix.',
+  'More hymns in Lyrics, including Christmas hymns.']},
+ {id:'2026-12-09',date:'9 December 2026',items:[
+  'Sing into your microphone and see if you’re on the note: new Pitch tab, plus mic feedback in Train.',
+  'Intervals and Harmony are now together in one Train tab.',
+  'Set lists in Lyrics: build a set, pick a key for each song, and step through it with Next and Previous.',
+  'Import lyrics from a PDF or a photo.',
+  'Install the app on your phone so it works offline. Tap the refresh arrows at the top to get the newest version.',
+  'Pick your voice type at the top so every exercise plays in your range.']}
+];
+const wnLatest=CHANGES[0].id,wnEsc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const wnHTML=list=>list.map(c=>'<div class="wn-e"><h3>'+wnEsc(c.date)+'</h3><ul>'+c.items.map(i=>'<li>'+wnEsc(i)+'</li>').join('')+'</ul></div>').join('');
+$('#wnGuide').innerHTML=wnHTML(CHANGES);
+function wnClose(){$('#wnDlg').hidden=true;store.set('seenChanges',wnLatest)}
+function wnOpen(list){$('#wnList').innerHTML=wnHTML(list);$('#wnDlg').hidden=false;$('#wnOk').focus()}
+$('#wnOk').onclick=wnClose;
+$('#wnAll').addEventListener('click',e=>{e.preventDefault();wnClose();location.hash='guide';setTimeout(()=>{const t=$('#g-new');if(t)t.scrollIntoView({block:'start'})},60)});
+$('#wnDlg').addEventListener('click',e=>{if(e.target===e.currentTarget)wnClose()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#wnDlg').hidden)wnClose()});
+{const seen=store.get('seenChanges',null);
+ if(!store.get('helloSeen',false)&&!seen)store.set('seenChanges',wnLatest); // brand-new user: welcome card instead
+ else if(seen!==wnLatest){const fresh=CHANGES.filter(c=>!seen||c.id>seen);wnOpen(seen?fresh:CHANGES.slice(0,2))}}
 /* ---------- install and offline ---------- */
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
