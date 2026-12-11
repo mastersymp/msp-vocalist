@@ -434,7 +434,7 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
   </ul>
   <h3>YouTube: loop and slow down</h3>
   <ul>
-   <li>Paste a YouTube link (Share, then Copy link, in the YouTube app) and tap <b>Load</b>. On Android, if you've installed MSP Vocalist, you can also share a video straight to it.</li>
+   <li>Type a song name and tap <b>Search</b>, then tap a result. Or paste a YouTube link (Share, then Copy link, in the YouTube app) and tap <b>Load</b>. If in-app search is busy for the day, it offers to search on YouTube instead. On Android, if you've installed MSP Vocalist, you can also share a video straight to it.</li>
    <li>Slow it to 75% or 50% to learn a part, and loop a section with Set start and Set end.</li>
    <li>YouTube needs internet. Videos play in YouTube's own player, so they can't have the key changed or the vocal removed. For that, use a song file in Song.</li>
   </ul>
@@ -1861,7 +1861,7 @@ $('#latGo').onclick=async()=>{const go=$('#latGo');go.disabled=true;mtStop();$('
 
 /* ---------- YouTube: paste a link or search, loop and slow down ---------- */
 // In-app search needs a YouTube Data API key (free, restricted to this site). Without one, Search opens YouTube to copy a link.
-const YT_KEY='';
+const YT_KEY='AIzaSyCQtVMkz38j273Q4ZzwCFPi5XDrO3mgaLQ';// browser key, only works from mastersymp.github.io (HTTP referrer restriction) and only for the YouTube Data API
 const yt={p:null,id:store.get('ytId',''),t:+store.get('ytT',0),a:null,b:null,loop:false,rate:1,timer:0,api:null,recent:store.get('ytRecent',[])};
 function ytParse(s){s=(s||'').trim();const m=s.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/);if(m)return m[1];return /^[\w-]{11}$/.test(s)?s:null}
 function ytApi(){if(window.YT&&YT.Player)return Promise.resolve();if(!yt.api)yt.api=new Promise((res,rej)=>{const prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{prev&&prev();res()};const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{yt.api=null;s.remove();rej(new Error('yt'))};document.head.appendChild(s)});return yt.api}
@@ -1896,13 +1896,17 @@ function ytSearchUI(){$('#ytSBtn').textContent=YT_KEY?'Search':'Search YouTube �
 $('#ytSF').addEventListener('submit',async e=>{e.preventDefault();const q=$('#ytQ').value.trim();if(!q)return;
  if(!YT_KEY){window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q),'_blank','noopener');return}
  const box=$('#ytRes');box.textContent='Searching…';
- try{const r=await fetch('https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=10&q='+encodeURIComponent(q)+'&key='+YT_KEY),j=await r.json();
-  if(!r.ok)throw new Error(j&&j.error&&j.error.errors&&j.error.errors[0]&&j.error.errors[0].reason||'err');
+ try{const ck=q.toLowerCase(),cache=store.get('ytCache',{}),hit=cache[ck]&&Date.now()-cache[ck].t<864e5?cache[ck]:null;let j;
+  if(hit)j=hit.j;else{const r=await fetch('https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=10&q='+encodeURIComponent(q)+'&key='+YT_KEY);j=await r.json().catch(()=>({}));
+   if(!r.ok)throw new Error(j&&j.error&&j.error.errors&&j.error.errors[0]&&j.error.errors[0].reason||'err');
+   // Each search uses part of a shared daily allowance, so repeat searches on this device reuse results for a day.
+   j={items:(j.items||[]).map(it=>({id:{videoId:it.id&&it.id.videoId},snippet:{title:it.snippet.title,channelTitle:it.snippet.channelTitle}}))};
+   const keep=Object.entries(cache).filter(([k,v])=>Date.now()-v.t<864e5).slice(-19);store.set('ytCache',Object.fromEntries(keep.concat([[ck,{t:Date.now(),j}]])))}
   box.textContent='';(j.items||[]).forEach(it=>{const id=it.id&&it.id.videoId;if(!id)return;const b=document.createElement('button');b.className='ytr';b.type='button';
    const im=document.createElement('img');im.alt='';im.loading='lazy';im.src=`https://i.ytimg.com/vi/${id}/mqdefault.jpg`;const d=document.createElement('div'),t=document.createElement('b'),c=document.createElement('span');
    t.textContent=ytDec(it.snippet.title);c.textContent=ytDec(it.snippet.channelTitle);d.append(t,c);b.append(im,d);b.onclick=()=>{box.textContent='';ytLoad(id,0,true);$('#ytBox').scrollIntoView({block:'nearest'})};box.appendChild(b)});
   if(!box.children.length)box.textContent='No videos found.'}
- catch(err){box.textContent='';const m=document.createElement('p');m.className='note';m.textContent=/quota/i.test(err.message)?'In-app search has reached today’s limit. ':'Search isn’t working right now. ';
+ catch(err){box.textContent='';const m=document.createElement('p');m.className='note';m.textContent=/quota|rateLimit/i.test(err.message)?'In-app search has reached today’s limit. ':!navigator.onLine?'You’re offline. ':'Search isn’t working right now. ';
   const a=document.createElement('a');a.href='https://www.youtube.com/results?search_query='+encodeURIComponent(q);a.target='_blank';a.rel='noopener';a.textContent='Search on YouTube instead';m.appendChild(a);box.appendChild(m)}});
 function ytRecent(){const box=$('#ytRecent');box.textContent='';if(!yt.recent.length)return;const h=document.createElement('span');h.className='l';h.textContent='Recent videos';box.appendChild(h);
  yt.recent.forEach(r=>{const b=document.createElement('button');b.className='ytr';b.type='button';const im=document.createElement('img');im.alt='';im.loading='lazy';im.src=`https://i.ytimg.com/vi/${r.id}/default.jpg`;const t=document.createElement('b');t.textContent=r.title;b.append(im,t);b.onclick=()=>{ytLoad(r.id,0,true);scrollTo({top:0})};box.appendChild(b)})}
