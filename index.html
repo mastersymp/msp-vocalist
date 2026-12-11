@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MSP Vocalist</title>
-<meta name="description" content="Free training and practice tools for singers in ministry: drone pad, range finder, lyrics and set lists, interval and harmony ear training, and an AI vocal remover. Works on your phone, even offline.">
+<meta name="description" content="Free training and practice tools for singers in ministry: drone pad, range finder, lyrics and set lists, interval and harmony ear training, plus audio tools: change a song’s key or speed, remove the vocal, record your own harmonies and loop YouTube videos. Works on your phone, even offline.">
 <link rel="canonical" href="https://mastersymp.github.io/msp-vocalist/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MSP Vocalist">
 <meta property="og:title" content="MSP Vocalist: training and practice for singers in ministry">
-<meta property="og:description" content="Free training and practice tools for singers in ministry: drone pad, range finder, lyrics and set lists, interval and harmony ear training, and an AI vocal remover. Works on your phone, even offline.">
+<meta property="og:description" content="Free training and practice tools for singers in ministry: drone pad, range finder, lyrics and set lists, interval and harmony ear training, plus audio tools: change a song’s key or speed, remove the vocal, record your own harmonies and loop YouTube videos. Works on your phone, even offline.">
 <meta property="og:url" content="https://mastersymp.github.io/msp-vocalist/">
 <meta property="og:image" content="https://mastersymp.github.io/msp-vocalist/icons/share.png">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="MSP Vocalist logo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MSP Vocalist">
-<meta name="twitter:description" content="Free training and practice tools for singers in ministry: drone pad, range finder, lyrics and set lists, interval and harmony ear training, and an AI vocal remover. Works on your phone, even offline.">
+<meta name="twitter:description" content="Free training and practice tools for singers in ministry: drone pad, range finder, lyrics and set lists, interval and harmony ear training, plus audio tools: change a song’s key or speed, remove the vocal, record your own harmonies and loop YouTube videos. Works on your phone, even offline.">
 <meta name="twitter:image" content="https://mastersymp.github.io/msp-vocalist/icons/share.png">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
@@ -59,7 +59,7 @@ header{position:sticky;top:0;z-index:5;background:var(--brand);color:var(--ink);
 header{column-gap:8px}.hicon{flex:none;width:38px;height:38px;border-radius:9px;border:1px solid var(--line);background:var(--paper);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}.hicon svg{width:20px;height:20px}.hicon.spin svg{animation:hspin 1s linear infinite}@keyframes hspin{to{transform:rotate(360deg)}}#hToast{position:fixed;left:50%;transform:translateX(-50%);top:calc(84px + env(safe-area-inset-top));z-index:9;background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:10px;font-size:14px;font-weight:600;max-width:90vw;box-shadow:0 4px 14px rgba(0,0,0,.25)}.vpick{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:0 1 auto;min-width:0;max-width:calc(100vw - 190px)}#vox{max-width:100%}.vpick span{font-size:11px;font-weight:600;color:var(--mute);line-height:1.15;text-align:right}#vox{min-height:40px;border-radius:9px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-weight:700;font-size:14px;padding:0 10px}header .seg button{padding:7px 9px;font-size:13px}
 .gd .gtoc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;padding:0;list-style:none}.gd .gtoc li{margin:0}.gtoc a{display:inline-flex;align-items:center;min-height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:inherit;text-decoration:none;font-weight:600;font-size:14px}
 .gd .card{scroll-margin-top:84px}
-.gd h2{font:800 21px/1.2 Figtree,system-ui,sans-serif;margin:22px 0 4px}.gd ul,.gd ol{padding-left:20px;margin:6px 0}.gd li{margin:6px 0}.gd .go{margin-top:6px}
+.gd h3{font:700 16px/1.3 Figtree,system-ui,sans-serif;margin:16px 0 2px;color:var(--wine2)}.gd h2{font:800 21px/1.2 Figtree,system-ui,sans-serif;margin:22px 0 4px}.gd ul,.gd ol{padding-left:20px;margin:6px 0}.gd li{margin:6px 0}.gd .go{margin-top:6px}
 #chip{display:none;border:0;border-radius:9px;background:var(--acc);color:#fff;font-weight:700;font-size:14px;padding:8px 13px;min-height:40px;cursor:pointer}
 #chip.on{display:inline-block}
 main{max-width:640px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-left)) 24px}
@@ -155,6 +155,24 @@ textarea.inp{line-height:1.5;font-family:inherit}
 .lyr h3{font:700 13px Figtree,sans-serif;color:var(--wine2);margin:1.2em 0 .3em;letter-spacing:.02em}
 .lyr p{margin:0;white-space:pre-wrap}
 .lyr .ch{border-left:4px solid var(--brass);padding-left:12px}
+#atBar{margin:2px 0 4px}#atBar button{font-size:15px;padding:9px 16px}
+.plrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pltime{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700}.plbig{min-width:110px}
+.keyrow{display:grid;grid-template-columns:64px 1fr 64px;gap:8px;align-items:center;max-width:420px}.keyrow .btn{padding:10px 0;font-size:18px}.plkey{text-align:center;font-size:17px}
+.btn[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.dtime{font:800 30px/1 Figtree,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.drec{color:var(--danger)}.drec.on{background:var(--danger)!important;border-color:var(--danger)!important;color:#fff}
+.dmeter{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:8px}.dmeter i{display:block;height:100%;width:0;background:var(--ok)}.dmeter.hot i{background:var(--danger)}
+.dtr{border:1px solid var(--line);border-radius:12px;padding:6px 10px 8px;margin:10px 0;background:var(--paper)}.dtr.arm{border-color:var(--danger);box-shadow:inset 3px 0 0 var(--danger)}
+.dth{display:flex;align-items:center;gap:5px}.dth input{flex:1;border:0;background:none;font-weight:700;font-size:15px;padding:6px 2px;min-height:40px;min-width:0}
+.sb{min-width:40px;min-height:40px;border-radius:9px;border:1px solid var(--line);background:var(--soft);font-weight:800;font-size:13px;cursor:pointer;padding:0 8px;color:var(--ink)}
+.sb[data-a=m][aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#151510}.sb[data-a=s][aria-pressed=true]{background:var(--num);border-color:var(--num);color:#fff}.sb[data-a=arm][aria-pressed=true]{background:var(--danger);border-color:var(--danger);color:#fff}
+.dln{position:relative;height:52px;border-radius:8px;background:var(--soft);margin:4px 0;cursor:pointer;overflow:hidden}.dln canvas{width:100%;height:100%;display:block}
+.dph{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--danger);left:0;pointer-events:none}
+.dfx{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.dfx label{font-size:12px;color:var(--mute);font-weight:600;display:block}.dfx input{min-height:34px}
+.dmore{margin-top:2px}.dmore summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--mute);min-height:32px;display:flex;align-items:center}.dmore .btn{min-height:40px;padding:8px 12px;font-size:14px}
+.ytbox{aspect-ratio:16/9;background:var(--soft);border:1px solid var(--line);border-radius:12px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;margin:14px 0}.ytbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ytbox img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ytbox .btn{position:relative}
+.ytr{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:8px 2px;cursor:pointer;color:inherit;font-size:14px}.ytr img{width:96px;height:54px;object-fit:cover;border-radius:6px;flex:none;background:var(--soft)}.ytr b{display:block;font-size:15px}.ytr span{color:var(--mute)}
 a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
 </style>
 </head>
@@ -267,7 +285,7 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
 <section data-view="guide" class="gd">
  <h1>How to use MSP Vocalist</h1>
  <p class="lede">Tools to help you grow as a singer in ministry, whether you're brand new or have led worship for years. Everything runs on your phone, and nothing you sing or load is uploaded. You can come back to this guide any time from the <b>Guide</b> tab.</p>
- <ul class="gtoc"><li><a href="#g-new">What’s new</a></li><li><a href="#g-start">Getting started</a></li><li><a href="#g-install">Install for offline use</a></li><li><a href="#g-drone">Drone</a></li><li><a href="#g-pitch">Pitch</a></li><li><a href="#g-range">Range</a></li><li><a href="#g-lyrics">Lyrics</a></li><li><a href="#g-intervals">Train: Intervals</a></li><li><a href="#g-harmony">Train: Harmony</a></li><li><a href="#g-mic">Microphone</a></li><li><a href="#g-remover">Vocal Remover</a></li><li><a href="#g-plan">Practice plan</a></li><li><a href="#g-feedback">Feedback and support</a></li></ul>
+ <ul class="gtoc"><li><a href="#g-new">What’s new</a></li><li><a href="#g-start">Getting started</a></li><li><a href="#g-install">Install for offline use</a></li><li><a href="#g-drone">Drone</a></li><li><a href="#g-pitch">Pitch</a></li><li><a href="#g-range">Range</a></li><li><a href="#g-lyrics">Lyrics</a></li><li><a href="#g-intervals">Train: Intervals</a></li><li><a href="#g-harmony">Train: Harmony</a></li><li><a href="#g-mic">Microphone</a></li><li><a href="#g-remover">Audio Tools</a></li><li><a href="#g-plan">Practice plan</a></li><li><a href="#g-feedback">Feedback and support</a></li></ul>
  <div class="card" id="g-new">
   <h2>What’s new</h2>
   <p>The latest changes to MSP Vocalist. When the app updates, a short note pops up once to tell you what changed.</p>
@@ -294,7 +312,7 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
    <li><b>Computer (Chrome or Edge):</b> click the <b>Install</b> button above, or the install icon at the right end of the address bar.</li>
   </ul>
   <p>Open the app once while you're online after installing, so it can save itself for offline use. From then on, open it from the home-screen icon. The refresh arrows at the top right get the newest version in one tap, any time.</p>
-  <p class="note">The Vocal Remover's AI engine is a separate one-time download from inside that tab. Once downloaded, it works offline too.</p>
+  <p class="note">In Audio Tools, Song and Record work offline. The vocal remover's AI engine is a separate one-time download from inside that tab, and then works offline too. YouTube always needs internet.</p>
  </div>
  <div class="card" id="g-drone">
   <h2>Drone</h2>
@@ -387,15 +405,40 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
   <a class="btn go" href="#harmony">Open Harmony</a>
  </div>
  <div class="card" id="g-remover">
-  <h2>Vocal Remover</h2>
-  <p>Turn a song into a backing track without the singer, so you can practise leading it yourself.</p>
+  <h2>Audio Tools</h2>
+  <p>Practise with real songs. Pick <b>Song</b>, <b>Record</b> or <b>YouTube</b> at the top of the tab. Song files stay on your device; nothing is uploaded.</p>
+  <h3>Song: change the key or speed</h3>
+  <ul>
+   <li>Tap <b>Choose a song file</b> and pick an MP3, WAV or AAC file from your phone.</li>
+   <li><b>Key:</b> tap <b>+ ½</b> or <b>− ½</b> to move the song up or down a half step at a time to fit your voice. The speed stays the same. Tap <b>Back to original key</b> to undo.</li>
+   <li><b>Speed:</b> slide it down to learn a fast run or a tricky phrase. The key stays the same.</li>
+   <li><b>Loop a section:</b> play to the start of the part, tap <b>Set start</b>, then <b>Set end</b> where it finishes. It repeats until you tap Loop off.</li>
+   <li>Small key changes (1 to 3 half steps) sound most natural. Set the key back to Original when you're done to save battery.</li>
+  </ul>
+  <h3>Song: remove the vocal</h3>
   <ol>
    <li>The first time, read and agree to the notes, then download the engine (about 190 MB, once, on Wi-Fi).</li>
-   <li>Choose a song file from your phone. Pick <b>Separation</b> (Best, or Faster to save about a third of the time) and <b>Save as</b> (MP3 from 128 to 320 kbps, or WAV), then tap <b>Make backing track</b>. Keep the app open while it works; a song takes a few minutes, longer on a phone.</li>
-   <li>Play the result, or tap <b>Download</b> to save it as an MP3. Tick "Also save the vocal" to get the singer on their own for learning the part.</li>
+   <li>With a song loaded, pick <b>Separation</b> (Best, or Faster to save about a third of the time) and <b>Save as</b> (MP3 from 128 to 320 kbps, or WAV), then tap <b>Make backing track</b>. Keep the app open while it works; a song takes a few minutes, longer on a phone.</li>
+   <li>Play the result or <b>Download</b> it. Tap <b>Change key or speed</b> to play it in the player above, or <b>Record over this</b> to sing your harmony on top. Tick "Also save the vocal" to get the singer on their own for learning the part.</li>
   </ol>
   <p class="note">Backing tracks are for personal, non-commercial practice only, not for selling, publishing or sharing. The AI model is licensed for personal and research use only.</p>
-  <a class="btn go" href="#backing">Open Vocal Remover</a>
+  <h3>Record: sing your own harmony parts</h3>
+  <ul>
+   <li><b>Use wired headphones</b> so the music doesn't get into your recording. Keep one earbud slightly out to hear yourself.</li>
+   <li><b>Line up timing</b> once (and again if you change headphones): with headphones on, clap on the 8 clicks; without headphones, stay quiet while it listens. Bluetooth headphones work but have more delay. The slider fine-tunes it by ear.</li>
+   <li>Load the melody or backing track with <b>Choose a file</b>, <b>Use the song from Song</b>, or <b>Record over this</b> after removing a vocal. You can have two, for example the backing track and the vocal.</li>
+   <li>Tap <b>● Record</b> and sing. Each new part goes on its own harmony track (up to 3 on a phone, 5 on a computer). The red ● on a track picks which one you record onto.</li>
+   <li>To redo one bit, tap the track's waveform just before it and record again. Only the part you sing over is replaced, with a 2-second lead-in so you can find the pitch.</li>
+   <li>Each track has <b>Volume</b> and <b>Gain</b> (a boost for quiet recordings), <b>M</b> to mute it and <b>S</b> to hear it on its own.</li>
+   <li><b>Save the mix (WAV)</b> saves everything you can hear as one file. <b>More</b> on a track saves that track alone. Recordings disappear when you close the app, so save what you want to keep.</li>
+  </ul>
+  <h3>YouTube: loop and slow down</h3>
+  <ul>
+   <li>Paste a YouTube link (Share, then Copy link, in the YouTube app) and tap <b>Load</b>. On Android, if you've installed MSP Vocalist, you can also share a video straight to it.</li>
+   <li>Slow it to 75% or 50% to learn a part, and loop a section with Set start and Set end.</li>
+   <li>YouTube needs internet. Videos play in YouTube's own player, so they can't have the key changed or the vocal removed. For that, use a song file in Song.</li>
+  </ul>
+  <a class="btn go" href="#backing">Open Audio Tools</a>
  </div>
  <div class="card" id="g-plan">
   <h2>A 15-minute practice plan</h2>
@@ -532,13 +575,33 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
 </section>
 
 <section data-view="backing">
- <h1>Vocal remover</h1>
- <p class="lede">Load a song to get a clean backing track to sing over, made by AI on your own device. Nothing is uploaded.</p>
+ <h1>Audio tools</h1>
+ <p class="lede">Practise with real songs: change the key or slow a song down, record your own harmony parts over it, or loop a YouTube video. Songs and recordings stay on your device.</p>
+ <div class="seg" id="atBar" role="tablist" aria-label="Audio tools"><button data-v="song">Song</button><button data-v="rec">Record</button><button data-v="yt">YouTube</button></div>
+
+ <div id="atSong">
  <div class="stage">
   <label class="btn main" style="display:inline-flex;align-items:center;cursor:pointer">Choose a song file<input type="file" id="vrFile" accept="audio/*" hidden></label>
   <div class="prompt" id="vrName" style="margin-top:12px">No song loaded</div>
-  <div class="sub" id="vrWarn"></div>
+  <div class="sub" id="vrWarn">MP3, WAV, AAC or M4A from your phone or computer. Nothing is uploaded.</div>
  </div>
+ <div class="card" id="plCard" hidden>
+  <span class="l">Now playing: <b id="plName" style="color:var(--ink)"></b></span>
+  <div class="plrow"><button class="btn main plbig" id="plPlay">▶ Play</button><button class="btn" id="plBack" aria-label="Back 5 seconds">↺ 5 s</button><span class="pltime" id="plTime">0:00 / 0:00</span></div>
+  <input type="range" id="plSeek" min="0" max="1000" value="0" aria-label="Position in the song">
+  <span class="l">Key</span>
+  <div class="keyrow"><button class="btn" id="plDn" aria-label="Key down a half step">− ½</button><b class="plkey" id="plKey">Original key</b><button class="btn" id="plUp" aria-label="Key up a half step">+ ½</button></div>
+  <div class="row" style="margin-top:6px"><button class="btn" id="plK0">Back to original key</button></div>
+  <label class="l" for="plSp">Speed: <b id="plSpV">100%</b> <span id="plSpN"></span></label>
+  <input type="range" id="plSp" min="50" max="125" step="5" value="100">
+  <span class="l">Loop a section</span>
+  <div class="row"><button class="btn" id="plA">Set start</button><button class="btn" id="plB">Set end</button><button class="btn" id="plLoop" aria-pressed="false">Loop off</button></div>
+  <p class="note" id="plLoopTxt">Play to the start of the part you want, tap Set start, then tap Set end where it finishes.</p>
+  <div class="row" style="margin-top:10px"><button class="btn" id="plToRec">Record harmonies over this</button></div>
+  <p class="note">Key and speed change as it plays; your file isn't changed. Changing the key uses a little more battery, so set it back to Original when you're done. Big key changes (4 or more half steps) start to sound less natural.</p>
+ </div>
+ <h2 class="h2" style="margin-top:26px">Remove the vocal</h2>
+ <p class="note" style="margin-top:0">Make a backing track without the singer from the song you loaded above, using AI on your device.</p>
  <div id="vrStudio">
  <div class="card" id="aiWhere" hidden><p class="note">The vocal remover runs in the published app at mastersymp.github.io/msp-vocalist. It can't load here.</p></div>
  <div class="card" id="aiGate" hidden>
@@ -580,6 +643,58 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
  </div>
 <p class="note">How it works: an AI model listens to the whole song and separates the voice from the instruments, then mixes drums, bass and everything else back together without the vocal. Backing vocals are removed too, and it works on mono recordings. It runs fully on your device, so it takes a few minutes. You can play the result here or download it as an MP3.</p>
  </div>
+ </div>
+
+ <div id="atRec" hidden>
+ <div class="card">
+  <span class="l">Before you record</span>
+  <p class="note" style="margin:0">Use <b>wired headphones or earbuds</b> so the music doesn't leak into your recording. Keep one earbud slightly out to hear your own voice.</p>
+  <div class="row" style="margin-top:8px"><span id="mtLatTxt" class="note" style="flex:1 1 200px"></span><button class="btn" id="mtLatBtn">Line up timing</button></div>
+ </div>
+ <div class="card">
+  <span class="l">Melody or backing track</span>
+  <p class="note" id="mtGMsg" style="margin:0">Load the song or melody to sing along with. You can add up to two (for example the backing track and the vocal from Remove the vocal).</p>
+  <div class="row" style="margin-top:8px"><label class="btn" style="display:inline-flex;align-items:center;cursor:pointer">Choose a file<input type="file" id="mtFile" accept="audio/*" hidden></label><button class="btn" id="mtFromSong" hidden>Use the song from Song</button></div>
+ </div>
+ <div class="stage dstage">
+  <div class="plrow"><span class="dtime" id="mtTime">0:00</span><span class="note" id="mtArmTxt" style="margin-left:auto;text-align:right"></span></div>
+  <div class="dmeter" id="mtMeter" hidden><i></i></div>
+  <div class="row" style="margin-top:10px"><button class="btn" id="mtHome" aria-label="Back to the start">⏮</button><button class="btn main plbig" id="mtPlay">▶ Play</button><button class="btn drec" id="mtRec">● Record</button></div>
+  <p class="note" id="mtMsg" style="margin:8px 0 0"></p>
+ </div>
+ <div id="mtTracks"></div>
+ <div class="row"><button class="btn" id="mtAdd">＋ Add a harmony track</button></div>
+ <div class="card">
+  <span class="l">Save your work</span>
+  <div class="row"><button class="btn main" id="mtExp">Save the mix (WAV)</button><button class="btn" id="mtClear">Clear everything</button></div>
+  <div class="pbar" id="mtExpBar" hidden><i></i></div>
+  <p class="note" id="mtExpMsg"></p>
+  <p class="note" id="mtMem"></p>
+  <p class="note">Recordings live only while the app is open. Save the mix, or a track from its <b>More</b> menu, before you close it. Tap a track's waveform to move the playhead; recording replaces only the part you sing over.</p>
+ </div>
+ </div>
+
+ <div id="atYt" hidden>
+ <div class="card">
+  <label class="l" for="ytUrl">Paste a YouTube link</label>
+  <div class="row"><input class="inp" id="ytUrl" inputmode="url" autocomplete="off" placeholder="https://youtu.be/…" style="flex:1 1 200px"><button class="btn" id="ytPaste">Paste</button><button class="btn main" id="ytGo">Load</button></div>
+  <label class="l" for="ytQ">Or search</label>
+  <form class="row" id="ytSF"><input class="inp" id="ytQ" type="search" autocomplete="off" placeholder="Song title and artist" style="flex:1 1 200px"><button class="btn" id="ytSBtn">Search</button></form>
+  <p class="note" id="ytSNote"></p>
+  <div id="ytRes"></div>
+ </div>
+ <div id="ytBox" class="ytbox"><p class="note">No video loaded yet.</p></div>
+ <div class="card" id="ytCtl" hidden>
+  <span class="l">Speed</span>
+  <div class="seg" id="ytRate"><button data-v="0.5">50%</button><button data-v="0.75">75%</button><button data-v="1">100%</button><button data-v="1.25">125%</button></div>
+  <span class="l">Loop a section</span>
+  <div class="row"><button class="btn" id="ytBack" aria-label="Back 5 seconds">↺ 5 s</button><button class="btn" id="ytA">Set start</button><button class="btn" id="ytB">Set end</button><button class="btn" id="ytLoop" aria-pressed="false">Loop off</button></div>
+  <p class="note" id="ytLoopTxt"></p>
+ </div>
+ <p class="note" id="ytMsg"></p>
+ <p class="note">YouTube videos play in YouTube's own player and need internet. They can't have the key changed or the vocal removed here; for that, load a song file in <b>Song</b>.</p>
+ <div id="ytRecent"></div>
+ </div>
 </section>
 </main>
 
@@ -589,9 +704,24 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
  <a href="#range"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20v-4M10 20v-8M15 20v-12M20 20V4"/></svg>Range</a>
  <a href="#lyrics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 11h16M4 16h10"/></svg>Lyrics</a>
  <a href="#train"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="17" r="2.6"/><circle cx="17" cy="9" r="2.6"/><path d="M8.6 17V6M19.6 9V3"/></svg>Train</a>
- <a href="#backing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2M4 20 20 4"/></svg><span>Vocal<br>Remover</span></a>
+ <a href="#backing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3v18M12 3v18M18 3v18"/><path d="M3.5 8h5M9.5 15h5M15.5 10h5" stroke-width="3"/></svg><span>Audio<br>Tools</span></a>
  <a href="#guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5h.01"/></svg>Guide</a>
 </nav>
+
+<div id="latDlg" class="mdlg" hidden role="dialog" aria-modal="true" aria-labelledby="latH"><div class="mbox">
+ <h2 id="latH">Line up your recordings</h2>
+ <p style="margin-top:0">Phones take a moment to play and record sound, so without this your harmonies land a little late. This quick test measures it.</p>
+ <ul class="vrlist note">
+  <li><b>With headphones:</b> keep them on and clap right on each of the 8 clicks.</li>
+  <li><b>No headphones:</b> turn the volume up, put the phone down and stay quiet. It listens to its own clicks.</li>
+  <li><b>Bluetooth headphones</b> have a longer delay. Run the test with them on, and again if you change headphones.</li>
+ </ul>
+ <p class="note" id="latMsg" style="font-weight:700"></p>
+ <div class="row"><button class="btn main" id="latGo">Start the clicks</button><button class="btn" id="latX">Done</button></div>
+ <label class="l" for="latR">Fine-tune by ear: <b id="latV"></b></label>
+ <input type="range" id="latR" min="0" max="600" step="5">
+ <p class="note" style="margin:0">Recordings sound late? Slide right. Early? Slide left. It moves all your recorded tracks.</p>
+</div></div>
 
 <div id="micDlg" class="mdlg" hidden role="dialog" aria-modal="true" aria-labelledby="micH"><div class="mbox">
  <h2 id="micH">Microphone check</h2>
@@ -1458,17 +1588,14 @@ lyRender();
 /* ---------- vocal remover ---------- */
 const vr={file:null,dur:0};
 const fmt=x=>{x=Math.max(0,x|0);return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
-$('#vrFile').addEventListener('change',async e=>{
- const f=e.target.files[0];e.target.value='';if(!f)return;aiReset();$('#vrName').textContent='Loading…';$('#vrWarn').textContent='';
- try{const tmp=new OfflineAudioContext(2,1,44100),d=await tmp.decodeAudioData(await f.arrayBuffer());vr.file=f;vr.dur=d.duration;
-  $('#vrName').textContent=f.name.replace(/\.[^.]+$/,'');$('#vrWarn').textContent=fmt(d.duration)+(aiPhone&&d.duration>420?' · long songs may be too big for a phone':'');
- }catch(err){vr.file=null;vr.dur=0;$('#vrName').textContent='Couldn’t open that file';$('#vrWarn').textContent='Try an MP3, WAV or AAC file that isn’t copy-protected.'}
- aiRender();
+$('#vrFile').addEventListener('change',e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;aiReset();const nm=f.name.replace(/\.[^.]+$/,'');
+ vr.file=f;vr.dur=0;$('#vrName').textContent=nm;$('#vrWarn').textContent='Loading…';plLoad(f,nm);aiRender();
 });
 
 /* ---------- studio quality: MSP Musician's AI splitter (same site, shared engine) ---------- */
 const AIC='msp-stems-engine-v1',AIB='/msp-musician/stems/',AIOK='mspv-stems-ok';// Vocalist's own agreement, so the notice shows here even if accepted in MSP Musician
-const AI={files:null,worker:null,ready:false,busy:false,sources:null,urls:[],gpu:null};
+const AI={files:null,worker:null,ready:false,busy:false,sources:null,urls:[],gpu:null,blobs:{}};
 const aiHere=()=>(location.hostname==='mastersymp.github.io'||location.hostname==='localhost')&&'caches' in window&&'Worker' in window;
 const aiOk=()=>{try{return !!localStorage.getItem(AIOK)}catch(e){return false}};
 const aiPhone=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<900;
@@ -1507,7 +1634,7 @@ async function aiWorker(){if(AI.worker&&AI.ready)return AI.worker;aiKill();$('#a
  const w=new Worker(AIB+(m.files.find(x=>/worker/.test(x.path))||{path:'stems-worker.v5.js'}).path,{type:'module'});AI.worker=w;
  await new Promise((res,rej)=>{w.onmessage=e=>{if(e.data.type==='ready'){AI.ready=true;if(e.data.sources)AI.sources=e.data.sources;res()}else if(e.data.type==='error')rej(new Error(e.data.message))};w.onerror=e=>rej(new Error(e.message||'worker'));w.postMessage({type:'init',model:buf.buffer},[buf.buffer])});
  return w}
-function aiReset(){AI.urls.forEach(u=>URL.revokeObjectURL(u));AI.urls=[];AI.out=null;$('#aiRes').hidden=true;$('#aiList').innerHTML='';if(!AI.busy)$('#aiProg').textContent=''}
+function aiReset(){AI.urls.forEach(u=>URL.revokeObjectURL(u));AI.urls=[];AI.blobs={};AI.out=null;$('#aiRes').hidden=true;$('#aiList').innerHTML='';if(!AI.busy)$('#aiProg').textContent=''}
 const aiFmtT=x=>{x=Math.round(x);return x>=60?Math.floor(x/60)+' min '+(x%60)+' s':x+' s'};
 $('#aiGo').onclick=async()=>{if(!vr.file||AI.busy)return;aiReset();AI.busy=true;$('#aiGo').disabled=true;$('#aiRm').hidden=true;$('#aiStop').hidden=false;const bar=$('#aiBar');bar.hidden=false;bar.firstChild.style.width='0%';
  let wl=null;try{wl=navigator.wakeLock&&await navigator.wakeLock.request('screen')}catch(e){}
@@ -1524,7 +1651,8 @@ $('#aiGo').onclick=async()=>{if(!vr.file||AI.busy)return;aiReset();AI.busy=true;
 $('#aiStop').onclick=()=>{AI.busy=false;aiKill();$('#aiProg').textContent='Stopped.';$('#aiStop').hidden=true;$('#aiBar').hidden=true;aiRender()};
 function aiShow(outs,stems){const base=(vr.file?vr.file.name.replace(/\.[^.]+$/,''):'Song').replace(/[\\/:*?"<>|]+/g,'').trim()||'Song';
  $('#aiList').innerHTML=outs.filter(o=>stems[o.key]).map(o=>{const wav=AI.fmt==='wav',u=URL.createObjectURL(new Blob([stems[o.key]],{type:wav?'audio/wav':'audio/mpeg'}));AI.urls.push(u);
-  return `<div style="margin:10px 0"><b>${o.label}</b><audio controls preload="metadata" src="${u}" style="width:100%;margin:6px 0"></audio><a class="btn main" href="${u}" download="${(base+' - '+o.label).replace(/"/g,'')}.${wav?'wav':'mp3'}">Download</a></div>`}).join('');
+  AI.blobs[o.key]={b:new Blob([stems[o.key]],{type:wav?'audio/wav':'audio/mpeg'}),n:base+' - '+o.label};
+  return `<div style="margin:10px 0"><b>${o.label}</b><audio controls preload="metadata" src="${u}" style="width:100%;margin:6px 0"></audio><div class="row"><a class="btn main" href="${u}" download="${(base+' - '+o.label).replace(/"/g,'')}.${wav?'wav':'mp3'}">Download</a><button class="btn" data-k="${o.key}" data-to="pl">Change key or speed</button><button class="btn" data-k="${o.key}" data-to="rec">Record over this</button></div></div>`}).join('');
  $('#aiRes').hidden=false}
 
 // Quality settings, like MSP Musician: remembered on this device.
@@ -1533,7 +1661,256 @@ $('#aiQ').onchange=()=>{store.set('aiQ',$('#aiQ').value);aiRender()};$('#aiBr').
 function aiSize(min){const v=$('#aiBr').value,wav=v==='wav',per=wav?10.6:(+v)*60/8/1000,n=$('#aiVox').checked?2:1,mb=per*min*n,sz=x=>x<10?x.toFixed(1)+' MB':Math.round(x)+' MB';
  $('#aiEst').textContent=(vr.dur?'This song':'A 5-minute song')+`: about ${sz(mb)}${n>1?' for both files':''}.`+(wav?' WAV files are big: best for recording software; MP3 is plenty for practice.':'')+' Faster separation saves about a third of the time; the file size setting barely changes it.'}
 $('#aiVox').addEventListener('change',()=>aiRender());
+$('#aiList').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const x=AI.blobs[b.dataset.k];if(!x)return;$$('#aiList audio').forEach(a=>a.pause());
+ if(b.dataset.to==='pl'){plLoad(x.b,x.n);$('#plCard').scrollIntoView({behavior:'smooth',block:'start'})}else{atShow('rec');mtImport(x.b,x.n)}});
 aiEnter();
+
+/* ---------- audio tools: song player (key + speed), recorder, YouTube ---------- */
+// Kept light for phones: songs stream from the file (no full decode), key change only runs while playing with a key set,
+// recordings are mono at half rate, track count is capped, and YouTube's player is removed when you leave.
+const atPhone=aiPhone;
+let wkP=null;
+function atWorklet(){const a=audio();if(!a.audioWorklet)return Promise.reject(new Error('no worklet'));if(!wkP)wkP=a.audioWorklet.addModule('audio-worklet.js').catch(e=>{wkP=null;throw e});return wkP}
+const AT={sub:store.get('atSub','song')};
+function atShow(v){if(!['song','rec','yt'].includes(v))v='song';AT.sub=v;store.set('atSub',v);seg('#atBar',v);
+ $('#atSong').hidden=v!=='song';$('#atRec').hidden=v!=='rec';$('#atYt').hidden=v!=='yt';
+ if(v!=='song')plPause();if(v!=='rec')mtStop();if(v!=='yt')ytSleep();else ytWake();if(v==='rec')mtRender()}
+function atLeave(){plPause();mtStop();ytSleep()}
+$('#atBar').addEventListener('click',e=>{const b=e.target.closest('button');if(b)atShow(b.dataset.v)});
+
+/* song player: streams the file; speed keeps pitch (browser built-in); key change via the 'msp-pitch' worklet */
+const pl={el:new Audio(),url:'',name:'',blob:null,semi:0,speed:1,a:null,b:null,loop:false,src:null,node:null,timer:0};
+pl.el.preload='metadata';pl.el.preservesPitch=true;try{pl.el.webkitPreservesPitch=true}catch(e){}
+function plLoad(blob,name,isFile){plPause();if(pl.url)URL.revokeObjectURL(pl.url);pl.blob=blob;pl.name=name;pl.url=URL.createObjectURL(blob);pl.a=pl.b=null;pl.loop=false;
+ pl.el.src=pl.url;pl.el.playbackRate=pl.speed;$('#plCard').hidden=false;$('#plName').textContent=name;plUI()}
+pl.el.addEventListener('loadedmetadata',()=>{if(pl.blob===vr.file){vr.dur=pl.el.duration||0;$('#vrWarn').textContent=fmt(vr.dur)+(aiPhone&&vr.dur>420?' · long songs may be too big for the vocal remover on a phone':'');aiRender()}plUI()});
+pl.el.addEventListener('error',()=>{if(!pl.url)return;$('#vrName').textContent='Couldn’t open that file';$('#vrWarn').textContent='Try an MP3, WAV or AAC file that isn’t copy-protected.';$('#plCard').hidden=true;if(pl.blob===vr.file){vr.file=null;aiRender()}});
+pl.el.addEventListener('ended',()=>{if(pl.loop){pl.el.currentTime=pl.a||0;pl.el.play().catch(()=>{});return}plPause()});
+async function plSetup(){const a=audio();if(!pl.src)pl.src=a.createMediaElementSource(pl.el);
+ if(!pl.node){await atWorklet();pl.node=new AudioWorkletNode(a,'msp-pitch',{outputChannelCount:[2],channelCount:2,channelCountMode:'explicit'});pl.node.connect(a.destination)}}
+function plWire(on){if(!pl.src)return;try{pl.src.disconnect()}catch(e){}
+ if(on&&pl.semi&&pl.node){pl.node.port.postMessage({ratio:2**(pl.semi/12)});pl.src.connect(pl.node)}else pl.src.connect(ac.destination)}
+function plPlay(){if(!pl.url)return;audio();
+ const go=()=>{plWire(true);const pr=pl.el.play();clearInterval(pl.timer);pl.timer=setInterval(plTick,100);if(pr&&pr.catch)pr.catch(()=>plPause());plUI()};
+ if(pl.semi&&!pl.node)plSetup().then(go,()=>{pl.semi=0;hToast('Key change isn’t available in this browser. Playing in the original key.');go()});else go()}
+function plPause(){if(!pl.el.paused)pl.el.pause();clearInterval(pl.timer);pl.timer=0;plWire(false);plUI()}
+function plTick(){const t=pl.el.currentTime;if(pl.loop&&pl.b!=null&&t>=pl.b){pl.el.currentTime=pl.a||0}plTime()}
+function plTime(){const d=pl.el.duration||0,t=pl.el.currentTime||0;$('#plTime').textContent=fmt(t)+' / '+fmt(d);if(!plSeeking)$('#plSeek').value=d?Math.round(t/d*1000):0}
+let plSeeking=false;
+$('#plSeek').addEventListener('input',e=>{plSeeking=true;const d=pl.el.duration||0;if(d)pl.el.currentTime=e.target.value/1000*d;plTime()});
+$('#plSeek').addEventListener('change',()=>{plSeeking=false});
+function plKeyTxt(s){if(!s)return'Original key';const n=Math.abs(s);return(s>0?'Up ':'Down ')+n+' half step'+(n>1?'s':'')}
+function plUI(){$('#plPlay').textContent=pl.el.paused?'▶ Play':'⏸ Pause';$('#plKey').textContent=plKeyTxt(pl.semi);$('#plDn').disabled=pl.semi<=-6;$('#plUp').disabled=pl.semi>=6;$('#plK0').disabled=!pl.semi;
+ $('#plSpV').textContent=Math.round(pl.speed*100)+'%';$('#plSpN').textContent=pl.speed<1?'(slower)':pl.speed>1?'(faster)':'';$('#plSp').value=Math.round(pl.speed*100);
+ $('#plLoop').setAttribute('aria-pressed',String(pl.loop));$('#plLoop').textContent=pl.loop?'Loop on':'Loop off';
+ $('#plLoopTxt').textContent=pl.a!=null||pl.b!=null?'Loop: '+fmt(pl.a||0)+' to '+(pl.b!=null?fmt(pl.b):'the end')+(pl.loop?'':' (tap Loop to turn it on)'):'Play to the start of the part you want, tap Set start, then tap Set end where it finishes.';
+ $('#plToRec').hidden=!pl.blob;plTime()}
+$('#plPlay').onclick=()=>pl.el.paused?plPlay():plPause();
+$('#plBack').onclick=()=>{pl.el.currentTime=Math.max(0,pl.el.currentTime-5);plTime()};
+function plKey(s){pl.semi=Math.max(-6,Math.min(6,s));plUI();if(pl.semi&&!pl.node)plSetup().then(()=>plWire(!pl.el.paused),()=>{pl.semi=0;plUI();hToast('Key change isn’t available in this browser.')});else plWire(!pl.el.paused)}
+$('#plDn').onclick=()=>plKey(pl.semi-1);$('#plUp').onclick=()=>plKey(pl.semi+1);$('#plK0').onclick=()=>plKey(0);
+$('#plSp').addEventListener('input',e=>{pl.speed=e.target.value/100;pl.el.playbackRate=pl.speed;plUI()});
+$('#plA').onclick=()=>{pl.a=pl.el.currentTime;if(pl.b!=null&&pl.b<=pl.a)pl.b=null;plUI()};
+$('#plB').onclick=()=>{const t=pl.el.currentTime;if(t<=(pl.a||0)+.5){hToast('Set the end after the start.');return}pl.b=t;pl.loop=true;pl.el.currentTime=pl.a||0;plUI()};
+$('#plLoop').onclick=()=>{pl.loop=!pl.loop;if(pl.loop&&pl.a==null&&pl.b==null)pl.a=0;plUI()};
+$('#plToRec').onclick=()=>{if(!pl.blob)return;atShow('rec');mtImport(pl.blob,pl.name)};
+
+/* ---------- recorder (mini multitrack) ---------- */
+const MTREC=atPhone?3:5,MTIMP=2,MTMAXS=atPhone?7*60:15*60;
+const mw={tracks:[],arm:-1,pos:0,playing:false,rec:null,when:0,from:0,srcs:[],raf:0,out:null,lat:+store.get('dawLat',-1),dirty:false,n:0};
+const mtLat=()=>mw.lat>=0?mw.lat/1000:(ac?(ac.baseLatency||0)+(ac.outputLatency||0):0)+.03;
+const mtStartOf=t=>t.imp?0:t.start-mtLat();
+const mtEnd=t=>t.buf?mtStartOf(t)+t.buf.duration:0;
+const mtLen=()=>mw.tracks.reduce((m,t)=>Math.max(m,mtEnd(t)),0);
+const mtSpan=()=>Math.max(30,mtLen(),mw.rec?mtCur()+20:0);
+const mtAud=t=>!t.mute&&(!mw.tracks.some(x=>x.solo)||t.solo);
+const mtGain=t=>mtAud(t)?(t.vol/100)**2*10**(t.gain/20):0;
+const mtCur=()=>mw.playing&&ac?Math.max(mw.from,mw.from+(ac.currentTime-mw.when)):mw.pos;
+const mtRecN=()=>mw.tracks.filter(t=>!t.imp).length,mtImpN=()=>mw.tracks.filter(t=>t.imp).length;
+function mtPeaks(t){const b=t.buf,r=100,n=Math.ceil(b.duration*r),pk=new Float32Array(n),step=b.sampleRate/r;
+ for(let c=0;c<b.numberOfChannels;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++){let m=0;const e=Math.min(d.length,Math.floor((i+1)*step));for(let j=Math.floor(i*step);j<e;j+=2){const v=d[j]<0?-d[j]:d[j];if(v>m)m=v}if(m>pk[i])pk[i]=m}}
+ t.peaks=pk}
+function mtAdd(){if(mtRecN()>=MTREC){hToast(`Up to ${MTREC} harmony tracks${atPhone?' on a phone':''}.`);return -1}
+ mw.n++;mw.tracks.push({imp:false,name:'Harmony '+mw.n,buf:null,start:0,vol:100,gain:0,mute:false,solo:false,peaks:null});mw.arm=mw.tracks.length-1;mtRender();return mw.arm}
+async function mtImport(blob,name){if(mw.rec)return;mtStop();if(mtImpN()>=MTIMP){hToast('Up to two melody or backing tracks. Remove one first.');return}
+ $('#mtGMsg').textContent='Loading '+name+'…';
+ try{const tmp=new OfflineAudioContext(1,1,32000),d=await tmp.decodeAudioData(await blob.arrayBuffer());
+  if(d.duration>MTMAXS){$('#mtGMsg').textContent=`That song is too long for recording${atPhone?' on a phone':''} (up to ${MTMAXS/60} minutes).`;return}
+  let buf=d;if(atPhone&&d.numberOfChannels>1){buf=new AudioBuffer({length:d.length,numberOfChannels:1,sampleRate:d.sampleRate});const o=buf.getChannelData(0),l=d.getChannelData(0),r=d.getChannelData(1);for(let i=0;i<o.length;i++)o[i]=(l[i]+r[i])*.5}
+  const t={imp:true,name,buf,start:0,vol:100,gain:0,mute:false,solo:false,peaks:null};mtPeaks(t);
+  const k=mw.tracks.findIndex(x=>!x.imp);if(k<0)mw.tracks.push(t);else{mw.tracks.splice(k,0,t);if(mw.arm>=k)mw.arm++}
+  $('#mtGMsg').textContent='Loaded. Tap Record to sing along, or add another track.';if(mw.arm<0&&mtRecN()===0)mtAdd();mtRender()}
+ catch(e){$('#mtGMsg').textContent='Couldn’t open that file. Try an MP3, WAV or AAC file.'}}
+$('#mtFile').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)mtImport(f,f.name.replace(/\.[^.]+$/,''))});
+$('#mtFromSong').onclick=()=>{if(pl.blob)mtImport(pl.blob,pl.name)};
+function mtTrackHTML(t,i){const arm=i===mw.arm&&!t.imp;
+ return `<div class="dtr${arm?' arm':''}" data-i="${i}"><div class="dth"><input class="dname" value="${t.name.replace(/[&"<]/g,c=>({'&':'&amp;','"':'&quot;','<':'&lt;'}[c]))}" aria-label="Track name" maxlength="40">
+ <button class="sb" data-a="m" aria-pressed="${t.mute}" aria-label="Mute">M</button><button class="sb" data-a="s" aria-pressed="${t.solo}" aria-label="Solo">S</button>${t.imp?'':`<button class="sb" data-a="arm" aria-pressed="${arm}" aria-label="Record on this track">●</button>`}</div>
+ <div class="dln" data-a="seek"><canvas></canvas><i class="dph"></i></div>
+ <div class="dfx"><div><label>Volume <b data-o="vol"></b><input type="range" data-a="vol" min="0" max="120" value="${t.vol}" aria-label="Volume"></label></div><div><label>Gain <b data-o="gain"></b><input type="range" data-a="gain" min="-12" max="12" step="1" value="${t.gain}" aria-label="Gain"></label></div></div>
+ <details class="dmore"><summary>More</summary><div class="row">${t.buf?'<button class="btn" data-a="dl">Save this track (WAV)</button>':''}${!t.imp&&t.buf?'<button class="btn" data-a="clr">Clear recording</button>':''}<button class="btn" data-a="del">${t.imp?'Remove':'Delete track'}</button></div></details></div>`}
+const mtDb=g=>g<=0?'off':(20*Math.log10(g)).toFixed(1).replace('-0.0','0.0')+' dB';
+function mtRender(){const box=$('#mtTracks');box.innerHTML=mw.tracks.map(mtTrackHTML).join('')||'<p class="note">No tracks yet. Load a melody or backing track above, or just tap Record.</p>';
+ mw.tracks.forEach((t,i)=>mtKnobs(i));mtDraw();mtUI()}
+function mtKnobs(i){const t=mw.tracks[i],el=$(`.dtr[data-i="${i}"]`);if(!el)return;el.querySelector('[data-o=vol]').textContent=mtDb((t.vol/100)**2);el.querySelector('[data-o=gain]').textContent=(t.gain>0?'+':'')+t.gain+' dB'}
+function mtDraw(){const T=mtSpan(),dpr=Math.min(2,devicePixelRatio||1);
+ $$('#mtTracks .dtr').forEach(el=>{const t=mw.tracks[+el.dataset.i],cv=el.querySelector('canvas'),W=Math.max(50,cv.clientWidth*dpr|0),H=Math.max(20,cv.clientHeight*dpr|0);cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  x.clearRect(0,0,W,H);if(!t||!t.peaks)return;x.fillStyle=getComputedStyle(el).getPropertyValue(t.imp?'--olive':'--acc')||'#3f7300';
+  const s0=mtStartOf(t),pk=t.peaks,mid=H/2;for(let px=0;px<W;px++){const a=(px/W*T-s0)*100,b=((px+1)/W*T-s0)*100;if(b<0||a>=pk.length)continue;let m=0;for(let j=Math.max(0,a|0);j<Math.min(pk.length,Math.ceil(b));j++)if(pk[j]>m)m=pk[j];const h=Math.max(1,Math.min(1,m*1.4)*mid*.95);x.fillRect(px,mid-h,1,h*2)}});
+ mtHead()}
+function mtHead(){const T=mtSpan(),c=mtCur(),p=Math.min(100,c/T*100)+'%';$$('#mtTracks .dph').forEach(e=>e.style.left=p);$('#mtTime').textContent=fmt(c)}
+function mtUI(){const rec=!!mw.rec;$('#mtPlay').textContent=mw.playing&&!rec?'⏸ Stop':'▶ Play';$('#mtPlay').disabled=rec;$('#mtHome').disabled=rec;
+ $('#mtRec').textContent=rec?'■ Stop recording':'● Record';$('#mtRec').classList.toggle('on',rec);$('#mtMeter').hidden=!rec;
+ const a=mw.tracks[mw.arm];$('#mtArmTxt').textContent=a&&!a.imp?'Records onto: '+a.name:mtRecN()<MTREC?'Record makes a new harmony track':'';
+ $('#mtAdd').disabled=mtRecN()>=MTREC||rec;$('#mtFromSong').hidden=!pl.blob;$('#mtExp').disabled=!mw.tracks.some(t=>t.buf)||rec;
+ $('#mtLatTxt').textContent=mw.lat>=0?`Timing lined up (${mw.lat} ms). Run it again if you change headphones.`:'Timing not lined up yet. Do this once so your parts land in time.';
+ const mb=mw.tracks.reduce((m,t)=>m+(t.buf?t.buf.length*t.buf.numberOfChannels*4:0),0)/1048576;$('#mtMem').textContent=mb?`Using about ${Math.round(mb)} MB of memory for ${mw.tracks.filter(t=>t.buf).length} track${mw.tracks.filter(t=>t.buf).length>1?'s':''}. Up to ${MTREC} harmony tracks${atPhone?' on a phone':''} keeps it light.`:''}
+$('#mtTracks').addEventListener('click',e=>{const el=e.target.closest('.dtr');if(!el)return;const i=+el.dataset.i,t=mw.tracks[i],b=e.target.closest('[data-a]');if(!b||!t)return;const a=b.dataset.a;
+ if(a==='m'||a==='s'){t[a==='m'?'mute':'solo']=!t[a==='m'?'mute':'solo'];b.setAttribute('aria-pressed',String(a==='m'?t.mute:t.solo));if(a==='s')$$('#mtTracks .sb[data-a=s]').forEach((x,j)=>x.setAttribute('aria-pressed',String(mw.tracks[+x.closest('.dtr').dataset.i].solo)));mtLive()}
+ else if(a==='arm'){if(mw.rec)return;mw.arm=i;mtRender()}
+ else if(a==='seek'){if(mw.rec)return;const r=b.getBoundingClientRect(),pos=Math.max(0,(e.clientX-r.left)/r.width*mtSpan());if(mw.playing){mtHalt();mtPlayFrom(pos)}else{mw.pos=pos;mtHead()}}
+ else if(a==='dl')mtSaveTrack(t);
+ else if(a==='clr'){if(mw.rec||!confirm('Clear the recording on '+t.name+'?'))return;mtHalt();t.buf=t.peaks=null;t.start=0;mtRender()}
+ else if(a==='del'){if(mw.rec||(t.buf&&!t.imp&&!confirm('Delete '+t.name+' and its recording?')))return;mtHalt();mw.tracks.splice(i,1);if(mw.arm===i)mw.arm=-1;else if(mw.arm>i)mw.arm--;mtRender()}});
+$('#mtTracks').addEventListener('input',e=>{const el=e.target.closest('.dtr');if(!el)return;const i=+el.dataset.i,t=mw.tracks[i],a=e.target.dataset.a;
+ if(a==='vol'||a==='gain'){t[a]=+e.target.value;mtKnobs(i);mtLive()}});
+$('#mtTracks').addEventListener('change',e=>{if(e.target.classList.contains('dname')){const t=mw.tracks[+e.target.closest('.dtr').dataset.i];if(t)t.name=e.target.value.trim()||t.name;mtUI()}});
+function mtLive(){if(!ac)return;mw.tracks.forEach(t=>{if(t.g)t.g.gain.setTargetAtTime(mtGain(t),ac.currentTime,.02)})}
+function mtPlayFrom(pos,rec){const a=audio();if(!mw.out){mw.out=a.createGain();mw.out.connect(a.destination)}
+ const when=a.currentTime+.15;mw.when=when;mw.from=pos;mw.srcs=[];
+ mw.tracks.forEach((t,i)=>{t.g=a.createGain();t.g.gain.value=mtGain(t);t.g.connect(mw.out);if(!t.buf)return;
+  const off=pos-mtStartOf(t);if(off>=t.buf.duration)return;const s=a.createBufferSource();s.buffer=t.buf;s.connect(t.g);
+  if(off>=0)s.start(when,off);else s.start(when-off);
+  if(rec&&rec.i===i)s.stop(when+Math.max(0,rec.punch-pos));mw.srcs.push(s)});
+ mw.playing=true;cancelAnimationFrame(mw.raf);const tick=()=>{if(!mw.playing)return;const c=mtCur();mtHead();
+  if(mw.rec){if(c>mw.rec.max)mtStop()}else if(c>mtLen()+.3){mtStop();mw.pos=0;mtHead();return}mw.raf=requestAnimationFrame(tick)};mw.raf=requestAnimationFrame(tick);mtUI()}
+function mtHalt(){if(!mw.playing)return;mw.pos=Math.max(0,mtCur());mw.srcs.forEach(s=>{try{s.stop()}catch(e){}s.disconnect()});mw.srcs=[];mw.tracks.forEach(t=>{if(t.g){t.g.disconnect();t.g=null}});mw.playing=false;cancelAnimationFrame(mw.raf)}
+function mtStop(){if(mw.rec)mtRecEnd();mtHalt();mtUI()}
+$('#mtPlay').onclick=()=>{if(mw.playing){mtStop();return}if(!mw.tracks.some(t=>t.buf)){hToast('Nothing to play yet. Load a song or record a part.');return}if(mw.pos>=mtLen())mw.pos=0;mtPlayFrom(mw.pos)};
+$('#mtHome').onclick=()=>{const p=mw.playing;mtHalt();mw.pos=0;if(p)mtPlayFrom(0);else{mtHead();mtUI()}};
+$('#mtAdd').onclick=()=>mtAdd();
+function mtCapNode(a){const node=new AudioWorkletNode(a,'msp-cap',{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1],channelCount:1,channelCountMode:'explicit'}),z=a.createGain();z.gain.value=0;node.connect(z);z.connect(a.destination);MIC.src.connect(node);return{node,z}}
+async function mtMic(){if(!await micStart(false)){hToast('The microphone isn’t available. Allow it in your browser settings and try again.');return false}
+ try{await atWorklet()}catch(e){micStop();hToast('Recording isn’t available in this browser. Try Chrome or Safari.');return false}return true}
+$('#mtRec').onclick=async()=>{if(mw.rec){mtStop();return}mtHalt();
+ let i=mw.arm;if(!mw.tracks[i]||mw.tracks[i].imp)i=mtAdd();if(i<0)return;mw.arm=i;
+ $('#mtRec').disabled=true;const ok=await mtMic();$('#mtRec').disabled=false;if(!ok)return;
+ const a=audio(),{node,z}=mtCapNode(a),punch=mw.pos,from=Math.max(0,punch-2),lim=mtLen();
+ const r={i,node,z,chunks:[],len:0,sr:a.sampleRate/2,startFrame:null,punch,max:mtImpN()?Math.max(lim,punch)+5:MTMAXS,fin:null};mw.rec=r;
+ node.port.onmessage=e=>{const m=e.data;if(m.start!=null){r.startFrame=m.start;return}if(m.d){r.chunks.push(m.d);r.len+=m.d.length;mtMeter(m.peak)}if(m.end&&r.fin)r.fin()};
+ mtPlayFrom(from,r);r.from=mw.from;r.when=mw.when;
+ $('#mtMsg').textContent=punch>0?'Recording from '+fmt(punch)+' (with a 2-second lead-in). Tap Stop when you’re done.':'Recording. Tap Stop when you’re done.';mtRender()};
+let mtHot=0;function mtMeter(pk){const m=$('#mtMeter');m.firstChild.style.width=Math.min(100,pk*100)+'%';if(pk>.97){mtHot=Date.now();$('#mtMsg').textContent='Too loud: move the phone a little further from your mouth.'}m.classList.toggle('hot',Date.now()-mtHot<1500)}
+function mtRecEnd(){const r=mw.rec;if(!r)return;mw.rec=null;let done=false;
+ r.fin=()=>{if(done)return;done=true;try{r.node.disconnect();r.z.disconnect();MIC.src&&MIC.src.disconnect(r.node)}catch(e){}micStop();mtCommit(r)};
+ r.node.port.postMessage('stop');setTimeout(r.fin,600);$('#mtMsg').textContent=''}
+function mtCommit(r){const t=mw.tracks[r.i];if(!t||t.imp||r.startFrame==null||!r.len){mtRender();return}
+ const sr=r.sr,s0=r.from+(r.startFrame/(sr*2)-r.when),k0=Math.max(0,Math.ceil((r.punch+mtLat()-s0)*sr)),n=r.len-k0;if(n<sr*.2){mtRender();return}
+ const ns=s0+k0/sr;// raw (uncorrected) song time of the new audio
+ const put=(dst,at)=>{let idx=0;for(const c of r.chunks){const a=Math.max(0,k0-idx),b=c.length;if(a<b){const part=a?c.subarray(a):c;dst.set(part.subarray(0,Math.max(0,Math.min(part.length,dst.length-at))),at);at+=part.length}idx+=b}};
+ const X=Math.round(sr*.01);
+ if(!t.buf){const b=new AudioBuffer({length:n,numberOfChannels:1,sampleRate:sr});put(b.getChannelData(0),0);t.buf=b;t.start=ns}
+ else{const B=t.buf,L=B.length,o=Math.round((ns-t.start)*sr),u0=Math.min(0,o),u1=Math.max(L,o+n);let dst,base;
+  if(u0===0&&u1===L){dst=B.getChannelData(0);base=0}else{const nb=new AudioBuffer({length:u1-u0,numberOfChannels:1,sampleRate:sr});dst=nb.getChannelData(0);dst.set(B.getChannelData(0),-u0);base=-u0;t.buf=nb;t.start=t.start+u0/sr}
+  const at=o+base,keepA=dst.slice(at,at+X),keepB=dst.slice(Math.max(at,at+n-X),at+n);put(dst,at);
+  for(let k=0;k<keepA.length;k++){const f=k/X;dst[at+k]=dst[at+k]*f+keepA[k]*(1-f)}
+  const e0=at+n-keepB.length;for(let k=0;k<keepB.length;k++){const f=k/X;dst[e0+k]=dst[e0+k]*(1-f)+keepB[k]*f}}
+ r.chunks.length=0;mtPeaks(t);mw.dirty=true;mw.pos=r.punch;mtRender()}
+// WAV writing in small pieces so a whole mix never sits in memory as floats.
+function wavHead(ch,sr,frames){const b=new ArrayBuffer(44),v=new DataView(b),s=(o,t)=>{for(let i=0;i<4;i++)v.setUint8(o+i,t.charCodeAt(i))},n=frames*ch*2;
+ s(0,'RIFF');v.setUint32(4,36+n,true);s(8,'WAVE');s(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,ch,true);v.setUint32(24,sr,true);v.setUint32(28,sr*ch*2,true);v.setUint16(32,ch*2,true);v.setUint16(34,16,true);s(36,'data');v.setUint32(40,n,true);return b}
+function pcm16(chs,from,to){const ch=chs.length,o=new Int16Array((to-from)*ch);let clip=false;for(let i=from,k=0;i<to;i++)for(let c=0;c<ch;c++){let x=chs[c][i];if(x>1){x=1;clip=true}else if(x<-1){x=-1;clip=true}o[k++]=x<0?x*32768:x*32767}return{o,clip}}
+function mtSaveFile(parts,name){const u=URL.createObjectURL(new Blob(parts,{type:'audio/wav'})),a=document.createElement('a');a.href=u;a.download=name.replace(/[\\/:*?"<>|]+/g,'').trim()+'.wav';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+function mtSaveTrack(t){const b=t.buf,parts=[wavHead(b.numberOfChannels,b.sampleRate,b.length)],chs=[...Array(b.numberOfChannels)].map((_,c)=>b.getChannelData(c)),S=b.sampleRate*20;
+ for(let i=0;i<b.length;i+=S)parts.push(pcm16(chs,i,Math.min(b.length,i+S)).o);mtSaveFile(parts,t.name)}
+$('#mtExp').onclick=async()=>{if(mw.rec)return;mtStop();const L=mtLen();if(!L)return;const SR=44100,C=15,frames=Math.ceil(L*SR),parts=[wavHead(2,SR,frames)],bar=$('#mtExpBar');let clip=false;
+ bar.hidden=false;$('#mtExp').disabled=true;$('#mtExpMsg').textContent='Mixing…';
+ try{for(let c0=0;c0<L;c0+=C){const len=Math.min(C,L-c0),n=Math.min(Math.ceil(len*SR),frames-Math.round(c0*SR));if(n<=0)break;const oc=new OfflineAudioContext(2,n,SR);
+   mw.tracks.forEach(t=>{const g=mtGain(t);if(!t.buf||!g)return;const off=c0-mtStartOf(t);if(off>=t.buf.duration||off<-len)return;const s=oc.createBufferSource(),gn=oc.createGain();s.buffer=t.buf;gn.gain.value=g;s.connect(gn);gn.connect(oc.destination);if(off>=0)s.start(0,off);else s.start(-off)});
+   const out=await oc.startRendering(),p=pcm16([out.getChannelData(0),out.getChannelData(1)],0,n);if(p.clip)clip=true;parts.push(p.o);bar.firstChild.style.width=Math.min(100,(c0+len)/L*100)+'%'}
+  const g=mw.tracks.find(t=>t.imp);mtSaveFile(parts,(g?g.name+' - ':'')+'my harmonies');mw.dirty=false;
+  $('#mtExpMsg').textContent='Saved as a WAV file'+(clip?'. It was too loud in places (clipping): lower some volumes and save again.':'.')+' On iPhone it goes to the Files app (Downloads).'}
+ catch(e){$('#mtExpMsg').textContent='Couldn’t make the mix on this device. Try muting or deleting a track.'}
+ bar.hidden=true;mtUI()};
+$('#mtClear').onclick=()=>{if(mw.rec||!mw.tracks.length||!confirm('Clear all tracks and recordings? Save anything you want to keep first.'))return;mtHalt();mw.tracks=[];mw.arm=-1;mw.pos=0;mw.n=0;mw.dirty=false;mtRender()};
+addEventListener('beforeunload',e=>{if(mw.dirty){e.preventDefault();e.returnValue=''}});
+addEventListener('resize',()=>{if(!$('#atRec').hidden)mtDraw()});
+// Latency test: play 8 clicks and listen for them (speaker) or for claps (headphones).
+function latUI(){const v=mw.lat>=0?mw.lat:Math.round(mtLat()*1000);$('#latR').value=v;$('#latV').textContent=v+' ms'}
+$('#mtLatBtn').onclick=()=>{$('#latMsg').textContent='';latUI();$('#latDlg').hidden=false};
+$('#latX').onclick=()=>{$('#latDlg').hidden=true;mtUI();mtDraw()};
+$('#latR').addEventListener('input',e=>{mw.lat=+e.target.value;store.set('dawLat',mw.lat);$('#latV').textContent=mw.lat+' ms';mtDraw()});
+$('#latGo').onclick=async()=>{const go=$('#latGo');go.disabled=true;mtStop();$('#latMsg').textContent='Starting…';
+ if(!await mtMic()){go.disabled=false;$('#latMsg').textContent='';return}
+ const a=audio(),{node,z}=mtCapNode(a),ch=[];let sf=null,endRes;const ended=new Promise(r=>endRes=r);
+ node.port.onmessage=e=>{const m=e.data;if(m.start!=null)sf=m.start;if(m.d)ch.push(m.d);if(m.end)endRes()};
+ const K=8,gap=.8,when=a.currentTime+.8;
+ for(let k=0;k<K;k++){const t=when+k*gap,o=a.createOscillator(),g=a.createGain();o.type='square';o.frequency.value=1400;g.gain.setValueAtTime(.6,t);g.gain.exponentialRampToValueAtTime(.001,t+.04);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.05)}
+ $('#latMsg').textContent='Listening…';
+ await new Promise(r=>setTimeout(r,(when+K*gap+.4-a.currentTime)*1000));node.port.postMessage('stop');await Promise.race([ended,new Promise(r=>setTimeout(r,600))]);
+ try{node.disconnect();z.disconnect()}catch(e){}micStop();go.disabled=false;
+ const sr=a.sampleRate/2,len=ch.reduce((m,c)=>m+c.length,0),x=new Float32Array(len);let p=0;for(const c of ch){x.set(c,p);p+=c.length}
+ if(sf==null||!len){$('#latMsg').textContent='Couldn’t hear anything. Check the microphone and try again.';return}
+ const idx=t=>Math.round((t*a.sampleRate-sf)/2),nfEnd=Math.max(1,idx(when-.1));let nf=0;for(let i=0;i<Math.min(nfEnd,len);i++)nf=Math.max(nf,Math.abs(x[i]));
+ const offs=[];for(let k=0;k<K;k++){const e0=idx(when+k*gap),a0=Math.max(0,e0-Math.round(.12*sr)),a1=Math.min(len,e0+Math.round(.62*sr));let pk=0;for(let i=a0;i<a1;i++)pk=Math.max(pk,Math.abs(x[i]));
+  if(pk<Math.max(nf*3,.02))continue;for(let i=a0;i<a1;i++)if(Math.abs(x[i])>=pk*.5){offs.push((i-e0)/sr);break}}
+ if(offs.length<5){$('#latMsg').textContent='Didn’t hear enough clicks or claps. Turn the volume up (no headphones) or clap louder (headphones), then try again.';return}
+ offs.sort((p,q)=>p-q);const med=offs[offs.length>>1],spread=offs.map(o=>Math.abs(o-med)).sort((p,q)=>p-q)[offs.length>>1];
+ if(spread>.035){$('#latMsg').textContent='The timing was uneven. Try again and clap right on each click.';return}
+ mw.lat=Math.max(0,Math.round(med*1000));store.set('dawLat',mw.lat);latUI();$('#latMsg').textContent=`Done: ${mw.lat} ms. Your recordings will now line up.`;mtDraw()};
+
+/* ---------- YouTube: paste a link or search, loop and slow down ---------- */
+// In-app search needs a YouTube Data API key (free, restricted to this site). Without one, Search opens YouTube to copy a link.
+const YT_KEY='';
+const yt={p:null,id:store.get('ytId',''),t:+store.get('ytT',0),a:null,b:null,loop:false,rate:1,timer:0,api:null,recent:store.get('ytRecent',[])};
+function ytParse(s){s=(s||'').trim();const m=s.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/);if(m)return m[1];return /^[\w-]{11}$/.test(s)?s:null}
+function ytApi(){if(window.YT&&YT.Player)return Promise.resolve();if(!yt.api)yt.api=new Promise((res,rej)=>{const prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{prev&&prev();res()};const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{yt.api=null;s.remove();rej(new Error('yt'))};document.head.appendChild(s)});return yt.api}
+function ytThumb(){const box=$('#ytBox');if(!yt.id){box.innerHTML='<p class="note">No video loaded yet.</p>';$('#ytCtl').hidden=true;return}
+ box.innerHTML=`<img alt="" src="https://i.ytimg.com/vi/${yt.id}/hqdefault.jpg"><button class="btn main" id="ytWakeBtn">▶ Load video</button>`;$('#ytWakeBtn').onclick=()=>ytLoad(yt.id,yt.t,true);$('#ytCtl').hidden=true}
+async function ytLoad(id,t=0,play=false){if(yt.id!==id){yt.a=yt.b=null;yt.loop=false;yt.t=0;t=t||0}yt.id=id;store.set('ytId',id);$('#ytMsg').textContent='';
+ if(!navigator.onLine){$('#ytMsg').textContent='You’re offline. YouTube needs internet.';ytThumb();return}
+ try{await ytApi()}catch(e){$('#ytMsg').textContent='Couldn’t reach YouTube. Check your connection and try again.';return}
+ if(yt.p){play?yt.p.loadVideoById({videoId:id,startSeconds:t}):yt.p.cueVideoById({videoId:id,startSeconds:t});ytUI();return}
+ $('#ytBox').innerHTML='<div id="ytPl"></div>';
+ yt.p=new YT.Player('ytPl',{host:'https://www.youtube-nocookie.com',width:'100%',height:'100%',videoId:id,playerVars:{playsinline:1,rel:0,start:Math.floor(t),autoplay:play?1:0},
+  events:{onReady:e=>{try{e.target.setPlaybackRate(yt.rate)}catch(_){}if(play)try{e.target.playVideo()}catch(_){}ytUI()},onStateChange:ytState,onError:e=>{$('#ytMsg').textContent=e.data===101||e.data===150?'This video’s owner doesn’t allow it to play outside YouTube. Try another upload of the song.':'This video can’t be played. Check the link.'}}});
+ $('#ytCtl').hidden=false;ytUI()}
+function ytState(e){const P=e.target;if(e.data===1){try{const d=P.getVideoData();if(d&&d.title){yt.recent=[{id:yt.id,title:d.title}].concat(yt.recent.filter(r=>r.id!==yt.id)).slice(0,8);store.set('ytRecent',yt.recent);ytRecent()}}catch(_){}
+  clearInterval(yt.timer);yt.timer=setInterval(()=>{if(!yt.p)return;const c=yt.p.getCurrentTime();yt.t=c;if(yt.loop&&yt.b!=null&&c>=yt.b)yt.p.seekTo(yt.a||0,true)},200)}
+ else{clearInterval(yt.timer);yt.timer=0;try{yt.t=P.getCurrentTime();store.set('ytT',yt.t)}catch(_){}if(e.data===0&&yt.loop)P.seekTo(yt.a||0,true)}}
+function ytSleep(){clearInterval(yt.timer);yt.timer=0;if(yt.p){try{yt.t=yt.p.getCurrentTime()||yt.t;store.set('ytT',yt.t);yt.p.destroy()}catch(e){}yt.p=null;ytThumb()}}
+function ytWake(){if(!yt.p)ytThumb();ytRecent();ytSearchUI()}
+function ytUI(){seg('#ytRate',String(yt.rate));$('#ytLoop').setAttribute('aria-pressed',String(yt.loop));$('#ytLoop').textContent=yt.loop?'Loop on':'Loop off';
+ $('#ytLoopTxt').textContent=yt.a!=null||yt.b!=null?'Loop: '+fmt(yt.a||0)+' to '+(yt.b!=null?fmt(yt.b):'the end'):'Tap Set start and Set end while it plays to repeat one part.'}
+$('#ytRate').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;yt.rate=+b.dataset.v;try{yt.p&&yt.p.setPlaybackRate(yt.rate)}catch(_){}ytUI()});
+const ytNow=()=>{try{return yt.p?yt.p.getCurrentTime():0}catch(e){return 0}};
+$('#ytBack').onclick=()=>{if(yt.p)yt.p.seekTo(Math.max(0,ytNow()-5),true)};
+$('#ytA').onclick=()=>{yt.a=ytNow();if(yt.b!=null&&yt.b<=yt.a)yt.b=null;ytUI()};
+$('#ytB').onclick=()=>{const t=ytNow();if(t<=(yt.a||0)+.5){hToast('Set the end after the start.');return}yt.b=t;yt.loop=true;yt.p&&yt.p.seekTo(yt.a||0,true);ytUI()};
+$('#ytLoop').onclick=()=>{yt.loop=!yt.loop;if(yt.loop&&yt.a==null)yt.a=0;ytUI()};
+function ytFromBox(){const id=ytParse($('#ytUrl').value);if(!id){$('#ytMsg').textContent='That doesn’t look like a YouTube link. Copy it from YouTube’s Share button.';return}$('#ytUrl').value='';ytLoad(id,0,true)}
+$('#ytGo').onclick=ytFromBox;$('#ytUrl').addEventListener('keydown',e=>{if(e.key==='Enter')ytFromBox()});
+$('#ytPaste').onclick=async()=>{try{$('#ytUrl').value=await navigator.clipboard.readText();ytFromBox()}catch(e){$('#ytUrl').focus();hToast('Long-press the box and choose Paste.')}};
+const ytDec=s=>{const t=document.createElement('textarea');t.innerHTML=s;return t.value};
+function ytSearchUI(){$('#ytSBtn').textContent=YT_KEY?'Search':'Search YouTube ↗';$('#ytSNote').textContent=YT_KEY?'':'Opens YouTube. Find the video, tap Share, then Copy link, and paste it above.'}
+$('#ytSF').addEventListener('submit',async e=>{e.preventDefault();const q=$('#ytQ').value.trim();if(!q)return;
+ if(!YT_KEY){window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q),'_blank','noopener');return}
+ const box=$('#ytRes');box.textContent='Searching…';
+ try{const r=await fetch('https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=10&q='+encodeURIComponent(q)+'&key='+YT_KEY),j=await r.json();
+  if(!r.ok)throw new Error(j&&j.error&&j.error.errors&&j.error.errors[0]&&j.error.errors[0].reason||'err');
+  box.textContent='';(j.items||[]).forEach(it=>{const id=it.id&&it.id.videoId;if(!id)return;const b=document.createElement('button');b.className='ytr';b.type='button';
+   const im=document.createElement('img');im.alt='';im.loading='lazy';im.src=`https://i.ytimg.com/vi/${id}/mqdefault.jpg`;const d=document.createElement('div'),t=document.createElement('b'),c=document.createElement('span');
+   t.textContent=ytDec(it.snippet.title);c.textContent=ytDec(it.snippet.channelTitle);d.append(t,c);b.append(im,d);b.onclick=()=>{box.textContent='';ytLoad(id,0,true);$('#ytBox').scrollIntoView({block:'nearest'})};box.appendChild(b)});
+  if(!box.children.length)box.textContent='No videos found.'}
+ catch(err){box.textContent='';const m=document.createElement('p');m.className='note';m.textContent=/quota/i.test(err.message)?'In-app search has reached today’s limit. ':'Search isn’t working right now. ';
+  const a=document.createElement('a');a.href='https://www.youtube.com/results?search_query='+encodeURIComponent(q);a.target='_blank';a.rel='noopener';a.textContent='Search on YouTube instead';m.appendChild(a);box.appendChild(m)}});
+function ytRecent(){const box=$('#ytRecent');box.textContent='';if(!yt.recent.length)return;const h=document.createElement('span');h.className='l';h.textContent='Recent videos';box.appendChild(h);
+ yt.recent.forEach(r=>{const b=document.createElement('button');b.className='ytr';b.type='button';const im=document.createElement('img');im.alt='';im.loading='lazy';im.src=`https://i.ytimg.com/vi/${r.id}/default.jpg`;const t=document.createElement('b');t.textContent=r.title;b.append(im,t);b.onclick=()=>{ytLoad(r.id,0,true);scrollTo({top:0})};box.appendChild(b)})}
+// Shared to the installed app from YouTube's Share menu (Android): open it here.
+{const sp=new URLSearchParams(location.search),txt=['url','text','title'].map(k=>sp.get(k)||'').join(' '),id=ytParse((txt.match(/https?:\/\/\S+/)||[''])[0]);
+ if(id){yt.id=id;yt.t=0;store.set('ytId',id);AT.sub='yt';store.set('atSub','yt');history.replaceState(null,'',location.pathname+'#backing')}}
+if(!/^[\w-]{11}$/.test(yt.id))yt.id='';
+seg('#atBar',AT.sub);
 
 /* ---------- tabs ---------- */
 const VIEWS=['drone','pitch','train','intervals','harmony','range','lyrics','backing','guide'];
@@ -1544,7 +1921,7 @@ function route(){
  $$('section[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
  document.body.classList.toggle('setmode',v==='lyrics'&&!$('#lySong').hidden&&!!(cur&&cur.set));if(typeof setSide==='function')setSide(false);
  $$('nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+(tr?'train':v);a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- hush();play=null;if(hsc){hsc=null}pStop();micStop();if(!$('#micDlg').hidden)micDlgClose(false);if(v==='harmony')hDraw();if(v==='guide'){store.set('helloSeen',true);$('#hello').hidden=true}scrollTo(0,0);
+ hush();play=null;if(hsc){hsc=null}pStop();micStop();if(!$('#micDlg').hidden)micDlgClose(false);if(v==='harmony')hDraw();if(v==='backing')atShow(AT.sub);else atLeave();if(v==='guide'){store.set('helloSeen',true);$('#hello').hidden=true}scrollTo(0,0);
 }
 $('section[data-view=guide]').addEventListener('click',e=>{const a=e.target.closest('.gtoc a,a.gjump');if(!a)return;e.preventDefault();const t=document.getElementById(a.getAttribute('href').slice(1));if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
 addEventListener('hashchange',route);
@@ -1557,6 +1934,7 @@ const helloDone=()=>{store.set('helloSeen',true);$('#hello').hidden=true};$('#he
    Everyone who already uses the app sees it once after they update; new users don't (they get the welcome card). */
 const CHANGES=[
  {id:'2026-12-11',date:'11 December 2026',items:[
+  'The Vocal Remover tab is now Audio Tools. Load a song and change its key or slow it down, record your own harmony parts in layers, or loop a YouTube video while you practise.',
   'A “What’s new” note like this one now pops up after an update. You can read past changes any time in the Guide.']},
  {id:'2026-12-10b',date:'10 December 2026',items:[
   'The microphone hears low notes much better, so basses and baritones get steadier pitch feedback.',
