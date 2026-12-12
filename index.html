@@ -743,14 +743,16 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
 
 <div id="rpDlg" class="mdlg" hidden role="dialog" aria-modal="true" aria-labelledby="rpH"><div class="mbox">
  <h2 id="rpH">Report a problem</h2>
- <p style="margin-top:0">Tell MSP what went wrong. Your report opens in your email app, ready to send.</p>
+ <p style="margin-top:0" id="rpIntro">Tell MSP what went wrong. Your report opens in your email app, ready to send.</p>
  <label class="l" for="rpWhere">Where did it happen?</label><select id="rpWhere" class="inp"><option>Drone</option><option>Pitch</option><option>Range</option><option>Lyrics</option><option>Train: Intervals</option><option>Train: Harmony</option><option>Audio Tools</option><option>Guide</option><option>Installing or updating</option><option>Somewhere else</option></select>
  <label class="l" for="rpWhat">What happened?</label><textarea id="rpWhat" class="inp" rows="4" placeholder="For example: the drone stopped when I locked my phone."></textarea>
  <label class="l" for="rpDoing">What were you doing just before? (optional)</label><input id="rpDoing" class="inp">
  <label class="l" for="rpName">Your name (optional)</label><input id="rpName" class="inp" autocomplete="name">
+ <label class="l" for="rpEmail">Your email, if you’d like a reply (optional)</label><input id="rpEmail" class="inp" type="email" autocomplete="email" inputmode="email">
+ <input id="rpHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
  <details><summary class="note" style="cursor:pointer;font-weight:700">Details added for you</summary><p class="note" style="margin:6px 0 0">Your phone, browser and app version, so MSP can find the problem faster. Nothing else from your device is sent.</p><pre id="rpInfo"></pre></details>
  <p class="note" id="rpNote"></p>
- <div class="row"><a class="btn main" id="rpSend" href="#">Send by email</a><button class="btn" type="button" id="rpCopy">Copy report</button><button class="btn" type="button" id="rpX">Cancel</button></div>
+ <div class="row"><button class="btn main" type="button" id="rpPost" hidden>Send report</button><a class="btn main" id="rpSend" href="#">Send by email</a><button class="btn" type="button" id="rpCopy">Copy report</button><button class="btn" type="button" id="rpX">Cancel</button></div>
 </div></div>
 
 <script>window.mspErr=[];addEventListener('error',e=>{if(e.message&&mspErr.length<5)mspErr.push(e.message+(e.lineno?' (line '+e.lineno+')':''))});addEventListener('unhandledrejection',e=>{const r=e.reason;if(mspErr.length<5)mspErr.push('Promise: '+String(r&&r.message||r).slice(0,160))});</script>
@@ -2041,15 +2043,29 @@ function rpInfo(){const s=document.querySelector('section[data-view].on');return
  `Time: ${new Date().toString().slice(0,33)}`,
  `Browser details: ${navigator.userAgent}`,
  ...(window.mspErr.length?['Errors the app noticed:',...window.mspErr.map(x=>' - '+x.slice(0,200))]:[])].join('\n')}
-function rpText(){return `MSP Vocalist problem report\n\nWhere: ${$('#rpWhere').value}\nWhat happened: ${$('#rpWhat').value.trim()}\nDoing just before: ${$('#rpDoing').value.trim()||'-'}\nFrom: ${$('#rpName').value.trim()||'-'}\n\n--- Details ---\n${rpInfo()}`}
+function rpText(){return `MSP Vocalist problem report\n\nWhere: ${$('#rpWhere').value}\nWhat happened: ${$('#rpWhat').value.trim()}\nDoing just before: ${$('#rpDoing').value.trim()||'-'}\nFrom: ${$('#rpName').value.trim()||'-'}\nReply to: ${$('#rpEmail').value.trim()||'-'}\n\n--- Details ---\n${rpInfo()}`}
 function rpLink(){$('#rpSend').href=`mailto:${RQ}?subject=${encodeURIComponent('MSP Vocalist problem: '+$('#rpWhere').value)}&body=${encodeURIComponent(rpText())}`}
-function rpOpen(){const s=document.querySelector('section[data-view].on');if(s&&RP_TAB[s.dataset.view])$('#rpWhere').value=RP_TAB[s.dataset.view];$('#rpName').value=store.get('rpName','');$('#rpInfo').textContent=rpInfo();$('#rpNote').textContent='';rpLink();$('#rpDlg').hidden=false;$('#rpWhat').focus()}
+function rpOpen(){const s=document.querySelector('section[data-view].on');if(s&&RP_TAB[s.dataset.view])$('#rpWhere').value=RP_TAB[s.dataset.view];$('#rpName').value=store.get('rpName','');$('#rpEmail').value=store.get('rpEmail','');$('#rpInfo').textContent=rpInfo();$('#rpNote').textContent='';rpLink();$('#rpDlg').hidden=false;$('#rpWhat').focus()}
 function rpClose(){$('#rpDlg').hidden=true}
 $('#rpOpen').onclick=rpOpen;$('#rpGuide').onclick=rpOpen;$('#rpX').onclick=rpClose;
 $('#rpDlg').addEventListener('click',e=>{if(e.target===e.currentTarget)rpClose()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#rpDlg').hidden)rpClose()});
-['#rpWhere','#rpWhat','#rpDoing','#rpName'].forEach(id=>$(id).addEventListener('input',rpLink));$('#rpWhere').addEventListener('change',rpLink);
-$('#rpSend').addEventListener('click',e=>{if(!$('#rpWhat').value.trim()){e.preventDefault();$('#rpNote').textContent='Please say what happened first.';$('#rpWhat').focus();return}rpLink();store.set('rpName',$('#rpName').value.trim());$('#rpNote').textContent=`Thanks! If no email opened, tap Copy report and paste it into an email to ${RQ}.`});
+['#rpWhere','#rpWhat','#rpDoing','#rpName','#rpEmail'].forEach(id=>$(id).addEventListener('input',rpLink));$('#rpWhere').addEventListener('change',rpLink);
+$('#rpSend').addEventListener('click',e=>{if(!$('#rpWhat').value.trim()){e.preventDefault();$('#rpNote').textContent='Please say what happened first.';$('#rpWhat').focus();return}rpLink();rpKeep();$('#rpNote').textContent=`Thanks! If no email opened, tap Copy report and paste it into an email to ${RQ}.`});
+// Google Apps Script web app that emails reports to MSP (setup steps in report-script.gs). Leave '' to use email only.
+const RP_URL='';
+function rpKeep(){store.set('rpName',$('#rpName').value.trim());store.set('rpEmail',$('#rpEmail').value.trim())}
+if(RP_URL){$('#rpPost').hidden=false;const m=$('#rpSend');m.classList.remove('main');m.textContent='Use my email app';$('#rpIntro').textContent='Tell MSP what went wrong. Tap Send report and it goes straight to MSP.'}
+$('#rpPost').onclick=async()=>{
+ const what=$('#rpWhat').value.trim();if(!what){$('#rpNote').textContent='Please say what happened first.';$('#rpWhat').focus();return}
+ const em=$('#rpEmail').value.trim();if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){$('#rpNote').textContent='That email address doesn’t look right. Fix it or leave it empty.';$('#rpEmail').focus();return}
+ if(!navigator.onLine){$('#rpNote').textContent='You’re offline. Tap Use my email app, or Copy report and send it later.';return}
+ rpKeep();const b=$('#rpPost');b.disabled=true;b.textContent='Sending…';
+ const data={where:$('#rpWhere').value,what,doing:$('#rpDoing').value.trim(),name:$('#rpName').value.trim(),email:em,info:rpInfo(),hp:$('#rpHp').value};
+ try{await fetch(RP_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
+  $('#rpWhat').value='';$('#rpDoing').value='';$('#rpNote').textContent='';rpClose();hToast('Thanks! Your report was sent to MSP.',4500)}
+ catch(e){$('#rpNote').textContent='Couldn’t send just now. Tap Use my email app, or Copy report and paste it into an email.'}
+ finally{b.disabled=false;b.textContent='Send report'}};
 $('#rpCopy').onclick=async()=>{try{await navigator.clipboard.writeText(`To: ${RQ}\n`+rpText());$('#rpNote').textContent=`Copied. Paste it into an email to ${RQ}.`}catch(e){$('#rpNote').textContent=`Couldn’t copy here. Email your report to ${RQ}.`}};
 
 route();

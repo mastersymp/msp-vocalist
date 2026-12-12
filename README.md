@@ -53,3 +53,15 @@ Song requests and feedback open an email to MSP. Donation buttons (USD and JMD, 
 ## Hosting
 
 Served with GitHub Pages from the `main` branch (root folder). No build step.
+
+## Report a problem: Google script setup
+
+Reports can go straight to MSP's inbox through a small Google Apps Script (`report-script.gs`). Until it's set up, the app falls back to opening the singer's email app.
+
+1. Go to <https://script.google.com>, signed in to your Google account, and click **New project**.
+2. Delete what's in the editor, paste in everything from `report-script.gs`, and type your email address between the quotes on the `SEND_TO` line. Click the save icon.
+3. In the function menu at the top, pick **sendTestEmail** and click **Run**. Allow the permissions it asks for (if Google says the app isn't verified, click **Advanced**, then **Go to … (unsafe)**: it's your own script). Check your inbox for the test email.
+4. Click **Deploy → New deployment**. Click the gear next to "Select type" and choose **Web app**. Set **Execute as: Me** and **Who has access: Anyone**. Click **Deploy** and copy the **Web app URL** (ends in `/exec`).
+5. In `index.html`, paste that URL between the quotes in `const RP_URL='';` (or send it to Claude to do it).
+
+If you change the script later, use **Deploy → Manage deployments → Edit → Version: New version** so the URL stays the same.
