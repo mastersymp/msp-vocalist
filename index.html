@@ -139,6 +139,7 @@ input[type=range]{width:100%;accent-color:var(--acc);min-height:40px}
 .rrow.you{margin-top:6px}.rrow.you .trk span.reach{background:none;border:2px solid var(--brass);opacity:1}.rrow.you .trk span.comf{background:var(--brass);opacity:1;top:3px;bottom:3px}
 .trk i{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;background:var(--ink);border-radius:2px}
 .axis{position:relative;height:20px;margin-left:calc(5.2em + 8px);font-size:12px;color:var(--mute)}.axis b{position:absolute;transform:translateX(-50%);font-weight:600}
+.rpfoot{text-align:center;margin:22px 0 4px}.linkbtn{background:none;border:0;padding:10px 6px;min-height:44px;font:inherit;font-size:14px;font-weight:700;color:var(--acc);text-decoration:underline;text-underline-offset:3px;cursor:pointer}#rpDlg .mbox{max-height:calc(100vh - 32px);overflow:auto}#rpDlg .l{display:block;margin-top:10px}#rpDlg details{margin-top:10px}#rpDlg pre{white-space:pre-wrap;font:12px/1.45 ui-monospace,monospace;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0 0}
 .inp{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:10px 12px;font-size:16px}
 textarea.inp{line-height:1.5;font-family:inherit}
 .h2{font:800 24px/1.2 Figtree,system-ui,sans-serif;margin:12px 0 4px}
@@ -453,6 +454,8 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
  <div class="card" id="g-feedback">
   <h2>Feedback and support</h2>
   <p>Found a problem, or have an idea to make MSP Vocalist better? Send it straight to MSP.</p>
+  <div class="row"><button class="btn main" type="button" id="rpGuide">Report a problem</button></div>
+  <p class="note">Or use the form below for ideas and anything else.</p>
   <span class="l">What kind of feedback?</span><div class="seg" id="fbType"><button data-v="Bug">Something's wrong</button><button data-v="Idea">An idea</button><button data-v="Other">Something else</button></div>
   <label class="l" for="fbMsg">Your message</label><textarea id="fbMsg" class="inp" rows="5" placeholder="What happened, or what would you like to see?"></textarea>
   <label class="l" for="fbDev">Your phone or computer</label><input id="fbDev" class="inp">
@@ -696,6 +699,7 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
  <div id="ytRecent"></div>
  </div>
 </section>
+<p class="rpfoot"><button type="button" class="linkbtn" id="rpOpen">Something not working? Report a problem</button></p>
 </main>
 
 <nav>
@@ -737,6 +741,19 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
  <div class="row"><button class="btn main" id="wnOk">Got it</button><a class="btn" href="#g-new" id="wnAll">See all changes</a></div>
 </div></div>
 
+<div id="rpDlg" class="mdlg" hidden role="dialog" aria-modal="true" aria-labelledby="rpH"><div class="mbox">
+ <h2 id="rpH">Report a problem</h2>
+ <p style="margin-top:0">Tell MSP what went wrong. Your report opens in your email app, ready to send.</p>
+ <label class="l" for="rpWhere">Where did it happen?</label><select id="rpWhere" class="inp"><option>Drone</option><option>Pitch</option><option>Range</option><option>Lyrics</option><option>Train: Intervals</option><option>Train: Harmony</option><option>Audio Tools</option><option>Guide</option><option>Installing or updating</option><option>Somewhere else</option></select>
+ <label class="l" for="rpWhat">What happened?</label><textarea id="rpWhat" class="inp" rows="4" placeholder="For example: the drone stopped when I locked my phone."></textarea>
+ <label class="l" for="rpDoing">What were you doing just before? (optional)</label><input id="rpDoing" class="inp">
+ <label class="l" for="rpName">Your name (optional)</label><input id="rpName" class="inp" autocomplete="name">
+ <details><summary class="note" style="cursor:pointer;font-weight:700">Details added for you</summary><p class="note" style="margin:6px 0 0">Your phone, browser and app version, so MSP can find the problem faster. Nothing else from your device is sent.</p><pre id="rpInfo"></pre></details>
+ <p class="note" id="rpNote"></p>
+ <div class="row"><a class="btn main" id="rpSend" href="#">Send by email</a><button class="btn" type="button" id="rpCopy">Copy report</button><button class="btn" type="button" id="rpX">Cancel</button></div>
+</div></div>
+
+<script>window.mspErr=[];addEventListener('error',e=>{if(e.message&&mspErr.length<5)mspErr.push(e.message+(e.lineno?' (line '+e.lineno+')':''))});addEventListener('unhandledrejection',e=>{const r=e.reason;if(mspErr.length<5)mspErr.push('Promise: '+String(r&&r.message||r).slice(0,160))});</script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1937,6 +1954,8 @@ const helloDone=()=>{store.set('helloSeen',true);$('#hello').hidden=true};$('#he
    there are two on one day, e.g. '2026-12-12b'). Write each line for singers, not programmers.
    Everyone who already uses the app sees it once after they update; new users don't (they get the welcome card). */
 const CHANGES=[
+ {id:'2026-12-12',date:'12 December 2026',items:[
+  'Something not working? Tap “Report a problem” at the bottom of any screen. It sends MSP an email with what happened and your phone details, so problems get fixed faster.']},
  {id:'2026-12-11',date:'11 December 2026',items:[
   'Vocal Remover is now Audio Tools. Change a song’s key or slow it down, record your own harmony parts over a track, and search, slow down and loop YouTube videos.',
   'A “What’s new” note like this one now pops up after an update. You can read past changes any time in the Guide.']},
@@ -2009,6 +2028,29 @@ function fbLink(){$('#fbMail').href=`mailto:${RQ}?subject=${encodeURIComponent('
 ['#fbMsg','#fbDev','#fbName'].forEach(id=>$(id).addEventListener('input',fbLink));fbLink();
 $('#fbMail').addEventListener('click',e=>{if(!$('#fbMsg').value.trim()){e.preventDefault();$('#fbNote').textContent='Please write your message first.';return}$('#fbNote').textContent=`If no email opened, tap Copy feedback and paste it into an email to ${RQ}.`});
 $('#fbCopy').onclick=async()=>{try{await navigator.clipboard.writeText(`To: ${RQ}\n`+fbText());$('#fbNote').textContent=`Copied. Paste it into an email to ${RQ}.`}catch(e){$('#fbNote').textContent=`Couldn’t copy here. Email your feedback to ${RQ}.`}};
+
+/* ---------- report a problem ---------- */
+const RP_TAB={drone:'Drone',pitch:'Pitch',range:'Range',lyrics:'Lyrics',intervals:'Train: Intervals',harmony:'Train: Harmony',backing:'Audio Tools',guide:'Guide'};
+function rpInfo(){const s=document.querySelector('section[data-view].on');return [
+ `App version: ${CHANGES[0].date}`,
+ `Device: ${$('#fbDev').value||'unknown'}`,
+ `Using: ${standalone()?'installed app':'browser'}${navigator.onLine?'':' (offline)'}`,
+ `Screen: ${screen.width}×${screen.height}, window ${innerWidth}×${innerHeight}`,
+ `Open tab: ${s?RP_TAB[s.dataset.view]||s.dataset.view:'?'}`,
+ `Voice: ${$('#vox').selectedOptions[0]?.text||''}`,
+ `Time: ${new Date().toString().slice(0,33)}`,
+ `Browser details: ${navigator.userAgent}`,
+ ...(window.mspErr.length?['Errors the app noticed:',...window.mspErr.map(x=>' - '+x.slice(0,200))]:[])].join('\n')}
+function rpText(){return `MSP Vocalist problem report\n\nWhere: ${$('#rpWhere').value}\nWhat happened: ${$('#rpWhat').value.trim()}\nDoing just before: ${$('#rpDoing').value.trim()||'-'}\nFrom: ${$('#rpName').value.trim()||'-'}\n\n--- Details ---\n${rpInfo()}`}
+function rpLink(){$('#rpSend').href=`mailto:${RQ}?subject=${encodeURIComponent('MSP Vocalist problem: '+$('#rpWhere').value)}&body=${encodeURIComponent(rpText())}`}
+function rpOpen(){const s=document.querySelector('section[data-view].on');if(s&&RP_TAB[s.dataset.view])$('#rpWhere').value=RP_TAB[s.dataset.view];$('#rpName').value=store.get('rpName','');$('#rpInfo').textContent=rpInfo();$('#rpNote').textContent='';rpLink();$('#rpDlg').hidden=false;$('#rpWhat').focus()}
+function rpClose(){$('#rpDlg').hidden=true}
+$('#rpOpen').onclick=rpOpen;$('#rpGuide').onclick=rpOpen;$('#rpX').onclick=rpClose;
+$('#rpDlg').addEventListener('click',e=>{if(e.target===e.currentTarget)rpClose()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#rpDlg').hidden)rpClose()});
+['#rpWhere','#rpWhat','#rpDoing','#rpName'].forEach(id=>$(id).addEventListener('input',rpLink));$('#rpWhere').addEventListener('change',rpLink);
+$('#rpSend').addEventListener('click',e=>{if(!$('#rpWhat').value.trim()){e.preventDefault();$('#rpNote').textContent='Please say what happened first.';$('#rpWhat').focus();return}rpLink();store.set('rpName',$('#rpName').value.trim());$('#rpNote').textContent=`Thanks! If no email opened, tap Copy report and paste it into an email to ${RQ}.`});
+$('#rpCopy').onclick=async()=>{try{await navigator.clipboard.writeText(`To: ${RQ}\n`+rpText());$('#rpNote').textContent=`Copied. Paste it into an email to ${RQ}.`}catch(e){$('#rpNote').textContent=`Couldn’t copy here. Email your report to ${RQ}.`}};
 
 route();
 }
