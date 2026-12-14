@@ -145,6 +145,7 @@ textarea.inp{line-height:1.5;font-family:inherit}
 .h2{font:800 24px/1.2 Figtree,system-ui,sans-serif;margin:12px 0 4px}
 .song{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:12px 2px;min-height:56px;cursor:pointer}
 .song b{display:block;font-size:17px}.song span{font-size:14px;color:var(--mute)}
+.phadd b{color:var(--acc,inherit)}.phnote{font-size:18px;margin-top:18px}
 .setrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;border-bottom:1px solid var(--line);padding:8px 0}.setrow .n{width:22px;color:var(--mute);font-weight:700;text-align:right;flex:none}.setrow .t{flex:1 1 calc(100% - 30px);min-width:0}.setrow select{margin-left:28px}.setrow .t b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.setrow select{min-height:40px;font-size:14px;padding:0 6px;max-width:96px}.setrow .ib{min-height:40px;min-width:36px;padding:0 8px;border-radius:10px}
 #setOvList{margin:6px 0 2px;padding-left:24px}#setOvList li{margin:2px 0}#setOvList button{border:0;background:none;padding:6px 4px;text-align:left;width:100%;cursor:pointer;font-size:15px;color:inherit;border-radius:8px}#setOvList li.on button{background:var(--soft);font-weight:700}#setOvList .k{color:var(--mute);font-weight:600;margin-left:6px}
 #setSide{position:fixed;top:0;bottom:0;left:0;width:min(300px,84vw);z-index:20;background:var(--paper);border-right:1px solid var(--line);box-shadow:8px 0 24px rgba(0,0,0,.18);padding:calc(14px + env(safe-area-inset-top)) 14px 90px;overflow:auto;transform:translateX(-105%);transition:transform .22s ease;visibility:hidden}
@@ -374,7 +375,7 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
   <ul>
    <li>Search the library, then tap a song. Use <b>A−</b> and <b>A+</b> to change the text size.</li>
    <li><b>Add my own song</b> saves a song on this phone only. Put section names in square brackets, like [Verse 1] or [Chorus].</li>
-   <li><b>Set lists:</b> tap <b>Set lists</b>, then <b>New set list</b>. Name it (for example "Sunday 14 December"), tap <b>Add songs</b>, and pick the key for each song in that set. Use the arrows to change the order. On the day, tap <b>Start the set</b> and use <b>Next</b> and <b>Previous</b> to move through the songs. Tap the <b>☰</b> button between Previous and Next to open the whole set in a side panel on the left, with each song’s key, and jump to any song. On a wide screen it stays open beside the lyrics. <b>Drone in this key</b> uses the set list's key.</li>
+   <li><b>Set lists:</b> tap <b>Set lists</b>, then <b>New set list</b>. Name it (for example "Sunday 14 December"), tap <b>Add songs</b>, and pick the key for each song in that set. Use the arrows to change the order. For a song that isn’t in the app, or a set that comes together on the spot, type its name in <b>Add songs</b> and tap <b>+ Add “…” as a title only</b>: it keeps its place in the order with no lyrics, and if you add that song later the set uses it automatically. On the day, tap <b>Start the set</b> and use <b>Next</b> and <b>Previous</b> to move through the songs. Tap the <b>☰</b> button between Previous and Next to open the whole set in a side panel on the left, with each song’s key, and jump to any song. On a wide screen it stays open beside the lyrics. <b>Drone in this key</b> uses the set list's key.</li>
    <li><b>Import PDF or photo</b> reads the words from a lyric sheet (a PDF, a scan, or a photo you take) and opens them as a new song for you to check and save. Chords are left out.</li>
    <li><b>Request a song</b> asks for one to be added to the library for everyone. You can type or paste the lyrics, or fill them from a PDF or photo. Only request songs your church is allowed to use.</li>
   </ul>
@@ -535,7 +536,7 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
   <div id="setSongs"></div>
   <div class="card" id="setPick" hidden>
    <h2 class="h2">Add songs</h2>
-   <input id="setSearch" type="search" placeholder="Search songs" aria-label="Search songs to add" class="inp">
+   <input id="setSearch" type="search" placeholder="Search songs, or type any title" aria-label="Search songs to add" class="inp">
    <div id="setPickList"></div>
    <div class="row" style="margin-top:10px"><button class="btn main" id="setPickDone">Done</button></div>
   </div>
@@ -1461,11 +1462,12 @@ function lyRender(){
  $('#lyItems').innerHTML=`<p class="grp">Library</p>${a||'<p class="note">'+(lib.length?'No matches.':'The library is loading or empty.')+'</p>'}<p class="grp">My songs</p>${b||'<p class="note">'+(mine.length?'No matches.':'Songs you add will show here.')+'</p>'}`;
 }
 function lyOpen(s,own,i,o={}){
- const key=o.key??s.key;cur={s,own,i,key,set:o.set||null};$('#lyTitle').textContent=s.title;$('#lyMeta').textContent=[s.author,key&&'Key of '+key+(o.set&&key!==s.key?' (set list key)':''),o.set?'':s.note].filter(Boolean).join(' · ');
+ const key=o.key??s.key;cur={s,own,i,key,set:o.set||null};$('#lyTitle').textContent=s.title;$('#lyMeta').textContent=[s.author,key&&'Key of '+key+(o.set&&!o.ph&&key!==s.key?' (set list key)':''),o.set?'':s.note].filter(Boolean).join(' · ');
  $('#setNav').hidden=!o.set;if(o.set)setOvRender(o.set);else setSide(false);$('#lyBack').textContent=o.set?'← Set list':'← All songs';if(o.set){const st=sets.find(x=>x.id===o.set.id);$('#setPos').textContent=`${o.set.pos+1} of ${st.items.length}`;$('#setPrev').disabled=o.set.pos===0;$('#setNext').disabled=o.set.pos>=st.items.length-1}
  const parts=String(s.lyrics||'').split(/\n(?=\s*\[)/);
  $('#lyText').innerHTML=parts.map(p=>{const m=p.match(/^\s*\[([^\]]+)\]\s*\n?([\s\S]*)$/);const lab=m?m[1]:'',body=(m?m[2]:p).trim();
   return (lab?`<h3>${esc(lab)}</h3>`:'')+`<p class="${/chorus|refrain/i.test(lab)?'ch':''}">${esc(body)}</p>`}).join('');
+ if(o.ph)$('#lyText').innerHTML='<p class="note phnote">No lyrics for this song in the app. It’s here to keep your place in the set.</p>';
  $('#lyText').style.setProperty('--ls',lsz+'px');$('#lyEdit').hidden=$('#lyDel').hidden=$('#lyLib').hidden=!own;$('#lyLibMsg').textContent='';$('#lyDrone').hidden=!key;
  lyShow('song');
 }
@@ -1499,20 +1501,23 @@ $('#rqForm').addEventListener('submit',e=>e.preventDefault());
 /* ---------- set lists (saved on this device) ---------- */
 let sets=store.get('sets',[]),setCur=null;
 const setSave=()=>store.set('sets',sets);
-// A set item points at a library song by id, or one of my songs by title.
-function setSong(it){if(it.src==='lib'){const i=lib.findIndex(x=>x.id===it.id);return i<0?null:{s:lib[i],own:false,i}}const i=mine.findIndex(x=>x.title===it.title);return i<0?null:{s:mine[i],own:true,i}}
+// A set item points at a library song by id, one of my songs by title, or is a title only (src 'title') for a song with no lyrics here.
+// A title-only song uses my song or a library song with the same name once one exists.
+const normT=t=>String(t||'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+function setSong(it){if(it.src==='title'){const t=normT(it.title);let i=mine.findIndex(x=>normT(x.title)===t);if(t&&i>=0)return{s:mine[i],own:true,i};i=lib.findIndex(x=>normT(x.title)===t);if(t&&i>=0)return{s:lib[i],own:false,i};return{s:{title:it.title,lyrics:''},own:false,i:-1,ph:true}}
+ if(it.src==='lib'){const i=lib.findIndex(x=>x.id===it.id);return i<0?null:{s:lib[i],own:false,i}}const i=mine.findIndex(x=>x.title===it.title);return i<0?null:{s:mine[i],own:true,i}}
 function setRenderList(){$('#setItems').innerHTML=sets.length?sets.map((st,i)=>`<button class="song" data-si="${i}"><b>${esc(st.name||'Untitled set list')}</b><span>${st.items.length} song${st.items.length===1?'':'s'}${st.items.length?': '+esc(st.items.map(it=>(setSong(it)?.s.title||it.title||'?')+(it.key?' ('+it.key+')':'')).join(' · ')):''}</span></button>`).join(''):'<p class="note">No set lists yet. Tap New set list to make one.</p>'}
 function setEdit(id){setCur=sets.find(x=>x.id===id);if(!setCur)return;$('#setName').value=setCur.name;$('#setPick').hidden=true;setRenderSongs();lyShow('set')}
 function setRenderSongs(){const st=setCur;
  $('#setSongs').innerHTML=st.items.length?st.items.map((it,k)=>{const r=setSong(it),t=r?r.s.title:(it.title||'Missing song');
-  return `<div class="setrow" data-k="${k}"><span class="n">${k+1}</span><div class="t"><b>${esc(t)}</b><span class="note">${r?esc(r.s.author||''):'This song was removed'}</span></div>`+
+  return `<div class="setrow" data-k="${k}"><span class="n">${k+1}</span><div class="t"><b>${esc(t)}</b><span class="note">${r?(r.ph?'Title only · no lyrics':esc(r.s.author||'')):'This song was removed'}</span></div>`+
    `<select data-key aria-label="Key for ${esc(t)}">${KEYOPTS.map(o=>`<option value="${esc(o)}"${o===(it.key||'')?' selected':''}>${o||'Key?'}</option>`).join('')}</select>`+
    `<button class="btn ib" data-mv="-1" aria-label="Move up"${k?'':' disabled'}>↑</button><button class="btn ib" data-mv="1" aria-label="Move down"${k<st.items.length-1?'':' disabled'}>↓</button><button class="btn ib" data-rm aria-label="Remove from set">✕</button></div>`}).join('')
-  :'<p class="note">No songs yet. Tap Add songs.</p>';
+  :'<p class="note">No songs yet. Tap Add songs. A song that isn’t in the library can go in by its title.</p>';
  $('#setStart').disabled=!st.items.some(it=>setSong(it))}
-function setPickRender(){const q=$('#setSearch').value.trim().toLowerCase(),f=s=>!q||(s.title+' '+(s.author||'')).toLowerCase().includes(q);
+function setPickRender(){const raw=$('#setSearch').value.trim(),q=raw.toLowerCase(),f=s=>!q||(s.title+' '+(s.author||'')).toLowerCase().includes(q);
  const row=(s,src,i)=>`<button class="song" data-src="${src}" data-i="${i}"><b>${esc(s.title)}</b><span>${esc(s.author||'')}${s.key?' · Key of '+esc(s.key):''}</span></button>`;
- $('#setPickList').innerHTML=`<p class="grp">Library</p>`+(lib.map((s,i)=>f(s)?row(s,'lib',i):'').join('')||'<p class="note">No matches.</p>')+`<p class="grp">My songs</p>`+(mine.map((s,i)=>f(s)?row(s,'own',i):'').join('')||'<p class="note">'+(mine.length?'No matches.':'Songs you add will show here.')+'</p>')}
+ $('#setPickList').innerHTML=(raw?`<button class="song phadd" data-src="title"><b>+ Add “${esc(raw)}” as a title only</b><span>Keeps its place in the order, with no lyrics</span></button>`:'')+`<p class="grp">Library</p>`+(lib.map((s,i)=>f(s)?row(s,'lib',i):'').join('')||'<p class="note">No matches.</p>')+`<p class="grp">My songs</p>`+(mine.map((s,i)=>f(s)?row(s,'own',i):'').join('')||'<p class="note">'+(mine.length?'No matches.':'Songs you add will show here.')+'</p>')}
 bindSeg('#lyMode','songs',v=>{$('#lySongsPane').hidden=v!=='songs';$('#lySetsPane').hidden=v!=='sets';if(v==='sets')setRenderList()});
 $('#setNew').onclick=()=>{const st={id:'s'+Date.now().toString(36),name:'',items:[]};sets.unshift(st);setSave();setEdit(st.id);$('#setName').focus()};
 $('#setItems').addEventListener('click',e=>{const b=e.target.closest('[data-si]');if(b)setEdit(sets[+b.dataset.si].id)});
@@ -1521,7 +1526,10 @@ $('#setBack').onclick=()=>{setRenderList();lyShow('list')};
 $('#setAdd').onclick=()=>{$('#setSearch').value='';setPickRender();$('#setPick').hidden=false;$('#setPick').scrollIntoView({block:'start',behavior:'smooth'})};
 $('#setPickDone').onclick=()=>{$('#setPick').hidden=true};
 $('#setSearch').addEventListener('input',setPickRender);
-$('#setPickList').addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(!b)return;const own=b.dataset.src==='own',s=own?mine[+b.dataset.i]:lib[+b.dataset.i];
+$('#setSearch').addEventListener('keydown',e=>{if(e.key==='Enter'&&$('#setSearch').value.trim()){e.preventDefault();$('#setPickList [data-src=title]').click()}});
+$('#setPickList').addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(!b)return;
+ if(b.dataset.src==='title'){const t=$('#setSearch').value.trim().slice(0,120);if(!t)return;setCur.items.push({src:'title',title:t,key:''});setSave();setRenderSongs();$('#setSearch').value='';setPickRender();$('#setSearch').focus();return}
+ const own=b.dataset.src==='own',s=own?mine[+b.dataset.i]:lib[+b.dataset.i];
  setCur.items.push(own?{src:'own',title:s.title,key:s.key||''}:{src:'lib',id:s.id,title:s.title,key:s.key||''});setSave();setRenderSongs();
  b.querySelector('span').textContent='Added ✓ (tap to add again)'});
 $('#setSongs').addEventListener('change',e=>{const sel=e.target.closest('[data-key]');if(!sel)return;setCur.items[+sel.closest('.setrow').dataset.k].key=sel.value;setSave()});
@@ -1536,7 +1544,7 @@ function setSide(open){if(open&&document.body.classList.contains('setmode')&&mat
 $('#setPos').onclick=()=>setSide(!$('#setSide').classList.contains('open'));$('#setSideX').onclick=$('#setScrim').onclick=()=>setSide(false);
 addEventListener('keydown',e=>{if(e.key==='Escape')setSide(false)});
 function setGo(pos){const it=setCur.items[pos];if(!it)return;const r=setSong(it);if(!r){$('#setPos').textContent='';return pos<setCur.items.length-1?setGo(pos+1):null}
- if(pad)padStop();lyOpen(r.s,r.own,r.i,{key:it.key,set:{id:setCur.id,pos}})}
+ if(pad)padStop();lyOpen(r.s,r.own,r.i,{key:it.key,set:{id:setCur.id,pos},ph:r.ph})}
 $('#setStart').onclick=()=>{const k=setCur.items.findIndex(it=>setSong(it));if(k>=0)setGo(k)};
 $('#setPrev').onclick=()=>{if(!cur||!cur.set)return;let p=cur.set.pos-1;while(p>=0&&!setSong(setCur.items[p]))p--;if(p>=0)setGo(p)};
 $('#setNext').onclick=()=>{if(!cur||!cur.set)return;let p=cur.set.pos+1;while(p<setCur.items.length&&!setSong(setCur.items[p]))p++;if(p<setCur.items.length)setGo(p)};
@@ -1956,6 +1964,8 @@ const helloDone=()=>{store.set('helloSeen',true);$('#hello').hidden=true};$('#he
    there are two on one day, e.g. '2026-12-12b'). Write each line for singers, not programmers.
    Everyone who already uses the app sees it once after they update; new users don't (they get the welcome card). */
 const CHANGES=[
+ {id:'2026-12-14',date:'14 December 2026',items:[
+  'Set lists can now hold songs that aren’t in the app. In Add songs, type the name and tap “Add as a title only”. It keeps its place in the order, great for sets put together on the spot.']},
  {id:'2026-12-12',date:'12 December 2026',items:[
   'Something not working? Tap “Report a problem” at the bottom of any screen. It sends MSP an email with what happened and your phone details, so problems get fixed faster.']},
  {id:'2026-12-11',date:'11 December 2026',items:[
