@@ -392,7 +392,7 @@ el.onclick=hide;addEventListener('load',()=>setTimeout(hide,Math.max(0,1100-(Dat
   <ul>
    <li>Search the library, then tap a song. Use <b>A−</b> and <b>A+</b> to change the text size.</li>
    <li><b>Add my own song</b> saves a song on this phone only. Put section names in square brackets, like [Verse 1] or [Chorus].</li>
-   <li><b>Set lists:</b> tap <b>Set lists</b>, then <b>New set list</b>. Name it (for example "Sunday 14 December"), tap <b>Add songs</b>, and pick the key for each song in that set. Use the arrows to change the order. For a song that isn’t in the app, or a set that comes together on the spot, type its name in <b>Add songs</b> and tap <b>+ Add “…” as a title only</b>: it keeps its place in the order with no lyrics, and if you add that song later the set uses it automatically. On the day, tap <b>Start the set</b> and use <b>Next</b> and <b>Previous</b> to move through the songs. Tap the <b>☰</b> button between Previous and Next to open the whole set in a side panel on the left, with each song’s key, and jump to any song. On a wide screen it stays open beside the lyrics. <b>Drone in this key</b> uses the set list's key.</li>
+   <li><b>Set lists:</b> tap <b>Set lists</b>, then <b>New set list</b>. Name it (for example "Sunday 14 December"), tap <b>Add songs</b>, and pick the key for each song in that set. Use the arrows to change the order. For a song that isn’t in the app, or a set that comes together on the spot, type its name in <b>Add songs</b> and tap <b>+ Add “…” as a new song</b>: it’s saved in <b>My songs</b> with just its title and keeps its place in the order. Open it and tap <b>Edit</b> whenever you want to add the lyrics. On the day, tap <b>Start the set</b> and use <b>Next</b> and <b>Previous</b> to move through the songs. Tap the <b>☰</b> button between Previous and Next to open the whole set in a side panel on the left, with each song’s key, and jump to any song. On a wide screen it stays open beside the lyrics. <b>Drone in this key</b> uses the set list's key.</li>
    <li><b>Import PDF or photo</b> reads the words from a lyric sheet (a PDF, a scan, or a photo you take) and opens them as a new song for you to check and save. Chords are left out.</li>
    <li><b>Request a song</b> asks for one to be added to the library for everyone. You can type or paste the lyrics, or fill them from a PDF or photo. Only request songs your church is allowed to use.</li>
   </ul>
@@ -1485,6 +1485,7 @@ function lyOpen(s,own,i,o={}){
  $('#lyText').innerHTML=parts.map(p=>{const m=p.match(/^\s*\[([^\]]+)\]\s*\n?([\s\S]*)$/);const lab=m?m[1]:'',body=(m?m[2]:p).trim();
   return (lab?`<h3>${esc(lab)}</h3>`:'')+`<p class="${/chorus|refrain/i.test(lab)?'ch':''}">${esc(body)}</p>`}).join('');
  if(o.ph)$('#lyText').innerHTML='<p class="note phnote">No lyrics for this song in the app. It’s here to keep your place in the set.</p>';
+ else if(own&&!String(s.lyrics||'').trim())$('#lyText').innerHTML='<p class="note phnote">No lyrics yet. Tap Edit to add them.</p>';
  $('#lyText').style.setProperty('--ls',lsz+'px');$('#lyEdit').hidden=$('#lyDel').hidden=$('#lyLib').hidden=!own;$('#lyLibMsg').textContent='';$('#lyDrone').hidden=!key;
  lyShow('song');
 }
@@ -1534,7 +1535,7 @@ function setRenderSongs(){const st=setCur;
  $('#setStart').disabled=!st.items.some(it=>setSong(it))}
 function setPickRender(){const raw=$('#setSearch').value.trim(),q=raw.toLowerCase(),f=s=>!q||(s.title+' '+(s.author||'')).toLowerCase().includes(q);
  const row=(s,src,i)=>`<button class="song" data-src="${src}" data-i="${i}"><b>${esc(s.title)}</b><span>${esc(s.author||'')}${s.key?' · Key of '+esc(s.key):''}</span></button>`;
- $('#setPickList').innerHTML=(raw?`<button class="song phadd" data-src="title"><b>+ Add “${esc(raw)}” as a title only</b><span>Keeps its place in the order, with no lyrics</span></button>`:'')+`<p class="grp">Library</p>`+(lib.map((s,i)=>f(s)?row(s,'lib',i):'').join('')||'<p class="note">No matches.</p>')+`<p class="grp">My songs</p>`+(mine.map((s,i)=>f(s)?row(s,'own',i):'').join('')||'<p class="note">'+(mine.length?'No matches.':'Songs you add will show here.')+'</p>')}
+ $('#setPickList').innerHTML=(raw?`<button class="song phadd" data-src="title"><b>+ Add “${esc(raw)}” as a new song</b><span>Saved in My songs with just the title. Add the lyrics later.</span></button>`:'')+`<p class="grp">Library</p>`+(lib.map((s,i)=>f(s)?row(s,'lib',i):'').join('')||'<p class="note">No matches.</p>')+`<p class="grp">My songs</p>`+(mine.map((s,i)=>f(s)?row(s,'own',i):'').join('')||'<p class="note">'+(mine.length?'No matches.':'Songs you add will show here.')+'</p>')}
 bindSeg('#lyMode','songs',v=>{$('#lySongsPane').hidden=v!=='songs';$('#lySetsPane').hidden=v!=='sets';if(v==='sets')setRenderList()});
 $('#setNew').onclick=()=>{const st={id:'s'+Date.now().toString(36),name:'',items:[]};sets.unshift(st);setSave();setEdit(st.id);$('#setName').focus()};
 $('#setItems').addEventListener('click',e=>{const b=e.target.closest('[data-si]');if(b)setEdit(sets[+b.dataset.si].id)});
@@ -1545,7 +1546,11 @@ $('#setPickDone').onclick=()=>{$('#setPick').hidden=true};
 $('#setSearch').addEventListener('input',setPickRender);
 $('#setSearch').addEventListener('keydown',e=>{if(e.key==='Enter'&&$('#setSearch').value.trim()){e.preventDefault();$('#setPickList [data-src=title]').click()}});
 $('#setPickList').addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(!b)return;
- if(b.dataset.src==='title'){const t=$('#setSearch').value.trim().slice(0,120);if(!t)return;setCur.items.push({src:'title',title:t,key:''});setSave();setRenderSongs();$('#setSearch').value='';setPickRender();$('#setSearch').focus();return}
+ if(b.dataset.src==='title'){const t=$('#setSearch').value.trim().slice(0,120);if(!t)return;
+  // a song not in the app goes into My songs like any other song, with only its title, so the lyrics can be added later
+  const ex=setSong({src:'title',title:t});let it;if(!ex.ph)it=ex.own?{src:'own',title:ex.s.title,key:ex.s.key||''}:{src:'lib',id:ex.s.id,title:ex.s.title,key:ex.s.key||''};
+  else{mine.push({title:t,author:'',key:'',lyrics:'',note:'My song'});store.set('mysongs',mine);lyRender();it={src:'own',title:t,key:''}}
+  setCur.items.push(it);setSave();setRenderSongs();$('#setSearch').value='';setPickRender();$('#setSearch').focus();return}
  const own=b.dataset.src==='own',s=own?mine[+b.dataset.i]:lib[+b.dataset.i];
  setCur.items.push(own?{src:'own',title:s.title,key:s.key||''}:{src:'lib',id:s.id,title:s.title,key:s.key||''});setSave();setRenderSongs();
  b.querySelector('span').textContent='Added ✓ (tap to add again)'});
@@ -1983,8 +1988,8 @@ const helloDone=()=>{store.set('helloSeen',true);$('#hello').hidden=true};$('#he
 const CHANGES=[
  {id:'2026-12-15',date:'15 December 2026',items:[
   'A welcome screen with the MSP Vocalist logo now shows for a moment when you open the app, just like MSP Musician. Tap it to skip.']},
- {id:'2026-12-14',date:'14 December 2026',items:[
-  'Set lists can now hold songs that aren’t in the app. In Add songs, type the name and tap “Add as a title only”. It keeps its place in the order, great for sets put together on the spot.']},
+ {id:'2026-12-14b',date:'14 December 2026',items:[
+  'Set lists can now take songs that aren’t in the app. In Add songs, type the name and tap “Add as a new song”. It’s saved in My songs with just its title and keeps its place in the order, great for sets put together on the spot. Add the lyrics later with Edit.']},
  {id:'2026-12-12',date:'12 December 2026',items:[
   'Something not working? Tap “Report a problem” at the bottom of any screen. It sends MSP an email with what happened and your phone details, so problems get fixed faster.']},
  {id:'2026-12-11',date:'11 December 2026',items:[
