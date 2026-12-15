@@ -179,6 +179,23 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><style>
+/* launch splash, same as MSP Musician's: MSP logo | gold-to-green bar | VOCALIST. Fades after load (min 1.1 s), tap to skip. */
+#splash{position:fixed;inset:0;z-index:100;background:light-dark(#fff,#0e0e0b);display:grid;place-items:center;transition:opacity .45s ease;cursor:pointer}
+#splash.out{opacity:0;pointer-events:none}
+#splash .sp{display:flex;align-items:center;gap:clamp(12px,3vw,22px);animation:spIn .7s cubic-bezier(.2,.8,.2,1) both}
+#splash img{width:clamp(120px,30vw,230px);height:auto;display:block}
+#splash i{display:block;width:3px;align-self:stretch;margin:clamp(8px,2vw,16px) 0;border-radius:2px;background:linear-gradient(#d4a800,#7d8f00 55%,#2e5000);transform-origin:top;animation:spBar .8s .2s cubic-bezier(.2,.8,.2,1) both}
+#splash .w{display:flex;flex-direction:column;gap:clamp(5px,1.2vw,9px)}
+#splash b{font:800 clamp(22px,6vw,40px)/1 Figtree,system-ui,sans-serif;letter-spacing:.28em;margin-right:-.28em;color:light-dark(#3f6f00,#e3b505)}
+#splash span{font:600 clamp(8px,2.1vw,13px)/1.5 Figtree,system-ui,sans-serif;letter-spacing:.18em;color:light-dark(#5d5d52,#a3a394)}
+#splash span br{display:none}@media(max-width:560px){#splash span br{display:inline}}
+@keyframes spIn{from{opacity:0;transform:scale(.94)}}@keyframes spBar{from{transform:scaleY(0)}}
+@media(prefers-reduced-motion:reduce){#splash .sp,#splash i{animation:none}}
+@media print{#splash{display:none}}
+</style><div class="sp"><img src="brand/msp-logo.png" alt=""><i></i><div class="w"><b>VOCALIST</b><span>TRAIN · PITCH · RANGE ·<br> LYRICS · AUDIO TOOLS</span></div></div></div>
+<script>(()=>{const t0=Date.now(),el=document.getElementById('splash');let done=false;const hide=()=>{if(done)return;done=true;el.classList.add('out');setTimeout(()=>el.remove(),500)};
+el.onclick=hide;addEventListener('load',()=>setTimeout(hide,Math.max(0,1100-(Date.now()-t0))));setTimeout(hide,4000)})()</script>
 <header>
  <div class="brand" role="img" aria-label="MSP Vocalist"><img class="mlogo" src="brand/msp-logo.png" alt="" width="54" height="34"><i class="lrule"></i><span class="mword" aria-hidden="true">VOCALIST</span></div>
  <label class="vpick" for="vox"><span>My voice: sets the notes in every exercise</span><select id="vox"><option value="S">Soprano</option><option value="Mz">Mezzo-soprano</option><option value="A">Alto</option><option value="T">Tenor</option><option value="Bar">Baritone</option><option value="B">Bass</option><option value="?">Not sure? (Range test)</option></select></label>
@@ -1964,6 +1981,8 @@ const helloDone=()=>{store.set('helloSeen',true);$('#hello').hidden=true};$('#he
    there are two on one day, e.g. '2026-12-12b'). Write each line for singers, not programmers.
    Everyone who already uses the app sees it once after they update; new users don't (they get the welcome card). */
 const CHANGES=[
+ {id:'2026-12-15',date:'15 December 2026',items:[
+  'A welcome screen with the MSP Vocalist logo now shows for a moment when you open the app, just like MSP Musician. Tap it to skip.']},
  {id:'2026-12-14',date:'14 December 2026',items:[
   'Set lists can now hold songs that aren’t in the app. In Add songs, type the name and tap “Add as a title only”. It keeps its place in the order, great for sets put together on the spot.']},
  {id:'2026-12-12',date:'12 December 2026',items:[
