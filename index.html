@@ -1301,7 +1301,9 @@ function padStart(){
  const a=audio();padStop(true);
  const r=36+FIF[dr.i],out=a.createGain(),vol=a.createGain(),lp=a.createBiquadFilter(),lfo=a.createOscillator(),lg=a.createGain(),t=a.currentTime+.02;
  lp.type='lowpass';lp.frequency.value=cutoff();lp.Q.value=.4;lfo.frequency.value=.08;lg.gain.value=cutoff()*.3;lfo.connect(lg);lg.connect(lp.frequency);
- vol.gain.value=vgain();out.gain.value=0;lp.connect(out);out.connect(vol);vol.connect(master);
+ // Tablet and phone speakers can't play the pad's deep bass, so lift everything above it or the drone sounds far quieter than the key note.
+ const sh=a.createBiquadFilter();sh.type='highshelf';sh.frequency.value=250;sh.gain.value=12;
+ vol.gain.value=vgain();out.gain.value=0;lp.connect(sh);sh.connect(out);out.connect(vol);vol.connect(master);
  const oscs=[lfo];lfo.start(t);
  const notes=[[r,.5],[r+12,.6],[r+19,.45],[r+24,.3],[r+31,.15]];if(!dr.fifth)notes.push([r+(dr.mode==='maj'?16:15),.32]);
  notes.forEach(([m,amp])=>[-7,7].forEach(c=>{const o=a.createOscillator(),g=a.createGain();o.type='sawtooth';o.frequency.value=hz(m);o.detune.value=c+Math.random()*2;g.gain.value=amp*.09;o.connect(g);g.connect(lp);o.start(t);oscs.push(o)}));
@@ -1981,6 +1983,8 @@ const helloDone=()=>{store.set('helloSeen',true);$('#hello').hidden=true};$('#he
    there are two on one day, e.g. '2026-12-12b'). Write each line for singers, not programmers.
    Everyone who already uses the app sees it once after they update; new users don't (they get the welcome card). */
 const CHANGES=[
+ {id:'2026-12-21',date:'21 December 2026',items:[
+  'The drone is now much easier to hear on iPad, tablet and phone speakers. It used to drop well below the key note that plays first.']},
  {id:'2026-12-15',date:'15 December 2026',items:[
   'A welcome screen with the MSP Vocalist logo now shows for a moment when you open the app, just like MSP Musician. Tap it to skip.']},
  {id:'2026-12-14',date:'14 December 2026',items:[
