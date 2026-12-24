@@ -401,7 +401,7 @@ el.onclick=hide;addEventListener('load',()=>setTimeout(hide,Math.max(0,1100-(Dat
   <ul>
    <li>Search the library, then tap a song. Use <b>A−</b> and <b>A+</b> to change the text size.</li>
    <li><b>Add my own song</b> saves a song on this phone only. Put section names in square brackets, like [Verse 1] or [Chorus].</li>
-   <li><b>Set lists:</b> tap <b>Set lists</b>, then <b>New set list</b>. Name it (for example "Sunday 14 December"), tap <b>Add songs</b>, and pick the key for each song in that set. Use the arrows to change the order. If you already have the list, tap <b>Build from a list</b> and paste it, or choose a text file, PDF, photo or screenshot, then check the songs before saving. Clear print and screenshots read best; handwriting often needs fixing. For a song that isn’t in the app, or a set that comes together on the spot, type its name in <b>Add songs</b> and tap <b>+ Add “…” as a new song</b>: it’s saved in <b>My songs</b> with just its title and keeps its place in the order. Open it and tap <b>Edit</b> whenever you want to add the lyrics. On the day, tap <b>Start the set</b> and use <b>Next</b> and <b>Previous</b> to move through the songs. Tap the <b>☰</b> button between Previous and Next to open the whole set in a side panel on the left, with each song’s key, and jump to any song. On a wide screen it stays open beside the lyrics. <b>Drone in this key</b> uses the set list's key.</li>
+   <li><b>Set lists:</b> tap <b>Set lists</b>, then <b>New set list</b>. Name it (for example "Sunday 14 December"), tap <b>Add songs</b>, and pick the key for each song in that set. Use the arrows to change the order. If you already have the list, tap <b>Build from a list</b> and paste it, or choose a text file, PDF, photo or screenshot, then check the songs before saving. Segment titles such as <b>Offering:</b> aren’t added as songs. Clear print and screenshots read best; handwriting often needs fixing. For a song that isn’t in the app, or a set that comes together on the spot, type its name in <b>Add songs</b> and tap <b>+ Add “…” as a new song</b>: it’s saved in <b>My songs</b> with just its title and keeps its place in the order. Open it and tap <b>Edit</b> whenever you want to add the lyrics. On the day, tap <b>Start the set</b> and use <b>Next</b> and <b>Previous</b> to move through the songs. Tap the <b>☰</b> button between Previous and Next to open the whole set in a side panel on the left, with each song’s key, and jump to any song. On a wide screen it stays open beside the lyrics. <b>Drone in this key</b> uses the set list's key.</li>
    <li><b>Import PDF or photo</b> reads the words from a lyric sheet (a PDF, a scan, or a photo you take) and opens them as a new song for you to check and save. Chords are left out.</li>
    <li><b>Request a song</b> asks for one to be added to the library for everyone. You can type or paste the lyrics, or fill them from a PDF or photo. Only request songs your church is allowed to use.</li>
   </ul>
@@ -1700,8 +1700,12 @@ function lsTakeKey(s){for(const re of LS_KEYS){const m=s.match(re);if(m&&(m.inde
  // a key on its own at the end, "Way Maker E". Not a plain "A", and not the "Am" in "I Am"
  const m=s.match(new RegExp('\\s'+LS_K+'\\s*$'));if(m&&!/^A$/.test(m[0].trim())&&!/\bI\s+Am$/i.test(s.trim()))return{key:lsKeyOf(m),rest:s.slice(0,m.index)};
  return null}
-const LS_SEC='(?:call to worship|opening|prelude|praise and worship|praise (?:&|n) worship|praise|worship|offering|offertory|communion|altar call|special(?: item| music)?|ministration|ministry|closing|benediction|prayer|sermon|message|word|welcome|announcements?|intermission|interlude|encore|(?:first|second|third|fast|slow) set|set \\d)';
+const LS_SEC='(?:call to worship|opening|processional|recessional|thanksgiving|tithes (?:and|&) offerings?|scripture(?: reading)?|(?:intercessory|opening|closing) prayer|prelude|praise and worship|praise (?:&|n) worship|praise|worship|offering|offertory|communion|altar call|special(?: items?| music)?|ministration|ministry|closing|benediction|prayer|sermon|message|word|welcome|announcements?|intermission|interlude|encore|(?:first|second|third|fast|slow) set|set \\d)';
 const LS_SECT=new RegExp('^'+LS_SEC+'(?:\\s+(?:songs?|set|hymns?|medley|time))?\\s*:?$','i');
+// music notes and other emojis: one at the start of a line works like a bullet, the rest are dropped
+const LS_EMO='[\\p{Extended_Pictographic}\\u{1F3FB}-\\u{1F3FF}\\u{1F1E6}-\\u{1F1FF}]',LS_EMO1=new RegExp('^\\s*(?:'+LS_EMO+'\\s*)+','u'),LS_EMOS=new RegExp(LS_EMO,'gu');
+// "Hezekiah Walker", "Bethel Music": two or more capitalised words
+const LS_NAME=/^\p{Lu}[\p{L}.'’-]*(?:\s+(?:(?:and|&|of|the)\s+)?\p{Lu}[\p{L}.'’-]*){1,5}$/u;
 const LS_WHO=/^(?:(?:worship|song|praise|band|choir)\s+)?(?:leaders?|led by|team|band|singers?|vocals?|vocalists?|drums?|keys|bass|guitars?|piano|sound|time|venue|theme|scripture|date|bpm|tempo)\s*[:\-–]\s*\S/i;
 const LS_HEAD=/\b(?:set ?-?list|song ?-?list|service|rehearsal|programme|program|line-?up|running order|order of)\b|^(?:sun|mon|tues|wednes|thurs|fri|satur)day\b|^(?:songs?|list|songs? for\b.*)\s*:?$/i;
 const LS_MON='(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.?',LS_DAY='(?:(?:sun|mon|tue|wed|thu|fri|sat)[a-z]*\\.?,?\\s+)?';
@@ -1736,7 +1740,7 @@ function lsLine(raw,songs){const notes=[];let s=raw.trim(),key=null,artist='';co
  const by=s.match(/^(.+?)\s+by\s+(.+)$/i);if(by)tryT(lsTrim(by[1]),[by[2]],1);
  const pr=s.match(/^(.+?)\s*[(\[]([^)\]]+)[)\]]\s*$/);if(pr)tryT(lsTrim(pr[1]),[pr[2]],.99,1);
  if(best){notes.push(...best.rest);return{...done(best.t),chk:!!best.who}}
- if(parts.length>1){notes.push(...parts.slice(1));return done(parts[0])}
+ if(parts.length>1){const x=parts.slice(1);if(x.length===1&&LS_NAME.test(x[0])&&!LS_SECT.test(x[0]))artist=x[0];else notes.push(...x);return done(parts[0])}
  if(by&&/^\p{Lu}/u.test(by[2])&&lsWords(by[1])>1){artist=lsTrim(by[2]);return done(by[1])}
  return done(s)}
 // several songs on one line: "1. A 2. B 3. C", or "A, B, C" where the pieces are songs (without breaking up "Holy, Holy, Holy")
@@ -1755,25 +1759,27 @@ function lsParse(text,songs){
  if(/^\W*(?:#\W+|no\W+)?(?:songs?|title|song title)\s*(?:\t|\s-\s|\||\s{2,})/i.test(L[0]||''))L.shift();// a table's heading row
  L=L.flatMap(l=>lsSplit(l,L.length===1,songs));
  const rows=[];let last=0;
- for(const l of L){let t=l.trim(),mark=false,m;const ind=/^\s{2,}|^\t/.test(l);
+ for(const l0 of L){const emo=LS_EMO1.test(l0),l=l0.replace(LS_EMO1,'').replace(LS_EMOS,'');let t=l.trim(),mark=false,m;const ind=/^\s{2,}|^\t/.test(l);
   if(m=t.match(/^#?\s*\(?(\d{1,2})\s*[.):\]]+(?:\s+|(?=[^\d\s]))(.+)$/)||t.match(/^#?(\d{1,2})\s*[-–—]\s*(?=[^\d\s])(.+)$/)||t.match(/^(\d{1,2})\s*,\s+(.+)$/)){mark=true;last=+m[1];t=m[2]}
   else if(m=t.match(/^[lI|]\s*[.)]\s+(.+)$/)){mark=true;last=1;t=m[1]}
   else if((m=t.match(/^(\d{1,2})\s+(?=["'“‘(]?\p{L})(.+)$/u))&&+m[1]===last+1&&!(rows.length===0&&lsDate(t))){mark=true;last=+m[1];t=m[2]}
   if(m=t.match(/^(?:\[[ xX]?\]|[-–—•*·▪◦●○►▶➤✓✔☐☑+>]+)\s*(.+)$/)){mark=true;t=m[1]}
+  if(emo&&!/:$/.test(t)&&!LS_HEAD.test(t)&&!LS_SECT.test(t)&&!lsDate(t))mark=true;
   rows.push({t,mark,ind})}
- const listy=rows.filter(r=>r.mark).length>1,first=listy?rows.findIndex(r=>r.mark):-1,heads=[],items=[];
+ const listy=rows.filter(r=>r.mark).length>1,first=listy?rows.findIndex(r=>r.mark):-1,heads=[],items=[];let seg='';// seg: the part of the service ("Offering") that the songs below it belong to
  rows.forEach((r,i)=>{const exact=lsBest(r.t,songs)>=.93,lead=!items.length;
   if(!r.mark&&!exact){
+   if(!LS_WHO.test(r.t)&&(LS_SECT.test(r.t)||/:$/.test(r.t)&&(!lead||heads.length&&!LS_HEAD.test(r.t)))){seg=lsTrim(r.t).slice(0,60);items.push({title:seg,key:null,note:'',artist:'',skip:true,head:true});return}
    if(lead&&(i<first&&lsBest(lsLine(r.t,songs).title,songs)<.8||lsDate(r.t)||LS_HEAD.test(r.t)||LS_WHO.test(r.t))){heads.push(r.t);return}
    if(lead&&/:$/.test(r.t)){heads.push(r.t.replace(/\s*:$/,''));return}
    const p=items[items.length-1];
    if(p&&!p.key&&new RegExp('^\\(?(?:key\\s*(?:of|:)?\\s*)?'+LS_K+'\\)?$').test(r.t)){p.key=lsKeyOf(r.t.match(new RegExp(LS_K+'\\)?$')));return}
    if(p&&listy&&r.ind&&lsBest(lsLine(r.t,songs).title,songs)<.8){p.note=[p.note,r.t].filter(Boolean).join(' · ').slice(0,200);return}
-   if(LS_SECT.test(r.t)||LS_WHO.test(r.t)||/:$/.test(r.t)){items.push({title:lsTrim(r.t).slice(0,120),key:null,note:'',artist:'',skip:true});return}}
-  const x=lsLine(r.t,songs);if(x.title&&/\p{L}|\d{2}/u.test(x.title))items.push(x)});
+   if(LS_WHO.test(r.t)){items.push({title:lsTrim(r.t).slice(0,120),key:null,note:'',artist:'',skip:true});return}}
+  const x=lsLine(r.t,songs);if(x.title&&/\p{L}|\d{2}/u.test(x.title))items.push({...x,seg})});
  // "Goodness of God A": only trust a bare A when the rest of the list ends in keys too
  if(items.filter(x=>x.key).length>=Math.max(2,items.length/2))for(const x of items)if(!x.key&&/\S\s+A$/.test(x.title)&&lsBest(x.title,songs)<.97){x.key={pc:9,minor:false};x.title=x.title.replace(/\s+A$/,'')}
- return{heads,items}}
+ return{heads:heads.map(h=>h.replace(/\s+/g,' ').trim()),items}}
 /* reading files */
 async function lsTextFile(f){if(f.size>2e6)throw new Error('“'+f.name+'” is too big to be a song list.');const u=new Uint8Array(await f.arrayBuffer());let t;
  if(u[0]===0xff&&u[1]===0xfe)t=new TextDecoder('utf-16le').decode(u);else if(u[0]===0xfe&&u[1]===0xff)t=new TextDecoder('utf-16be').decode(u);
@@ -1826,14 +1832,14 @@ function lsAuto(r){r.c=lsRank(r.title,lsSongs);r.pick=r.c[0]&&r.c[0].s>=.8?r.c[0
 function lsFind(){lsSongs=lsApp.songs();const p=lsParse($('#lsText').value,lsSongs);if(!p.items.length){lsSay('No songs found in that list. Put one song on each line.',true);lsStep(1);return}
  const room=lsApp.room();lsR=p.items.slice(0,room);for(const r of lsR){r.read=r.title;r.kv=r.key?lsApp.keyVal(r.key):'';lsAuto(r);if(r.skip)r.pick='skip'}
  lsApp.heads(p.heads);lsSay('');$('#lsCut').textContent=p.items.length>room?`Only the first ${room} songs are shown. A set list can hold ${LS_MAX}.`:'';lsStep(2);lsDraw()}
-function lsRowState(r){if(r.pick==='skip')return['skip','Left out'];if(r.pick==='new')return['new','New song, title only'];const c=r.c.find(x=>x.i===r.pick);return c&&c.s>=.93&&!r.chk?['ok','In the app']:['chk','Check this one']}
+function lsRowState(r){if(r.pick==='skip')return['skip',r.head?'Segment title, not a song':'Left out'];if(r.pick==='new')return['new','New song, title only'];const c=r.c.find(x=>x.i===r.pick);return c&&c.s>=.93&&!r.chk?['ok','In the app']:['chk','Check this one']}
 function lsDraw(){$('#lsRows').innerHTML=lsR.map((r,i)=>{const[st,lab]=lsRowState(r),n=lsR.slice(0,i+1).filter(x=>x.pick!=='skip').length;
   return`<li class="lsrow ${st}" data-i="${i}"><span class="lsn">${st==='skip'?'–':n}</span><div class="lsm"><input class="lst" value="${esc(r.title)}" maxlength="120" aria-label="Title on line ${i+1}"><select class="lsp" aria-label="Song for ${esc(r.title)}">`+
    r.c.map(c=>`<option value="${c.i}"${c.i===r.pick?' selected':''}>${esc(lsSongs[c.i].title)}${lsSongs[c.i].sub?' · '+esc(lsSongs[c.i].sub):''}</option>`).join('')+
-   `<option value="new"${r.pick==='new'?' selected':''}>+ New song: ${esc(r.title)}</option><option value="skip"${r.pick==='skip'?' selected':''}>Leave out</option></select><span class="lsb">${lab}</span>${r.note&&lsApp.notes?`<span class="lsnote">Note: ${esc(r.note)}</span>`:''}</div>`+
+   `<option value="new"${r.pick==='new'?' selected':''}>+ New song: ${esc(r.title)}</option><option value="skip"${r.pick==='skip'?' selected':''}>Leave out</option></select><span class="lsb">${lab}</span>${r.pick==='new'&&r.artist?`<span class="lsnote">By ${esc(r.artist)}</span>`:''}${(r.note||r.seg)&&lsApp.notes&&r.pick!=='skip'?`<span class="lsnote">Note: ${esc([r.seg,r.note].filter(Boolean).join(' · '))}</span>`:''}</div>`+
    `<select class="lsk" aria-label="Key for ${esc(r.title)}"><option value="">Key</option>${lsApp.keys.map(([v,t])=>`<option value="${esc(v)}"${String(v)===String(r.kv)?' selected':''}>${esc(t)}</option>`).join('')}</select></li>`}).join('');
  const c={ok:0,chk:0,new:0,skip:0};lsR.forEach(r=>c[lsRowState(r)[0]]++);const n=lsR.length-c.skip;
- $('#lsSum').textContent=`${n} song${n===1?'':'s'}: `+[c.ok&&c.ok+' in the app',c.chk&&c.chk+' to check',c.new&&c.new+' new',c.skip&&c.skip+' left out'].filter(Boolean).join(', ')+'.';$('#lsGo').disabled=!n}
+ $('#lsSum').textContent=`${n} song${n===1?'':'s'}: `+[c.ok&&c.ok+' in the app',c.chk&&c.chk+' to check',c.new&&c.new+' new',lsR.some(r=>r.head&&r.pick==='skip')&&lsR.filter(r=>r.head&&r.pick==='skip').length+' segment titles',lsR.some(r=>!r.head&&r.pick==='skip')&&lsR.filter(r=>!r.head&&r.pick==='skip').length+' left out'].filter(Boolean).join(', ')+'.';$('#lsGo').disabled=!n}
 $('#lsRows').addEventListener('change',e=>{const r=lsR[+e.target.closest('[data-i]').dataset.i],v=e.target.value;
  if(e.target.matches('.lst')){r.title=v.trim()||r.read;r.chk=false;lsAuto(r)}else if(e.target.matches('.lsp'))r.pick=v==='new'||v==='skip'?v:+v;else{r.kv=v;return}lsDraw()});
 $('#lsRows').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.lst')){e.preventDefault();e.target.blur()}});
