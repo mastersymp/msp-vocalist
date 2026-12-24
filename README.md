@@ -11,7 +11,7 @@ Tabs, in order:
 - **Drone** – a sustained pad in all 12 keys, major or minor (opens first).
 - **Pitch** – a live pitch meter: note lines, a dead-on indicator and a trail of the last few seconds.
 - **Range** – a two-minute range test that finds your voice type; the result sets your voice everywhere.
-- **Lyrics** – words-only song library, your own songs, set lists with a key per song (with a side panel of the whole set while performing), lyric import from PDF or photo, and song requests.
+- **Lyrics** – words-only song library, your own songs, set lists with a key per song (with a side panel of the whole set while performing), set lists built from pasted text, a text file, PDF or photo, lyric import from PDF or photo, and song requests.
 - **Train** – two exercises:
   - **Intervals**: name intervals by ear or sing them.
   - **Harmony**: sing a part over a melody and chords, by interval or as choir parts (S, A, T, Bar, B) in five styles.
@@ -42,7 +42,9 @@ Each song is one entry in the list: `id`, `title`, `author`, `key`, `note` and `
 Both apps live on `mastersymp.github.io`, so MSP Vocalist reuses files from [MSP Musician](https://github.com/mastersymp/msp-musician):
 
 - **Vocal Remover:** HTDemucs v4 (ONNX) worker from `/msp-musician/stems/`, sharing the one-time ~190 MB download (cache `msp-stems-engine-v1`). The model weights are for personal, non-commercial use only, so Vocalist shows its own agreement screen before first use and a reminder beside the button. Quality options like Musician: Separation Best/Faster (default Faster on phones, Best on computers) and Save as MP3 320/256/192/128 kbps or WAV (default 192 on phones, 256 on computers), remembered on the device. Output is named `<song file name> - Backing track.mp3`; "Vocal only" is off by default.
-- **Lyric import:** pdf.js and Tesseract from `/msp-musician/lib/` and `/msp-musician/ocr/`.
+- **Lyric import and set list import:** pdf.js and Tesseract from `/msp-musician/lib/` and `/msp-musician/ocr/`.
+
+The set list reader (the "build a set list from text, a file or a photo" block in `index.html`) is the same code in both apps. Change it in both.
 
 If those files in MSP Musician move or change, update Vocalist too.
 
