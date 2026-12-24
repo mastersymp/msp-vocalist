@@ -176,6 +176,15 @@ textarea.inp{line-height:1.5;font-family:inherit}
 .ytbox img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ytbox .btn{position:relative}
 .ytr{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:8px 2px;cursor:pointer;color:inherit;font-size:14px}.ytr img{width:96px;height:54px;object-fit:cover;border-radius:6px;flex:none;background:var(--soft)}.ytr b{display:block;font-size:15px}.ytr span{color:var(--mute)}
 a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
+.lstx{width:100%;min-height:190px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:inherit;padding:10px 12px;font:16px/1.5 Figtree,system-ui,sans-serif;white-space:pre-wrap;resize:vertical}
+label.off{opacity:.5;pointer-events:none}#lsMsg{margin:0;min-height:1.4em;font-size:14px;color:var(--mute)}#lsMsg.bad{color:var(--danger);font-weight:600}
+#lsRows{list-style:none;margin:10px 0;padding:0}.lsrow{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.lsn{font-weight:800;color:var(--mute);text-align:right;padding-top:9px}.lsm{display:grid;gap:5px}.lst,.lsp,.lsk{min-height:40px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:inherit;padding:0 9px;font-size:16px;width:100%}.lst{font-weight:700}.lsp{font-size:15px}.lsk{width:84px}
+.lsb{font-size:13px;font-weight:700;color:var(--mute)}.lsrow.ok .lsb{color:var(--acc)}.lsrow.ok .lsb::before{content:'✓ '}.lsrow.chk .lsp{border-color:var(--gold);border-width:2px}.lsrow.chk .lsb{color:var(--ink)}.lsrow.chk .lsb::before{content:'● ';color:var(--gold)}.lsrow.skip{opacity:.6}.lsnote{font-size:13px;color:var(--mute)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lsrow.ok .lsb{color:#a9d46a}}:root[data-theme=dark] .lsrow.ok .lsb{color:#a9d46a}
+.beta{align-self:center;font:800 11px/1 Figtree,system-ui,sans-serif;letter-spacing:.06em;color:#151510;background:var(--gold);border-radius:5px;padding:4px 6px;flex:none}
+header .brand{position:relative}header .beta{position:absolute;top:0;left:calc(100% - 14px);font-size:9px;padding:3px 4px}
+#splash .beta{align-self:flex-start;font-size:clamp(11px,2.6vw,15px);letter-spacing:.06em;color:#151510;background:#d4a800;padding:.35em .55em}
 </style>
 </head>
 <body>
@@ -193,11 +202,11 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
 @keyframes spIn{from{opacity:0;transform:scale(.94)}}@keyframes spBar{from{transform:scaleY(0)}}
 @media(prefers-reduced-motion:reduce){#splash .sp,#splash i{animation:none}}
 @media print{#splash{display:none}}
-</style><div class="sp"><img src="brand/msp-logo.png" alt=""><i></i><div class="w"><b>VOCALIST</b><span>TRAIN · PITCH · RANGE ·<br> LYRICS · AUDIO TOOLS</span></div></div></div>
+</style><div class="sp"><img src="brand/msp-logo.png" alt=""><i></i><div class="w"><b>VOCALIST</b><span>TRAIN · PITCH · RANGE ·<br> LYRICS · AUDIO TOOLS</span><span class="beta">Beta</span></div></div></div>
 <script>(()=>{const t0=Date.now(),el=document.getElementById('splash');let done=false;const hide=()=>{if(done)return;done=true;el.classList.add('out');setTimeout(()=>el.remove(),500)};
 el.onclick=hide;addEventListener('load',()=>setTimeout(hide,Math.max(0,1100-(Date.now()-t0))));setTimeout(hide,4000)})()</script>
 <header>
- <div class="brand" role="img" aria-label="MSP Vocalist"><img class="mlogo" src="brand/msp-logo.png" alt="" width="54" height="34"><i class="lrule"></i><span class="mword" aria-hidden="true">VOCALIST</span></div>
+ <div class="brand" role="img" aria-label="MSP Vocalist, Beta"><img class="mlogo" src="brand/msp-logo.png" alt="" width="54" height="34"><i class="lrule"></i><span class="mword" aria-hidden="true">VOCALIST</span><span class="beta">Beta</span></div>
  <label class="vpick" for="vox"><span>My voice: sets the notes in every exercise</span><select id="vox"><option value="S">Soprano</option><option value="Mz">Mezzo-soprano</option><option value="A">Alto</option><option value="T">Tenor</option><option value="Bar">Baritone</option><option value="B">Bass</option><option value="?">Not sure? (Range test)</option></select></label>
  <button id="chip" title="Stop the drone">Drone</button>
  <button id="hdrApp" class="hicon" hidden></button>
@@ -392,7 +401,7 @@ el.onclick=hide;addEventListener('load',()=>setTimeout(hide,Math.max(0,1100-(Dat
   <ul>
    <li>Search the library, then tap a song. Use <b>A−</b> and <b>A+</b> to change the text size.</li>
    <li><b>Add my own song</b> saves a song on this phone only. Put section names in square brackets, like [Verse 1] or [Chorus].</li>
-   <li><b>Set lists:</b> tap <b>Set lists</b>, then <b>New set list</b>. Name it (for example "Sunday 14 December"), tap <b>Add songs</b>, and pick the key for each song in that set. Use the arrows to change the order. For a song that isn’t in the app, or a set that comes together on the spot, type its name in <b>Add songs</b> and tap <b>+ Add “…” as a new song</b>: it’s saved in <b>My songs</b> with just its title and keeps its place in the order. Open it and tap <b>Edit</b> whenever you want to add the lyrics. On the day, tap <b>Start the set</b> and use <b>Next</b> and <b>Previous</b> to move through the songs. Tap the <b>☰</b> button between Previous and Next to open the whole set in a side panel on the left, with each song’s key, and jump to any song. On a wide screen it stays open beside the lyrics. <b>Drone in this key</b> uses the set list's key.</li>
+   <li><b>Set lists:</b> tap <b>Set lists</b>, then <b>New set list</b>. Name it (for example "Sunday 14 December"), tap <b>Add songs</b>, and pick the key for each song in that set. Use the arrows to change the order. If you already have the list, tap <b>Build from a list</b> and paste it, or choose a text file, PDF, photo or screenshot, then check the songs before saving. Clear print and screenshots read best; handwriting often needs fixing. For a song that isn’t in the app, or a set that comes together on the spot, type its name in <b>Add songs</b> and tap <b>+ Add “…” as a new song</b>: it’s saved in <b>My songs</b> with just its title and keeps its place in the order. Open it and tap <b>Edit</b> whenever you want to add the lyrics. On the day, tap <b>Start the set</b> and use <b>Next</b> and <b>Previous</b> to move through the songs. Tap the <b>☰</b> button between Previous and Next to open the whole set in a side panel on the left, with each song’s key, and jump to any song. On a wide screen it stays open beside the lyrics. <b>Drone in this key</b> uses the set list's key.</li>
    <li><b>Import PDF or photo</b> reads the words from a lyric sheet (a PDF, a scan, or a photo you take) and opens them as a new song for you to check and save. Chords are left out.</li>
    <li><b>Request a song</b> asks for one to be added to the library for everyone. You can type or paste the lyrics, or fill them from a PDF or photo. Only request songs your church is allowed to use.</li>
   </ul>
@@ -535,7 +544,8 @@ el.onclick=hide;addEventListener('load',()=>setTimeout(hide,Math.max(0,1100-(Dat
   <p class="lede">Words only, big and easy to read on stage. Add your own songs, build set lists, or ask for a song to be added for everyone.</p>
   <div class="seg" id="lyMode" style="margin-bottom:12px"><button data-v="songs">Songs</button><button data-v="sets">Set lists</button></div>
   <div id="lySetsPane" hidden>
-   <div class="row" style="margin:0 0 4px"><button class="btn main" id="setNew">New set list</button></div>
+   <div class="row" style="margin:0 0 4px"><button class="btn main" id="setNew">New set list</button><button class="btn" id="setFrom">Build from a list</button></div>
+   <p class="note" style="margin:6px 0 0">Already have the list? Paste it, or use a text file, PDF, photo or screenshot.</p>
    <div id="setItems"></div>
    <p class="note">Set lists are saved on this device.</p>
   </div>
@@ -549,7 +559,7 @@ el.onclick=hide;addEventListener('load',()=>setTimeout(hide,Math.max(0,1100-(Dat
  <div id="lySet" hidden>
   <button class="btn" id="setBack" style="margin-bottom:10px">← Set lists</button>
   <label class="l" for="setName">Set list name</label><input id="setName" class="inp" placeholder="For example: Sunday 14 December">
-  <div class="row" style="margin:12px 0"><button class="btn main" id="setStart">Start the set</button><button class="btn" id="setAdd">Add songs</button></div>
+  <div class="row" style="margin:12px 0"><button class="btn main" id="setStart">Start the set</button><button class="btn" id="setAdd">Add songs</button><button class="btn" id="setFromAdd">Add from a list or photo</button></div>
   <div id="setSongs"></div>
   <div class="card" id="setPick" hidden>
    <h2 class="h2">Add songs</h2>
@@ -558,6 +568,24 @@ el.onclick=hide;addEventListener('load',()=>setTimeout(hide,Math.max(0,1100-(Dat
    <div class="row" style="margin-top:10px"><button class="btn main" id="setPickDone">Done</button></div>
   </div>
   <div class="row" style="margin-top:18px"><button class="btn" id="setDel">Delete set list</button></div>
+ </div>
+ <div id="lyFrom" class="card" hidden>
+ <h2 class="h2" id="lsT">Build a set list</h2>
+ <div id="lsS1">
+  <p class="note" style="margin:0 0 10px">Paste or type the list, one song on each line. Or choose a text file, a PDF, a photo or a screenshot. Numbers, keys and a date are fine to leave in.</p>
+  <textarea id="lsText" class="lstx" spellcheck="false" aria-label="Your list of songs" placeholder="Sunday 28 December&#10;1. Amazing Grace - G&#10;2. We Exalt Thee - F&#10;3. Way Maker - E"></textarea>
+  <div class="row" style="margin:10px 0"><label class="btn" style="cursor:pointer" tabindex="0">Choose photo or file<input type="file" class="lsfile" accept=".txt,.md,.csv,.tsv,.pdf,text/plain,text/csv,application/pdf,image/*" multiple hidden></label><label class="btn" id="lsCamL" style="cursor:pointer" tabindex="0">Take a photo<input type="file" class="lsfile" accept="image/*" capture="environment" hidden></label></div>
+  <p id="lsMsg" role="status"></p>
+  <div class="row" style="margin-top:10px"><button type="button" class="btn main" id="lsNext">Find the songs</button><button type="button" class="btn" id="lsNo">Cancel</button></div>
+ </div>
+ <div id="lsS2" hidden>
+  <div id="lsMeta"><label class="l" for="lsName">Set list name</label><input id="lsName" class="inp" maxlength="120" placeholder="For example: Sunday 14 December"></div>
+  <p style="margin:12px 0 0"><b id="lsSum"></b></p>
+  <p class="note" style="margin:2px 0 0">Fix any title that was read wrong and it looks again. New songs are saved with just the title, so you can add the rest later.</p>
+  <ol id="lsRows"></ol>
+  <p class="note" id="lsCut" style="margin:0"></p>
+  <div class="row" style="margin-top:10px"><button type="button" class="btn main" id="lsGo">Make set list</button><button type="button" class="btn" id="lsBack">Back to the list</button></div>
+ </div>
  </div>
  <div id="lySong" hidden>
   <button class="btn" id="lyBack" style="margin-bottom:10px">← All songs</button>
@@ -1471,9 +1499,9 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{pm.col
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEYOPTS=['','C','C♯/D♭','D','E♭','E','F','F♯/G♭','G','A♭','A','B♭','B','Am','B♭m','Bm','Cm','C♯m','Dm','D♯m/E♭m','Em','Fm','F♯m','Gm','G♯m'];
 ['#fK','#rK'].forEach(id=>$(id).innerHTML=KEYOPTS.map(k=>`<option value="${esc(k)}">${k||'Not sure'}</option>`).join(''));
-let lib=[],mine=store.get('mysongs',[]),cur=null,lsz=+store.get('lysize',22);
+let lsBusy=0,lib=[],mine=store.get('mysongs',[]),cur=null,lsz=+store.get('lysize',22);
 fetch('songs.json').then(r=>r.json()).then(d=>{lib=Array.isArray(d)?d:[];lyRender()}).catch(()=>{lyRender()});
-function lyShow(which){document.body.classList.toggle('setmode',which==='song'&&!!(cur&&cur.set));if(which!=='song')setSide(false);$('#lySet').hidden=which!=='set';$('#lyList').hidden=which!=='list';$('#lySong').hidden=which!=='song';$('#lyForm').hidden=which!=='form';$('#rqForm').hidden=which!=='req';scrollTo(0,0)}
+function lyShow(which){document.body.classList.toggle('setmode',which==='song'&&!!(cur&&cur.set));if(which!=='song')setSide(false);$('#lySet').hidden=which!=='set';$('#lyFrom').hidden=which!=='from';if(which!=='from')lsBusy++;$('#lyList').hidden=which!=='list';$('#lySong').hidden=which!=='song';$('#lyForm').hidden=which!=='form';$('#rqForm').hidden=which!=='req';scrollTo(0,0)}
 function lyRender(){
  const q=$('#lySearch').value.trim().toLowerCase(),f=s=>!q||(s.title+' '+(s.author||'')+' '+(s.lyrics||'')).toLowerCase().includes(q);
  const item=(s,i,own)=>`<button class="song" data-i="${i}" data-own="${own?1:0}"><b>${esc(s.title)}</b><span>${esc(s.author||'')}${s.key?' · Key of '+esc(s.key):''}</span></button>`;
@@ -1635,6 +1663,201 @@ $('#lyLib').onclick=async()=>{const s=cur&&cur.s;if(!s)return;const id=s.title.t
  const entry=JSON.stringify({id,title:s.title,author:s.author||'',key:s.key||'',note:'',lyrics:s.lyrics||''});
  try{await navigator.clipboard.writeText(entry);$('#lyLibMsg').textContent='Copied as a library entry. Paste it to Claude, or into songs.json, to add it for everyone.'}catch(e){$('#lyLibMsg').textContent='Couldn’t copy here.'}};
 lyRender();
+
+/* ---------- build a set list from text, a file or a photo ----------
+   This block (down to "end of shared list reader") is the same in MSP Musician and MSP Vocalist. Change it in both. */
+const LS_MAX=60;
+// one spelling for comparing titles: no accents, punctuation or case, and the usual hymn-book differences ironed out
+const lsFold=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/['’‘`´]/g,'').replace(/&/g,' and ').replace(/\bsaviour/g,'savior').replace(/\bpsalms\b/g,'psalm').replace(/\boh\b/g,'o').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+function lsLev(a,b){if(a===b)return 0;let p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]}
+const lsWords=s=>s?s.split(' ').length:0;
+// how well a line matches a song title: 0.97+ is the same title, 0.8+ is close enough to pick but worth a look
+// letter counts: a quick lower bound on how different two titles are, so most never need the slow comparison
+const lsBag=t=>{const b=new Uint8Array(32);for(let i=0;i<t.length;i++)b[t.charCodeAt(i)&31]++;return b};
+const lsApart=(a,b)=>{let x=0,y=0;for(let i=0;i<32;i++){const d=a[i]-b[i];if(d>0)x+=d;else y-=d}return Math.max(x,y)};
+const lsNameC=new Map();// titles already folded, so a long list stays quick on a big library
+function lsNames(title){let c=lsNameC.get(title);if(c)return c;const names=[[lsFold(title),1]],m=String(title).match(/^(.*?)\s*\(([^)]+)\)\s*$/);
+ if(m){names.push([lsFold(m[1]),.97]);if(lsWords(lsFold(m[2]))>1)names.push([lsFold(m[2]),.97])}
+ if(lsNameC.size>5000)lsNameC.clear();c=names.filter(x=>x[0]).map(([n,w])=>[n,w,lsBag(n)]);lsNameC.set(title,c);return c}
+function lsScore(line,title,folded,bag){const a=folded??lsFold(line);if(!a)return 0;bag=bag||lsBag(a);
+ let best=0;for(const[n,w,nb]of lsNames(title)){let s;
+  if(a===n)s=1;
+  else{const mx=Math.max(a.length,n.length),r=Math.min(a.length,n.length)/mx,lv=r<.6||lsApart(bag,nb)>mx*.4?0:1-lsLev(a,n)/mx;s=lv>=.8?Math.min(.95,lv):lv*.8;
+   if((' '+n+' ').includes(' '+a+' '))s=Math.max(s,lsWords(a)>2||r>=.5?.8+.1*r:.6);
+   else if((' '+a+' ').includes(' '+n+' '))s=Math.max(s,r>=.65&&lsWords(n)>1?.8+.1*r:.5+.2*r)}
+  best=Math.max(best,s*w)}
+ return best}
+// songs: [{title,full,own}] best first; a song with its words or chart, then the person's own version, wins a tie
+function lsRank(line,songs){const f=lsFold(line),g=lsBag(f);return songs.map((s,i)=>({i,s:lsScore(line,s.title,f,g)})).filter(x=>x.s>=.5).sort((x,y)=>Math.abs(y.s-x.s)>.001?y.s-x.s:(songs[y.i].full-songs[x.i].full)||(songs[y.i].own-songs[x.i].own)).slice(0,5)}
+const LS_K='([A-G])\\s?([#b♯♭]?)\\s*(m(?:in(?:or)?)?(?![a-z])|maj(?:or)?(?![a-z])|minor|major)?(?![\\w#♯♭])';
+const lsKeyOf=m=>{const pc={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1].toUpperCase()]+(/[#♯]/.test(m[2])?1:/[b♭]/i.test(m[2])?-1:0);return{pc:(pc+12)%12,minor:/^m(?!aj)/i.test(m[3]||'')}};
+const LS_MORE='(?:\\s*(?:[-–>→/]|to)\\s*[A-G][#b♯♭]?m?(?![\\w#♯♭]))*';// a key change such as G → A: keep the first key
+const LS_KEYS=[new RegExp('[(\\[]?\\s*(?<![\\p{L}])key\\s*(?:of|is|:|=|-)?\\s*'+LS_K+'\\s*[)\\]]?','iu'),
+ new RegExp('[(\\[]\\s*(?:in\\s+)?'+LS_K+LS_MORE+'\\s*[)\\]]'),
+ new RegExp('(?:\\s*[-–—|:,\\t]\\s*|\\s{2,}|\\s/\\s)(?:in\\s+)?'+LS_K+LS_MORE+'(?=\\s*$|\\s+[-–—|]|\\t|\\s*,|\\s{2,}|\\s*\\()'),
+ new RegExp('\\s+in\\s+'+LS_K+LS_MORE+'\\s*$')];
+function lsTakeKey(s){for(const re of LS_KEYS){const m=s.match(re);if(m&&(m.index>0||m[0].length===s.length))return{key:lsKeyOf(m),rest:(s.slice(0,m.index)+'   '+s.slice(m.index+m[0].length))}}
+ // a key on its own at the end, "Way Maker E". Not a plain "A", and not the "Am" in "I Am"
+ const m=s.match(new RegExp('\\s'+LS_K+'\\s*$'));if(m&&!/^A$/.test(m[0].trim())&&!/\bI\s+Am$/i.test(s.trim()))return{key:lsKeyOf(m),rest:s.slice(0,m.index)};
+ return null}
+const LS_SEC='(?:call to worship|opening|prelude|praise and worship|praise (?:&|n) worship|praise|worship|offering|offertory|communion|altar call|special(?: item| music)?|ministration|ministry|closing|benediction|prayer|sermon|message|word|welcome|announcements?|intermission|interlude|encore|(?:first|second|third|fast|slow) set|set \\d)';
+const LS_SECT=new RegExp('^'+LS_SEC+'(?:\\s+(?:songs?|set|hymns?|medley|time))?\\s*:?$','i');
+const LS_WHO=/^(?:(?:worship|song|praise|band|choir)\s+)?(?:leaders?|led by|team|band|singers?|vocals?|vocalists?|drums?|keys|bass|guitars?|piano|sound|time|venue|theme|scripture|date|bpm|tempo)\s*[:\-–]\s*\S/i;
+const LS_HEAD=/\b(?:set ?-?list|song ?-?list|service|rehearsal|programme|program|line-?up|running order|order of)\b|^(?:sun|mon|tues|wednes|thurs|fri|satur)day\b|^(?:songs?|list|songs? for\b.*)\s*:?$/i;
+const LS_MON='(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.?',LS_DAY='(?:(?:sun|mon|tue|wed|thu|fri|sat)[a-z]*\\.?,?\\s+)?';
+// finds a date in a heading: {iso, rest (the heading without it)}
+function lsDate(s,now=new Date()){let y,mo,d,m;const near=(mo,d)=>{let b=null;for(const Y of[-1,0,1]){const t=new Date(now.getFullYear()+Y,mo-1,d);if(!b||Math.abs(t-now)<Math.abs(b-now))b=t}return b.getFullYear()};
+ const mi=x=>'janfebmaraprmayjunjulaugsepoctnovdec'.indexOf(x.toLowerCase().slice(0,3))/3+1,yr=v=>v?(+v<100?2000+ +v:+v):0;
+ if(m=s.match(/\b(20\d\d)-(\d\d?)-(\d\d?)\b/))[y,mo,d]=[+m[1],+m[2],+m[3]];
+ else if(m=s.match(new RegExp(LS_DAY+'\\b(\\d{1,2})[/.-](\\d{1,2})[/.-](\\d{4}|\\d{2})\\b','i'))){y=yr(m[3]);const a=+m[1],b=+m[2];
+  // 5/12 or 12/5? Use the only one that works, then the one that falls on a Sunday, then day first
+  const sun=(M,D)=>new Date(y,M-1,D).getDay()===0;[d,mo]=b>12?[b,a]:a>12?[a,b]:!sun(b,a)&&sun(a,b)?[b,a]:[a,b]}
+ else if(m=s.match(new RegExp(LS_DAY+'\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+(?:of\\s+)?'+LS_MON+'(?![a-z])(?:,?\\s*(20\\d\\d))?','i')))[d,mo,y]=[+m[1],mi(m[2]),+m[3]||0];
+ else if(m=s.match(new RegExp(LS_DAY+'\\b'+LS_MON+'\\s+(\\d{1,2})(?:st|nd|rd|th)?(?!\\d)(?:,?\\s*(20\\d\\d))?','i')))[mo,d,y]=[mi(m[1]),+m[2],+m[3]||0];
+ else return null;
+ if(mo<1||mo>12||d<1||d>31)return null;y=y||near(mo,d);if(new Date(y,mo-1,d).getDate()!==d)return null;
+ const tidy=t=>t.replace(/^[\s\-–—:,|·()]+|[\s\-–—:,|·()]+$/g,'');
+ return{iso:`${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`,rest:[s.slice(0,m.index),s.slice(m.index+m[0].length)].map(tidy).filter(Boolean).join(' ')}}
+const lsBest=(t,songs)=>{const f=lsFold(t),g=lsBag(f);let b=0;for(const s of songs){const v=lsScore(t,s.title,f,g);if(v>b){b=v;if(b>=1)break}}return b};
+const lsTrim=t=>t.replace(/^[\s\-–—|:,;/]+|[\s\-–—|:,;/]+$/g,'').replace(/\s+/g,' ');
+// one line of the list -> {title,key,note,artist}
+function lsLine(raw,songs){const notes=[];let s=raw.trim(),key=null,artist='';const done=t=>({title:lsTrim(t).slice(0,120),key,artist,note:notes.map(lsTrim).filter(Boolean).join(' · ').slice(0,200)});
+ if(lsBest(s,songs)>=.97)return done(s);
+ let m=s.match(new RegExp('^('+LS_SEC+'(?:\\s+(?:songs?|hymns?))?)\\s*:\\s*(\\S.*)$','i'));if(m){notes.push(m[1]);s=m[2]}
+ s=s.replace(/[(\[]?\s*\bccli\s*(?:song)?\s*(?:#|no\.?|:)?\s*\d+\s*[)\]]?/i,'   ');
+ s=s.replace(/[(\[]?\s*\b(\d{2,3})\s*bpm\b\s*[)\]]?/i,(_,n)=>{notes.push(n+' bpm');return'   '});
+ const k=lsBest(lsTrim(s),songs)>=.97?null:lsTakeKey(s);if(k){key=k.key;s=k.rest}
+ s=s.replace(/[\s\-–—|:,;/]+$/,'').replace(/^[\s\-–—|:,;/]+/,'');
+ if(!s)return done('');
+ const full=lsBest(lsTrim(s),songs);if(full>=.97)return done(s);
+ // "Amazing Grace - John Newton", "Communion - Amazing Grace", "Amazing Grace by John Newton", "Amazing Grace (Marcia)"
+ const parts=s.split(/\s+[-–—|]\s+|\t|\s{3,}/).map(lsTrim).filter(Boolean);let best=null;const tryT=(t,rest,w,who)=>{const v=lsBest(t,songs)*w;if(v>=.8&&v>full&&(!best||v>best.v))best={v,t,rest,who}};
+ if(parts.length>1)parts.forEach((p,i)=>tryT(p,parts.filter((_,j)=>j!==i),1));
+ const by=s.match(/^(.+?)\s+by\s+(.+)$/i);if(by)tryT(lsTrim(by[1]),[by[2]],1);
+ const pr=s.match(/^(.+?)\s*[(\[]([^)\]]+)[)\]]\s*$/);if(pr)tryT(lsTrim(pr[1]),[pr[2]],.99,1);
+ if(best){notes.push(...best.rest);return{...done(best.t),chk:!!best.who}}
+ if(parts.length>1){notes.push(...parts.slice(1));return done(parts[0])}
+ if(by&&/^\p{Lu}/u.test(by[2])&&lsWords(by[1])>1){artist=lsTrim(by[2]);return done(by[1])}
+ return done(s)}
+// several songs on one line: "1. A 2. B 3. C", or "A, B, C" where the pieces are songs (without breaking up "Holy, Holy, Holy")
+function lsSplit(line,only,songs){
+ const nums=[...line.matchAll(/(?:^|\s)(\d{1,2})\s*[.)]\s+(?=\D)/g)];if(nums.length>1&&nums.every((m,i)=>!i||+m[1]===+nums[i-1][1]+1))return nums.map((m,i)=>line.slice(m.index,nums[i+1]?.index)).map(x=>x.trim());
+ if(!/[,;]/.test(line)||lsBest(lsLine(line,songs).title,songs)>=.8)return[line];
+ const p=line.split(/\s*;\s*|\s*,\s+/).filter(Boolean),out=[];let hit=0;
+ for(let i=0;i<p.length;){let n=1,b=0;for(let j=Math.min(4,p.length-i);j>0;j--){const v=lsBest(lsLine(p.slice(i,i+j).join(', '),songs).title,songs);if(v>=.8&&v>b){b=v;n=j}}if(b)hit++;
+  const one=p.slice(i,i+n).join(', ');if(!b&&out.length&&new RegExp('^'+LS_K+'$').test(one))out[out.length-1]+=' - '+one;else out.push(one);i+=n}
+ return hit>1||(only&&out.length>1)?out:[line]}
+// the whole list -> {heads:[...heading lines], items:[{title,key,note,artist,skip}]}
+function lsParse(text,songs){
+ let L=String(text||'').slice(0,60000).replace(/\r\n?/g,'\n').replace(/[\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff\ufe0f\u20e3]/g,'').replace(/[\u00a0\u202f\u2007]/g,' ').split('\n')
+  .map(l=>l.replace(/^\s*\[?\d{1,4}[\/.-]\d{1,2}[\/.-]\d{2,4},?\s+\d{1,2}:\d{2}(?::\d{2})?\s*(?:[ap]\.?\s?m\.?)?\]?\s*(?:-\s*)?[^:]{1,40}:\s*/i,'').replace(/https?:\/\/\S+/g,'').replace(/(^|[\s(])[*_~]+(?=\S)|(\S)[*_~]+(?=$|[\s).,:-])/g,'$1$2').replace(/\s+$/,''))
+  .filter(l=>/[\p{L}\p{N}]/u.test(l)&&!/^\s*(?:sent from my\b.*|<media omitted>|page \d+.*)$/i.test(l)).slice(0,300).map(l=>l.slice(0,400));
+ if(/^\W*(?:#\W+|no\W+)?(?:songs?|title|song title)\s*(?:\t|\s-\s|\||\s{2,})/i.test(L[0]||''))L.shift();// a table's heading row
+ L=L.flatMap(l=>lsSplit(l,L.length===1,songs));
+ const rows=[];let last=0;
+ for(const l of L){let t=l.trim(),mark=false,m;const ind=/^\s{2,}|^\t/.test(l);
+  if(m=t.match(/^#?\s*\(?(\d{1,2})\s*[.):\]]+(?:\s+|(?=[^\d\s]))(.+)$/)||t.match(/^#?(\d{1,2})\s*[-–—]\s*(?=[^\d\s])(.+)$/)||t.match(/^(\d{1,2})\s*,\s+(.+)$/)){mark=true;last=+m[1];t=m[2]}
+  else if(m=t.match(/^[lI|]\s*[.)]\s+(.+)$/)){mark=true;last=1;t=m[1]}
+  else if((m=t.match(/^(\d{1,2})\s+(?=["'“‘(]?\p{L})(.+)$/u))&&+m[1]===last+1&&!(rows.length===0&&lsDate(t))){mark=true;last=+m[1];t=m[2]}
+  if(m=t.match(/^(?:\[[ xX]?\]|[-–—•*·▪◦●○►▶➤✓✔☐☑+>]+)\s*(.+)$/)){mark=true;t=m[1]}
+  rows.push({t,mark,ind})}
+ const listy=rows.filter(r=>r.mark).length>1,first=listy?rows.findIndex(r=>r.mark):-1,heads=[],items=[];
+ rows.forEach((r,i)=>{const exact=lsBest(r.t,songs)>=.93,lead=!items.length;
+  if(!r.mark&&!exact){
+   if(lead&&(i<first&&lsBest(lsLine(r.t,songs).title,songs)<.8||lsDate(r.t)||LS_HEAD.test(r.t)||LS_WHO.test(r.t))){heads.push(r.t);return}
+   if(lead&&/:$/.test(r.t)){heads.push(r.t.replace(/\s*:$/,''));return}
+   const p=items[items.length-1];
+   if(p&&!p.key&&new RegExp('^\\(?(?:key\\s*(?:of|:)?\\s*)?'+LS_K+'\\)?$').test(r.t)){p.key=lsKeyOf(r.t.match(new RegExp(LS_K+'\\)?$')));return}
+   if(p&&listy&&r.ind&&lsBest(lsLine(r.t,songs).title,songs)<.8){p.note=[p.note,r.t].filter(Boolean).join(' · ').slice(0,200);return}
+   if(LS_SECT.test(r.t)||LS_WHO.test(r.t)||/:$/.test(r.t)){items.push({title:lsTrim(r.t).slice(0,120),key:null,note:'',artist:'',skip:true});return}}
+  const x=lsLine(r.t,songs);if(x.title&&/\p{L}|\d{2}/u.test(x.title))items.push(x)});
+ // "Goodness of God A": only trust a bare A when the rest of the list ends in keys too
+ if(items.filter(x=>x.key).length>=Math.max(2,items.length/2))for(const x of items)if(!x.key&&/\S\s+A$/.test(x.title)&&lsBest(x.title,songs)<.97){x.key={pc:9,minor:false};x.title=x.title.replace(/\s+A$/,'')}
+ return{heads,items}}
+/* reading files */
+async function lsTextFile(f){if(f.size>2e6)throw new Error('“'+f.name+'” is too big to be a song list.');const u=new Uint8Array(await f.arrayBuffer());let t;
+ if(u[0]===0xff&&u[1]===0xfe)t=new TextDecoder('utf-16le').decode(u);else if(u[0]===0xfe&&u[1]===0xff)t=new TextDecoder('utf-16be').decode(u);
+ else{if(u.subarray(0,4000).includes(0))throw new Error('Can’t read “'+f.name+'”. Use a text file, a PDF or a picture, or copy the list and paste it.');
+  try{t=new TextDecoder('utf-8',{fatal:true}).decode(u)}catch(e){t=new TextDecoder('windows-1252').decode(u)}}
+ if(/^\s*\{\\rtf/.test(t))throw new Error('Can’t read “'+f.name+'”. Copy the list from it and paste it instead.');
+ if(/\.csv$/i.test(f.name))t=t.split(/\r?\n/).map(l=>[...l.matchAll(/(?:^|,)(?:"((?:[^"]|"")*)"|([^,]*))/g)].map(m=>(m[1]!=null?m[1].replace(/""/g,'"'):m[2]).trim()).filter(Boolean).join('\t')).join('\n');
+ return t}
+// pieces of text with positions (y down the page) -> lines, keeping wide gaps so a key column stays apart from the title
+function lsLines(items){items=items.filter(i=>i.s.trim()).sort((a,b)=>a.y-b.y);const rows=[];
+ for(const it of items){const L=rows.find(r=>r.every(o=>Math.abs(o.y-it.y)<Math.min(o.h,it.h)*.55&&(it.x>=o.x+o.w-2||it.x+it.w<=o.x+2)));if(L)L.push(it);else rows.push([it])}
+ return rows.map(r=>{r.sort((a,b)=>a.x-b.x);let t='',end=0;for(const i of r){const g=i.x-end;t+=(t?g>i.h*1.5?'   ':g>i.h*.12?' ':'':'')+i.s;end=i.x+i.w}return t})}
+// photo -> an evenly lit grey picture for the scan reader (shadows taken out, dark-mode screenshots turned to dark on light)
+async function lsPhoto(f){const im=new Image(),u=URL.createObjectURL(f);try{im.src=u;await im.decode()}catch(e){throw new Error('Can’t open “'+f.name+'”. Try a JPEG or PNG picture, or a screenshot of it.')}finally{setTimeout(()=>URL.revokeObjectURL(u),1000)}
+ const big=Math.max(im.naturalWidth,im.naturalHeight),k=Math.min(2400/big,im.naturalWidth<1000?2:1),W=Math.round(im.naturalWidth*k),H=Math.round(im.naturalHeight*k);
+ const mk=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,w);c.height=Math.max(1,h);return c};
+ const cv=mk(W,H),x=cv.getContext('2d',{willReadFrequently:true});x.fillStyle='#fff';x.fillRect(0,0,W,H);x.imageSmoothingQuality='high';x.drawImage(im,0,0,W,H);im.src='';
+ const id=x.getImageData(0,0,W,H),p=id.data,g=new Uint8Array(W*H);let sum=0;for(let i=0;i<g.length;i++)sum+=g[i]=(p[i*4]*77+p[i*4+1]*150+p[i*4+2]*29)>>8;
+ if(sum/g.length<110)for(let i=0;i<g.length;i++)g[i]=255-g[i];
+ // paper brightness: the bright end of each block, smoothed between blocks
+ const B=Math.max(24,Math.round(Math.max(W,H)/32)),bw=Math.ceil(W/B),bh=Math.ceil(H/B),bg=new Float32Array(bw*bh);
+ for(let by=0;by<bh;by++)for(let bx=0;bx<bw;bx++){const hs=new Uint32Array(256);let n=0;for(let y=by*B;y<Math.min(H,by*B+B);y+=2)for(let X=bx*B;X<Math.min(W,bx*B+B);X+=2){hs[g[y*W+X]]++;n++}let c=0,v=255;for(;v>0;v--){c+=hs[v];if(c>=n*.15)break}bg[by*bw+bx]=Math.max(40,v)}
+ for(let y=0;y<H;y++){const fy=Math.min(bh-1,Math.max(0,y/B-.5)),y0=fy|0,y1=Math.min(bh-1,y0+1),ty=fy-y0;for(let X=0;X<W;X++){const fx=Math.min(bw-1,Math.max(0,X/B-.5)),x0=fx|0,x1=Math.min(bw-1,x0+1),tx=fx-x0;
+  const b=(bg[y0*bw+x0]*(1-tx)+bg[y0*bw+x1]*tx)*(1-ty)+(bg[y1*bw+x0]*(1-tx)+bg[y1*bw+x1]*tx)*ty,i=y*W+X,v=Math.min(255,g[i]/b*262);p[i*4]=p[i*4+1]=p[i*4+2]=v}}
+ x.putImageData(id,0,0);return cv}
+const lsOcr=data=>lsLines((data.lines||[]).map(l=>{const ws=(l.words||[]).filter(w=>w.text.trim()&&(w.confidence??100)>=20),h=l.bbox.y1-l.bbox.y0;let t='',end=0;for(const w of ws){t+=(t?w.bbox.x0-end>h*1.5?'   ':' ':'')+w.text;end=w.bbox.x1}
+  const cf=ws.reduce((a,w)=>a+(w.confidence??100),0)/(ws.length||1);return{s:cf>=35?t:'',x:l.bbox.x0,y:(l.bbox.y0+l.bbox.y1)/2,w:l.bbox.x1-l.bbox.x0,h}}))
+ .map(t=>t.replace(/^(\d{1,2})\s?\.\s?0(?=\s+[A-Z])/,'$1. O').replace(/^0(?=\s+[A-Z])/,'O').replace(/([-–—]\s*)([€680])(?=\s*$)/,(_,d,c)=>d+{'€':'E',6:'G',8:'B',0:'D'}[c]).replace(/^[e¢«©°»o]\s+(?=[A-Z0-9])/,'• ').replace(/\s+[|_~=]+$/,'')).filter(t=>/\p{L}{2}|^[A-G][#b♭]?m?$/u.test(t));
+async function lsRead(f,say,app){let w=null,doc=null;if(f.size>6e7)throw new Error('“'+f.name+'” is too big. Try a smaller picture or a screenshot of it.');const ocr=async cv=>{if(!w){try{w=await app.worker()}catch(e){throw new Error('Couldn’t start the picture reader. Check your connection and try again, or paste the list as text.')}try{await w.setParameters({tessedit_pageseg_mode:'6'})}catch(e){}/* one block of text: keeps a column of single-letter keys */}const d=(await w.recognize(cv)).data;cv.width=cv.height=0;return lsOcr(d)};
+ try{let out=[];
+  if(/^image\//.test(f.type)||/\.(jpe?g|png|webp|heic|heif|gif|bmp)$/i.test(f.name)){say('Reading the picture… this takes a few seconds.');out=await ocr(await lsPhoto(f))}
+  else if(/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name)){say('Opening the PDF…');try{doc=await app.pdf(await f.arrayBuffer())}catch(e){throw new Error(/password/i.test(e&&e.name)?'“'+f.name+'” is locked with a password. Take a screenshot of it instead.':'Can’t open “'+f.name+'”. The PDF may be damaged.')}const n=Math.min(doc.numPages,10);
+   for(let p=1;p<=n;p++){const pg=await doc.getPage(p),vp=pg.getViewport({scale:1}),tc=await pg.getTextContent();out.push(...lsLines(tc.items.filter(i=>i.str&&i.str.trim()).map(i=>{const h=Math.abs(i.transform[3])||10;return{s:i.str,x:i.transform[4],y:vp.height-i.transform[5]-h/2,w:i.width,h}})))}
+   if(out.join('').replace(/\s/g,'').length<10){out=[];for(let p=1;p<=n;p++){say(`Reading page ${p} of ${n}…`);const pg=await doc.getPage(p),b=pg.getViewport({scale:1}),vp=pg.getViewport({scale:Math.min(2.2,3000/Math.max(b.width,b.height))}),cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;out.push(...await ocr(cv))}}}
+  else return await lsTextFile(f);
+  if(!out.length)throw new Error('Couldn’t find any words in “'+f.name+'”. Try a closer, straighter photo in good light, or type the list.');
+  return out.join('\n')}
+ finally{if(w)try{await w.terminate()}catch(e){}if(doc)try{await doc.destroy()}catch(e){}}}
+/* the two steps on screen: 1 the list as text, 2 check each song */
+let lsR=[],lsSongs=[];
+const lsSay=(t,bad)=>{const e=$('#lsMsg');e.textContent=t||'';e.classList.toggle('bad',!!bad)};
+function lsStep(n){$('#lsS1').hidden=n!==1;$('#lsS2').hidden=n!==2}
+function lsOpenList(){lsBusy++;lsR=[];$('#lsText').value='';lsSay('');lsWait(false);lsStep(1);$('#lsCamL').hidden=!matchMedia('(pointer:coarse)').matches}
+function lsWait(on){$('#lsNext').disabled=on;$$('.lsfile').forEach(i=>{i.disabled=on;i.parentElement.classList.toggle('off',on)})}
+async function lsFiles(files){files=[...files];if(!files.length||$('#lsNext').disabled)return;const me=++lsBusy,had=$('#lsText').value.trim();lsWait(true);let bad='';
+ for(const f of files){try{const t=await lsRead(f,m=>{if(me===lsBusy)lsSay(m)},lsApp);if(me!==lsBusy)return;const e=$('#lsText');e.value=(e.value.trim()?e.value.trimEnd()+'\n':'')+t.trim()}
+  catch(e){if(me!==lsBusy)return;bad=e&&e.message||'Couldn’t read “'+f.name+'”.'}}
+ lsWait(false);lsSay(bad,true);if(!bad&&!had)lsFind()}
+function lsAuto(r){r.c=lsRank(r.title,lsSongs);r.pick=r.c[0]&&r.c[0].s>=.8?r.c[0].i:'new'}
+function lsFind(){lsSongs=lsApp.songs();const p=lsParse($('#lsText').value,lsSongs);if(!p.items.length){lsSay('No songs found in that list. Put one song on each line.',true);lsStep(1);return}
+ const room=lsApp.room();lsR=p.items.slice(0,room);for(const r of lsR){r.read=r.title;r.kv=r.key?lsApp.keyVal(r.key):'';lsAuto(r);if(r.skip)r.pick='skip'}
+ lsApp.heads(p.heads);lsSay('');$('#lsCut').textContent=p.items.length>room?`Only the first ${room} songs are shown. A set list can hold ${LS_MAX}.`:'';lsStep(2);lsDraw()}
+function lsRowState(r){if(r.pick==='skip')return['skip','Left out'];if(r.pick==='new')return['new','New song, title only'];const c=r.c.find(x=>x.i===r.pick);return c&&c.s>=.93&&!r.chk?['ok','In the app']:['chk','Check this one']}
+function lsDraw(){$('#lsRows').innerHTML=lsR.map((r,i)=>{const[st,lab]=lsRowState(r),n=lsR.slice(0,i+1).filter(x=>x.pick!=='skip').length;
+  return`<li class="lsrow ${st}" data-i="${i}"><span class="lsn">${st==='skip'?'–':n}</span><div class="lsm"><input class="lst" value="${esc(r.title)}" maxlength="120" aria-label="Title on line ${i+1}"><select class="lsp" aria-label="Song for ${esc(r.title)}">`+
+   r.c.map(c=>`<option value="${c.i}"${c.i===r.pick?' selected':''}>${esc(lsSongs[c.i].title)}${lsSongs[c.i].sub?' · '+esc(lsSongs[c.i].sub):''}</option>`).join('')+
+   `<option value="new"${r.pick==='new'?' selected':''}>+ New song: ${esc(r.title)}</option><option value="skip"${r.pick==='skip'?' selected':''}>Leave out</option></select><span class="lsb">${lab}</span>${r.note&&lsApp.notes?`<span class="lsnote">Note: ${esc(r.note)}</span>`:''}</div>`+
+   `<select class="lsk" aria-label="Key for ${esc(r.title)}"><option value="">Key</option>${lsApp.keys.map(([v,t])=>`<option value="${esc(v)}"${String(v)===String(r.kv)?' selected':''}>${esc(t)}</option>`).join('')}</select></li>`}).join('');
+ const c={ok:0,chk:0,new:0,skip:0};lsR.forEach(r=>c[lsRowState(r)[0]]++);const n=lsR.length-c.skip;
+ $('#lsSum').textContent=`${n} song${n===1?'':'s'}: `+[c.ok&&c.ok+' in the app',c.chk&&c.chk+' to check',c.new&&c.new+' new',c.skip&&c.skip+' left out'].filter(Boolean).join(', ')+'.';$('#lsGo').disabled=!n}
+$('#lsRows').addEventListener('change',e=>{const r=lsR[+e.target.closest('[data-i]').dataset.i],v=e.target.value;
+ if(e.target.matches('.lst')){r.title=v.trim()||r.read;r.chk=false;lsAuto(r)}else if(e.target.matches('.lsp'))r.pick=v==='new'||v==='skip'?v:+v;else{r.kv=v;return}lsDraw()});
+$('#lsRows').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.lst')){e.preventDefault();e.target.blur()}});
+$$('.lsfile').forEach(i=>i.addEventListener('change',e=>{const f=[...e.target.files];e.target.value='';lsFiles(f)}));
+$('#lsText').addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])].filter(x=>/^image\//.test(x.type));if(f.length&&!e.clipboardData.getData('text/plain')){e.preventDefault();lsFiles(f)}});
+$('#lsNext').onclick=lsFind;$('#lsBack').onclick=()=>lsStep(1);
+$('#lsGo').onclick=async()=>{const b=$('#lsGo');b.disabled=true;try{await lsApp.make(lsR.filter(r=>r.pick!=='skip').map(r=>({...r,song:r.pick==='new'?null:lsSongs[r.pick]})))}finally{b.disabled=false}};
+/* ---------- end of shared list reader ---------- */
+const LS_MIN={9:'Am',10:'B♭m',11:'Bm',0:'Cm',1:'C♯m',2:'Dm',3:'D♯m/E♭m',4:'Em',5:'Fm',6:'F♯m',7:'Gm',8:'G♯m'};
+const lsApp={notes:false,add:false,keys:KEYOPTS.slice(1).map(k=>[k,k]),keyVal:k=>k.minor?LS_MIN[k.pc]:KEYOPTS[1+k.pc],pdf:lxPdfDoc,worker:lxWorker,room:()=>LS_MAX,
+ songs:()=>[...mine.map(s=>({s,own:1})),...lib.map(s=>({s,own:0}))].map(x=>({...x,title:x.s.title,sub:[x.s.author,x.own?'My songs':''].filter(Boolean).join(' · '),full:String(x.s.lyrics||'').trim()?1:0})),
+ heads(h){$('#lsName').value=(h.find(x=>!LS_WHO.test(x)&&!/^(?:set ?-?list|song ?-?list|songs?|list)\s*:?$/i.test(x))||'').slice(0,120)},
+ make(rows){const items=[];let made=0;
+  for(const r of rows){let s=r.song&&r.song.s,own=r.song?!!r.song.own:true;
+   // not in the app: save it in My songs with only its title (and key), once even if the list repeats it
+   if(!s)s=mine.find(x=>lsFold(x.title)===lsFold(r.title));
+   if(!s){const by=r.artist||(/^\p{Lu}[^\d]*$/u.test(r.note)&&!LS_SECT.test(r.note)?r.note:'');s={title:r.title,author:by,key:r.kv,lyrics:'',note:'My song'};mine.push(s);made++}
+   items.push(own?{src:'own',title:s.title,key:r.kv||s.key||''}:{src:'lib',id:s.id,title:s.title,key:r.kv||s.key||''})}
+  if(made){store.set('mysongs',mine);lyRender()}
+  if(lsApp.add)setCur.items.push(...items);else{setCur={id:'s'+Date.now().toString(36),name:$('#lsName').value.trim(),items};sets.unshift(setCur)}
+  setSave();setEdit(setCur.id);const n=items.length;hToast(`${n} song${n===1?'':'s'} added`+(made?`. ${made} new one${made===1?'':'s'} saved in My songs with just the title.`:'.'),5000)}};
+function lsStart(add){lsApp.add=add;$('#lsT').textContent=add?'Add songs from a list':'Build a set list';$('#lsGo').textContent=add?'Add to set list':'Make set list';$('#lsMeta').hidden=add;lsOpenList();lyShow('from')}
+$('#setFrom').onclick=()=>lsStart(false);$('#setFromAdd').onclick=()=>lsStart(true);$('#lsNo').onclick=()=>{if(lsApp.add)setEdit(setCur.id);else lyShow('list')};
+$$('#lsS1 label[tabindex]').forEach(l=>l.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();l.querySelector('input').click()}}));
 
 /* ---------- vocal remover ---------- */
 const vr={file:null,dur:0};
@@ -1988,6 +2211,9 @@ const helloDone=()=>{store.set('helloSeen',true);$('#hello').hidden=true};$('#he
    there are two on one day, e.g. '2026-12-12b'). Write each line for singers, not programmers.
    Everyone who already uses the app sees it once after they update; new users don't (they get the welcome card). */
 const CHANGES=[
+ {id:'2026-12-24',date:'24 December 2026',items:[
+  'Build a set list from a list you already have. In Lyrics, Set lists, tap “Build from a list” and paste it, or choose a text file, PDF, photo or screenshot. Check the songs and keys, then tap Make set list. Songs that aren’t in the app are saved in My songs with just the title.',
+  'MSP Vocalist now has a Beta label while we keep improving it.']},
  {id:'2026-12-21',date:'21 December 2026',items:[
   'The drone is now much easier to hear on iPad, tablet and phone speakers. It used to drop well below the key note that plays first.']},
  {id:'2026-12-15',date:'15 December 2026',items:[
