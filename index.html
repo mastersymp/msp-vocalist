@@ -326,6 +326,7 @@ el.onclick=hide;addEventListener('load',()=>setTimeout(hide,Math.max(0,1100-(Dat
    <li><b>No sound on iPhone?</b> Flip off silent mode (the switch on the side) and turn the volume up.</li>
    <li><b>Use headphones</b> when you can. You'll hear the notes more clearly, and the people around you will thank you.</li>
    <li><b>Install it</b> so it opens like an app and works without internet. See <a href="#g-install" class="gjump">Install for offline use</a> below.</li>
+   <li>The <b>Beta</b> label by the logo means MSP is still improving the app. If something looks wrong, tap <b>Report a problem</b> at the bottom of any screen.</li>
   </ul>
  </div>
  <div class="card" id="g-install">
@@ -399,11 +400,31 @@ el.onclick=hide;addEventListener('load',()=>setTimeout(hide,Math.max(0,1100-(Dat
   <h2>Lyrics</h2>
   <p>Song words in big, clear text for rehearsal or on stage.</p>
   <ul>
-   <li>Search the library, then tap a song. Use <b>A−</b> and <b>A+</b> to change the text size.</li>
+   <li>Search by title or by words in the song, then tap a song. Use <b>A−</b> and <b>A+</b> to change the text size.</li>
    <li><b>Add my own song</b> saves a song on this phone only. Put section names in square brackets, like [Verse 1] or [Chorus].</li>
-   <li><b>Set lists:</b> tap <b>Set lists</b>, then <b>New set list</b>. Name it (for example "Sunday 14 December"), tap <b>Add songs</b>, and pick the key for each song in that set. Use the arrows to change the order. If you already have the list, tap <b>Build from a list</b> and paste it, or choose a text file, PDF, photo or screenshot, then check the songs before saving. Segment titles such as <b>Offering:</b> aren’t added as songs. Clear print and screenshots read best; handwriting often needs fixing. For a song that isn’t in the app, or a set that comes together on the spot, type its name in <b>Add songs</b> and tap <b>+ Add “…” as a new song</b>: it’s saved in <b>My songs</b> with just its title and keeps its place in the order. Open it and tap <b>Edit</b> whenever you want to add the lyrics. On the day, tap <b>Start the set</b> and use <b>Next</b> and <b>Previous</b> to move through the songs. Tap the <b>☰</b> button between Previous and Next to open the whole set in a side panel on the left, with each song’s key, and jump to any song. On a wide screen it stays open beside the lyrics. <b>Drone in this key</b> uses the set list's key.</li>
    <li><b>Import PDF or photo</b> reads the words from a lyric sheet (a PDF, a scan, or a photo you take) and opens them as a new song for you to check and save. Chords are left out.</li>
    <li><b>Request a song</b> asks for one to be added to the library for everyone. You can type or paste the lyrics, or fill them from a PDF or photo. Only request songs your church is allowed to use.</li>
+  </ul>
+  <h3>Set lists</h3>
+  <ul>
+   <li>Tap <b>Set lists</b>, then <b>New set list</b>. Name it (for example "Sunday 14 December") and tap <b>Add songs</b>. Pick the key for each song in that set, and use the arrows to change the order. Set lists are saved on this device.</li>
+   <li><b>Song not in the app?</b> Type its name in <b>Add songs</b> and tap <b>+ Add “…” as a new song</b>. It’s saved in <b>My songs</b> with just its title and keeps its place in the order. Open it and tap <b>Edit</b> whenever you want to add the lyrics.</li>
+   <li><b>On the day:</b> tap <b>Start the set</b>, or tap a song in the set to start from there. Use <b>Next</b> and <b>Previous</b> to move through the songs.</li>
+   <li><b>See the whole set:</b> tap the <b>☰</b> button between Previous and Next to open the set in a side panel on the left, with each song’s key, and jump to any song. On a wide screen it stays open beside the lyrics.</li>
+   <li><b>Drone in this key</b> uses the set list’s key. The drone stops when you move to another song.</li>
+  </ul>
+  <h3>Build a set list from a list you have</h3>
+  <ol>
+   <li>In <b>Set lists</b>, tap <b>Build from a list</b>. Paste or type the list with one song on each line and tap <b>Find the songs</b>, or tap <b>Choose photo or file</b> for a text or CSV file, a PDF, a photo or a screenshot. On a phone you can also <b>Take a photo</b>.</li>
+   <li>Check each song. <b>In the app</b> means it found the song. <b>Check this one</b> means it’s a close match, so make sure it’s the right song. <b>New song, title only</b> means it will be saved in My songs with just its title.</li>
+   <li>Fix anything that’s wrong: correct a title and the app looks again, pick a different song from the menu, set the key, or choose <b>Leave out</b>.</li>
+   <li>Check the set list’s name, then tap <b>Make set list</b>.</li>
+  </ol>
+  <ul>
+   <li><b>Segment titles</b> such as <b>Offering:</b> are shown while you check and then left out. If a song was taken for a segment title, choose it, or <b>+ New song</b>, from the menu on that line.</li>
+   <li><b>Add from a list or photo</b>, inside a set list, adds songs to one you’ve already started.</li>
+   <li>Clear print and screenshots read best; handwriting often needs fixing. The list is read on your phone and isn’t uploaded.</li>
+   <li>Reading a PDF or picture needs internet the first time, and once more after the app updates. Each list can have up to 60 songs, and the app reads the first 10 pages of a PDF.</li>
   </ul>
   <a class="btn go" href="#lyrics">Open Lyrics</a>
  </div>
@@ -437,8 +458,8 @@ el.onclick=hide;addEventListener('load',()=>setTimeout(hide,Math.max(0,1100-(Dat
   <p>Practise with real songs. Pick <b>Song</b>, <b>Record</b> or <b>YouTube</b> at the top of the tab. Song files stay on your device; nothing is uploaded.</p>
   <h3>Song: change the key or speed</h3>
   <ul>
-   <li>Tap <b>Choose a song file</b> and pick an MP3, WAV or AAC file from your phone.</li>
-   <li><b>Key:</b> tap <b>+ ½</b> or <b>− ½</b> to move the song up or down a half step at a time to fit your voice. The speed stays the same. Tap <b>Back to original key</b> to undo.</li>
+   <li>Tap <b>Choose a song file</b> and pick an MP3, WAV, AAC or M4A file from your phone.</li>
+   <li><b>Key:</b> tap <b>+ ½</b> or <b>− ½</b> to move the song up or down a half step at a time to fit your voice, up to 6 either way. The speed stays the same. Tap <b>Back to original key</b> to undo.</li>
    <li><b>Speed:</b> slide it down to learn a fast run or a tricky phrase. The key stays the same.</li>
    <li><b>Loop a section:</b> play to the start of the part, tap <b>Set start</b>, then <b>Set end</b> where it finishes. It repeats until you tap Loop off.</li>
    <li>Small key changes (1 to 3 half steps) sound most natural. Set the key back to Original when you're done to save battery.</li>
@@ -480,7 +501,7 @@ el.onclick=hide;addEventListener('load',()=>setTimeout(hide,Math.max(0,1100-(Dat
  </div>
  <div class="card" id="g-feedback">
   <h2>Feedback and support</h2>
-  <p>Found a problem, or have an idea to make MSP Vocalist better? Send it straight to MSP.</p>
+  <p>Found a problem, or have an idea to make MSP Vocalist better? Send it straight to MSP. <b>Report a problem</b> is also at the bottom of every screen; it adds your phone details and app version, and you can leave your email if you’d like a reply.</p>
   <div class="row"><button class="btn main" type="button" id="rpGuide">Report a problem</button></div>
   <p class="note">Or use the form below for ideas and anything else.</p>
   <span class="l">What kind of feedback?</span><div class="seg" id="fbType"><button data-v="Bug">Something's wrong</button><button data-v="Idea">An idea</button><button data-v="Other">Something else</button></div>

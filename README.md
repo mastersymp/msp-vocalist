@@ -11,17 +11,22 @@ Tabs, in order:
 - **Drone** – a sustained pad in all 12 keys, major or minor (opens first).
 - **Pitch** – a live pitch meter: note lines, a dead-on indicator and a trail of the last few seconds.
 - **Range** – a two-minute range test that finds your voice type; the result sets your voice everywhere.
-- **Lyrics** – words-only song library, your own songs, set lists with a key per song (with a side panel of the whole set while performing), set lists built from pasted text, a text file, PDF or photo, lyric import from PDF or photo, and song requests.
+- **Lyrics** – words-only song library, your own songs, set lists with a key per song (with a side panel of the whole set while performing), set lists built from pasted text, a text file, PDF or photo, title-only songs for anything not in the app, lyric import from PDF or photo, and song requests.
 - **Train** – two exercises:
   - **Intervals**: name intervals by ear or sing them.
   - **Harmony**: sing a part over a melody and chords, by interval or as choir parts (S, A, T, Bar, B) in five styles.
 
 Pitch, Range and Train can listen through the microphone (pitch detection runs on the device; nothing is recorded or sent). "Can't use my microphone" switches back to self-rating.
 
-- **Vocal Remover** – makes a backing track (and optionally the vocal on its own) with an AI model that runs on the device.
-- **Guide** – a friendly how-to for every tab, install steps, feedback form and donation links.
+- **Audio Tools** – practise with real songs:
+  - **Song**: change the key or speed of a song file, loop a section, or remove the vocal to make a backing track (and optionally keep the vocal on its own) with an AI model that runs on the device.
+  - **Record**: sing harmony parts over a melody or backing track, one track per part, and save the mix as WAV.
+  - **YouTube**: search or paste a link, then slow the video down and loop a section.
+- **Guide** – the full manual: a how-to for every tab, what's new, install steps, feedback form and donation links. When a feature changes, update the Guide in `index.html` in the same pull request.
 
-The **voice picker** at the top (Soprano to Bass, or "Not sure? (Range test)") sets the notes in every exercise. The **refresh arrows** get the newest version in one tap.
+The **voice picker** at the top (Soprano to Bass, or "Not sure? (Range test)") sets the notes in every exercise. The **refresh arrows** get the newest version in one tap. **Report a problem** is at the bottom of every screen. The app carries a **Beta** label next to the logo and on the launch screen.
+
+After an update, a **What's new** note pops up once. To announce a change, add an entry at the top of `CHANGES` in `index.html`.
 
 ## Files
 
@@ -30,6 +35,8 @@ The **voice picker** at the top (Soprano to Bass, or "Not sure? (Range test)") s
 | `index.html` | The whole app (HTML, CSS and JavaScript in one file). |
 | `songs.json` | The built-in lyrics library. Only add songs you have the right to share (public domain, or with permission). |
 | `sw.js` | Offline cache. Bump `VERSION` when you add files that should work offline. |
+| `audio-worklet.js` | Key change and recording for Audio Tools. |
+| `report-script.gs` | Google script that emails problem reports to MSP (setup below). |
 | `manifest.webmanifest`, `icons/` | Install details, app icons and the share preview image (`icons/share.png`). |
 | `brand/` | MSP Vocalist logo files. |
 
@@ -41,7 +48,7 @@ Each song is one entry in the list: `id`, `title`, `author`, `key`, `note` and `
 
 Both apps live on `mastersymp.github.io`, so MSP Vocalist reuses files from [MSP Musician](https://github.com/mastersymp/msp-musician):
 
-- **Vocal Remover:** HTDemucs v4 (ONNX) worker from `/msp-musician/stems/`, sharing the one-time ~190 MB download (cache `msp-stems-engine-v1`). The model weights are for personal, non-commercial use only, so Vocalist shows its own agreement screen before first use and a reminder beside the button. Quality options like Musician: Separation Best/Faster (default Faster on phones, Best on computers) and Save as MP3 320/256/192/128 kbps or WAV (default 192 on phones, 256 on computers), remembered on the device. Output is named `<song file name> - Backing track.mp3`; "Vocal only" is off by default.
+- **Vocal remover (Audio Tools → Song):** HTDemucs v4 (ONNX) worker from `/msp-musician/stems/`, sharing the one-time ~190 MB download (cache `msp-stems-engine-v1`). The model weights are for personal, non-commercial use only, so Vocalist shows its own agreement screen before first use and a reminder beside the button. Quality options like Musician: Separation Best/Faster (default Faster on phones, Best on computers) and Save as MP3 320/256/192/128 kbps or WAV (default 192 on phones, 256 on computers), remembered on the device. Output is named `<song file name> - Backing track.mp3`; "Vocal only" is off by default.
 - **Lyric import and set list import:** pdf.js and Tesseract from `/msp-musician/lib/` and `/msp-musician/ocr/`.
 
 The set list reader (the "build a set list from text, a file or a photo" block in `index.html`) is the same code in both apps. Change it in both.
@@ -58,7 +65,7 @@ Served with GitHub Pages from the `main` branch (root folder). No build step.
 
 ## Report a problem: Google script setup
 
-Reports can go straight to MSP's inbox through a small Google Apps Script (`report-script.gs`). Until it's set up, the app falls back to opening the singer's email app.
+Reports can go straight to MSP's inbox through a small Google Apps Script (`report-script.gs`). The script's web address is `RP_URL` in `index.html`. If that's empty, the app opens the singer's email app instead. To set up a new script:
 
 1. Go to <https://script.google.com>, signed in to your Google account, and click **New project**.
 2. Delete what's in the editor, paste in everything from `report-script.gs`, and type your email address between the quotes on the `SEND_TO` line. Click the save icon.
