@@ -336,6 +336,8 @@ el.onclick=hide;addEventListener('load',()=>setTimeout(hide,Math.max(0,1100-(Dat
  <div id="nuLearn">
   <span class="l">Notes: tap to hear</span><div class="nupad" id="nuNotes"></div>
   <span class="l">Chords: tap to hear</span><div class="nupad" id="nuChords"></div>
+  <span class="l">Advanced: notes outside the key</span><div class="nupad" id="nuNotesX"></div>
+  <span class="l">Advanced: chords outside the key</span><div class="nupad" id="nuChordsX"></div>
  </div>
  <div class="card">
   <div id="nuOpts">
@@ -495,7 +497,7 @@ el.onclick=hide;addEventListener('load',()=>setTimeout(hide,Math.max(0,1100-(Dat
   <h2>Train: Numbers</h2>
   <p>In the number system (often called the Nashville number system), each note of a key is numbered 1 to 7, and each chord takes the number of the note it’s built on. In C, 1 is C, 4 is F and 5 is G. In G, 1 is G, 4 is C and 5 is D. The numbers stay the same when the key changes, so a leader can call “4, 5, 1” in any key.</p>
   <ul>
-   <li><b>Learn:</b> pick a key and tap a number to hear its note or chord. Each note also shows its sol-fa name (Do, Re, Mi).</li>
+   <li><b>Learn:</b> pick a key and tap a number to hear its note or chord. Each note in the key also shows its sol-fa name (Do, Re, Mi). The Advanced groups have the notes and chords from outside the key that the Advanced level uses, like ♭7 and 4m.</li>
    <li><b>Name it:</b> you hear the chords 1 4 5 1 to set the key, then a reference note, which is always 1. The next note is the one to name.</li>
    <li><b>Sing it:</b> you hear the key and the reference note 1, then sing the number shown and hold it. With the microphone on, the app tells you which number you’re singing if you miss. With it off, you hear the answer and rate yourself.</li>
    <li><b>Chords:</b> you hear 1 4 5 1 to set the key, then a pause, then a chord. Pick its number.</li>
@@ -1394,9 +1396,9 @@ voiceSegs();hReset();
 /* ---------- number system ---------- */
 // Notes: label -> [scale step 1-8, half steps above 1]. Chords: label -> [scale step of the root, half steps above 1, minor?].
 const NUN={1:[1,0],2:[2,2],'♭3':[3,3],3:[3,4],4:[4,5],'♯4':[4,6],5:[5,7],'♭6':[6,8],6:[6,9],'♭7':[7,10],7:[7,11],8:[8,12]};
-const NUC={1:[1,0,0],2:[2,2,0],'2m':[2,2,1],'3m':[3,4,1],4:[4,5,0],'4m':[4,5,1],5:[5,7,0],'6m':[6,9,1],'♭7':[7,10,0]};
+const NUC={1:[1,0,0],2:[2,2,0],'2m':[2,2,1],'3m':[3,4,1],3:[3,4,0],4:[4,5,0],'4m':[4,5,1],5:[5,7,0],'♭6':[6,8,0],'6m':[6,9,1],'♭7':[7,10,0]};
 const NULV=[['1','3','5','8'],['1','2','3','4','5','8'],['1','2','3','4','5','6','7','8'],['1','2','♭3','3','4','♯4','5','♭6','6','♭7','7','8']];
-const NUCL=[['1','4','5'],['1','4','5','6m'],['1','2m','3m','4','5','6m'],['1','2m','2','3m','4','4m','5','6m','♭7']];
+const NUCL=[['1','4','5'],['1','4','5','6m'],['1','2m','3m','4','5','6m'],['1','2m','2','3m','3','4','4m','5','♭6','6m','♭7']];
 const SOLFA=['Do','Re','Mi','Fa','Sol','La','Ti','Do'];
 const nu={mode:pick(store.get('numode','learn'),['learn','name','sing','chord'],'learn'),lvl:pick(+store.get('nulvl',0),[0,1,2,3],0),len:pick(+store.get('nulen',1),[1,4],1),
  key:String(store.get('nukey','0')),pc:0,left:0,q:null,phase:'idle',at:0,ok:false,heard:false,hold:null,t0:0,right:0,streak:0,best:+store.get('nubest',0),last:''};
@@ -1457,8 +1459,9 @@ function nuRender(){
  $('#nuRight').textContent=nu.right;$('#nuStreak').textContent=nu.streak;$('#nuBest').textContent=nu.best;
  $('#nuScore').hidden=$('#nuOpts').hidden=L;$('#nuLearn').hidden=!L;$('#nuMicRow').hidden=M!=='sing';
  if(L){st='In '+key;pr=`1 is ${KEYS[nu.pc]}. Tap a number below to hear it`;ctl=B('scale','Play 1 to 8','main')+B('cad','Play chords 1 4 5 1');
-  $('#nuNotes').innerHTML=NULV[2].map((n,i)=>`<button class="ans" data-n="${n}"><b>${n}</b><span>${nuNote(nu.pc,n)} · ${SOLFA[i]}</span></button>`).join('');
-  $('#nuChords').innerHTML=NUCL[2].map(n=>`<button class="ans" data-c="${n}"><b>${n}</b><span>${nuChord(nu.pc,n)}</span></button>`).join('')}
+  const nb=n=>`<button class="ans" data-n="${n}"><b>${n}</b><span>${nuNote(nu.pc,n)}${NULV[2].includes(n)?' · '+SOLFA[n-1]:''}</span></button>`,cb=n=>`<button class="ans" data-c="${n}"><b>${n}</b><span>${nuChord(nu.pc,n)}</span></button>`,put=(id,l,f)=>{$(id).innerHTML=l.map(f).join('')};
+  // Learn shows everything the levels ask: the key's own notes and chords, then whatever Advanced adds.
+  put('#nuNotes',NULV[2],nb);put('#nuChords',NUCL[2],cb);put('#nuNotesX',NULV[3].filter(n=>!NULV[2].includes(n)),nb);put('#nuChordsX',NUCL[3].filter(n=>!NUCL[2].includes(n)),cb)}
  else if(!q){st='Ready when you are';ctl=B('next','Start','main');
   pr=M==='name'?`Hear the key, then name the ${many?'four notes':'note'} by number`:M==='sing'?`Hear the key and 1, then sing the ${many?'numbers':'number'} shown`:`Hear the key, then name the ${many?'four chords':'chord'} by number`}
  else if(P==='ask'){st='In '+key;
@@ -2398,6 +2401,9 @@ const helloDone=()=>{store.set('helloSeen',true);$('#hello').hidden=true};$('#he
    there are two on one day, e.g. '2026-12-12b'). Write each line for singers, not programmers.
    Everyone who already uses the app sees it once after they update; new users don't (they get the welcome card). */
 const CHANGES=[
+ {id:'2026-12-30c',date:'30 December 2026',items:[
+  'Learn, in the Numbers tab, now has every note and chord the Advanced level asks for: ♭3, ♯4, ♭6 and ♭7, and the chords 2, 3, 4m, ♭6 and ♭7. Tap them to hear them before you test yourself.',
+  'The Advanced level in Chords now includes the 3 major and ♭6 chords.']},
  {id:'2026-12-30b',date:'30 December 2026',items:[
   'Numbers in Train is slower and clearer. The chords change at half the speed, and the screen tells you what’s playing: the key, the reference note 1, then the note or chord to answer.']},
  {id:'2026-12-30',date:'30 December 2026',items:[
