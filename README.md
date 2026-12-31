@@ -12,9 +12,10 @@ Tabs, in order:
 - **Pitch** – a live pitch meter: note lines, a dead-on indicator and a trail of the last few seconds.
 - **Range** – a two-minute range test that finds your voice type; the result sets your voice everywhere.
 - **Lyrics** – words-only song library, your own songs, set lists with a key per song (with a side panel of the whole set while performing), set lists built from pasted text, a text file, PDF or photo, title-only songs for anything not in the app, lyric import from PDF or photo, and song requests.
-- **Train** – two exercises:
+- **Train** – three exercises:
   - **Intervals**: name intervals by ear or sing them.
   - **Harmony**: sing a part over a melody and chords, by interval or as choir parts (S, A, T, Bar, B) in five styles.
+  - **Numbers**: the number system (1 to 7 in any key): tap to hear notes and chords, name them by ear, or sing them.
 
 Pitch, Range and Train can listen through the microphone (pitch detection runs on the device; nothing is recorded or sent). "Can't use my microphone" switches back to self-rating.
 
