@@ -182,9 +182,6 @@ label.off{opacity:.5;pointer-events:none}#lsMsg{margin:0;min-height:1.4em;font-s
 .lsn{font-weight:800;color:var(--mute);text-align:right;padding-top:9px}.lsm{display:grid;gap:5px}.lst,.lsp,.lsk{min-height:40px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:inherit;padding:0 9px;font-size:16px;width:100%}.lst{font-weight:700}.lsp{font-size:15px}.lsk{width:84px}
 .lsb{font-size:13px;font-weight:700;color:var(--mute)}.lsrow.ok .lsb{color:var(--acc)}.lsrow.ok .lsb::before{content:'✓ '}.lsrow.chk .lsp{border-color:var(--gold);border-width:2px}.lsrow.chk .lsb{color:var(--ink)}.lsrow.chk .lsb::before{content:'● ';color:var(--gold)}.lsrow.skip{opacity:.6}.lsnote{font-size:13px;color:var(--mute)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lsrow.ok .lsb{color:#a9d46a}}:root[data-theme=dark] .lsrow.ok .lsb{color:#a9d46a}
-.beta{align-self:center;font:800 11px/1 Figtree,system-ui,sans-serif;letter-spacing:.06em;color:#151510;background:var(--gold);border-radius:5px;padding:4px 6px;flex:none}
-header .brand{position:relative}header .beta{position:absolute;top:0;left:calc(100% - 14px);font-size:9px;padding:3px 4px}
-#splash .beta{align-self:flex-start;font-size:clamp(11px,2.6vw,15px);letter-spacing:.06em;color:#151510;background:#d4a800;padding:.35em .55em}
 .nupad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.nupad.off .ans{opacity:.45}.nupad.off .ans.ok,.nupad.off .ans.no{opacity:1}
 .nupad .ans{padding:8px 4px}.nupad .ans b{display:block;font:800 22px/1.15 Figtree,system-ui,sans-serif}.nupad .ans span{font-size:13px;color:var(--mute)}
 .nunow{margin-top:12px;border-radius:10px;padding:10px 12px;font-weight:700;background:var(--soft);border-left:5px solid var(--line)}.nunow[data-k=ref]{border-color:var(--gold)}.nunow[data-k=q]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--card))}
@@ -207,11 +204,11 @@ header .brand{position:relative}header .beta{position:absolute;top:0;left:calc(1
 @keyframes spIn{from{opacity:0;transform:scale(.94)}}@keyframes spBar{from{transform:scaleY(0)}}
 @media(prefers-reduced-motion:reduce){#splash .sp,#splash i{animation:none}}
 @media print{#splash{display:none}}
-</style><div class="sp"><img src="brand/msp-logo.png" alt=""><i></i><div class="w"><b>VOCALIST</b><span>TRAIN · PITCH · RANGE ·<br> LYRICS · AUDIO TOOLS</span><span class="beta">Beta</span></div></div></div>
+</style><div class="sp"><img src="brand/msp-logo.png" alt=""><i></i><div class="w"><b>VOCALIST</b><span>TRAIN · PITCH · RANGE ·<br> LYRICS · AUDIO TOOLS</span></div></div></div>
 <script>(()=>{const t0=Date.now(),el=document.getElementById('splash');let done=false;const hide=()=>{if(done)return;done=true;el.classList.add('out');setTimeout(()=>el.remove(),500)};
 el.onclick=hide;addEventListener('load',()=>setTimeout(hide,Math.max(0,1100-(Date.now()-t0))));setTimeout(hide,4000)})()</script>
 <header>
- <div class="brand" role="img" aria-label="MSP Vocalist, Beta"><img class="mlogo" src="brand/msp-logo.png" alt="" width="54" height="34"><i class="lrule"></i><span class="mword" aria-hidden="true">VOCALIST</span><span class="beta">Beta</span></div>
+ <div class="brand" role="img" aria-label="MSP Vocalist"><img class="mlogo" src="brand/msp-logo.png" alt="" width="54" height="34"><i class="lrule"></i><span class="mword" aria-hidden="true">VOCALIST</span></div>
  <label class="vpick" for="vox"><span>My voice: sets the notes in every exercise</span><select id="vox"><option value="S">Soprano</option><option value="Mz">Mezzo-soprano</option><option value="A">Alto</option><option value="T">Tenor</option><option value="Bar">Baritone</option><option value="B">Bass</option><option value="?">Not sure? (Range test)</option></select></label>
  <button id="chip" title="Stop the drone">Drone</button>
  <button id="hdrApp" class="hicon" hidden></button>
@@ -366,7 +363,7 @@ el.onclick=hide;addEventListener('load',()=>setTimeout(hide,Math.max(0,1100-(Dat
    <li><b>No sound on iPhone?</b> Flip off silent mode (the switch on the side) and turn the volume up.</li>
    <li><b>Use headphones</b> when you can. You'll hear the notes more clearly, and the people around you will thank you.</li>
    <li><b>Install it</b> so it opens like an app and works without internet. See <a href="#g-install" class="gjump">Install for offline use</a> below.</li>
-   <li>The <b>Beta</b> label by the logo means MSP is still improving the app. If something looks wrong, tap <b>Report a problem</b> at the bottom of any screen.</li>
+   <li>If something looks wrong, tap <b>Report a problem</b> at the bottom of any screen.</li>
   </ul>
  </div>
  <div class="card" id="g-install">
@@ -923,7 +920,7 @@ function ooh(m,t,d,v=.2,pan=0,ah=false){
 /* ---------- microphone ---------- */
 // Pitch detection runs on the device (YIN). Nothing is recorded or uploaded.
 const micOK=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);
-const MIC={use:micOK&&store.get('mic','on')!=='off',checked:!!store.get('micok',false),stream:null,src:null,an:null,buf:null,from:0,cb:null,timer:0,noise:+store.get('micnoise',.004),hist:[]};
+const MIC={use:micOK&&store.get('mic','on')!=='off',checked:!!store.get('micok',false),stream:null,src:null,an:null,buf:null,from:0,cb:null,timer:0,gen:0,opening:null,noise:+store.get('micnoise',.004),hist:[]};
 const micUse=()=>MIC.use&&micOK;
 const mf=f=>69+12*Math.log2(f/440);
 function micSegs(){$$('.micSeg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.v==='on')===micUse()))))}
@@ -931,14 +928,21 @@ function micSet(on){MIC.use=on&&micOK;store.set('mic',MIC.use?'on':'off');micSeg
 document.addEventListener('click',e=>{const b=e.target.closest('.micSeg button');if(!b)return;
  if(b.dataset.v==='on'&&!micOK){hToast('This browser can’t use the microphone.');micSegs();return}
  micSet(b.dataset.v==='on')});
-async function micStart(aec=false){
- if(MIC.stream&&MIC.aec===aec)return true;if(MIC.stream)micStop();MIC.aec=aec;const a=audio();
+// Resolves true (listening), false (blocked) or null (the singer left or stopped while it was opening, so it's let go again).
+function micStart(aec=false){
+ if(MIC.opening&&MIC.aec===aec)return MIC.opening;if(MIC.stream&&MIC.aec===aec)return Promise.resolve(true);
+ micStop();MIC.aec=aec;const p=micOpen(aec,MIC.gen).finally(()=>{if(MIC.opening===p)MIC.opening=null});return MIC.opening=p;
+}
+function micCancel(){MIC.gen++;MIC.opening=null}
+async function micOpen(aec,gen){
+ const a=audio();let st;
  try{if(navigator.audioSession)navigator.audioSession.type='play-and-record'}catch(e){}
- try{MIC.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:aec,noiseSuppression:false,autoGainControl:false}})}catch(e){MIC.stream=null;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(_){}return false}
- MIC.src=a.createMediaStreamSource(MIC.stream);MIC.an=a.createAnalyser();MIC.an.fftSize=4096;MIC.src.connect(MIC.an);MIC.buf=new Float32Array(MIC.an.fftSize);
+ try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:aec,noiseSuppression:false,autoGainControl:false}})}catch(e){if(gen!==MIC.gen)return null;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(_){}return false}
+ if(gen!==MIC.gen){st.getTracks().forEach(t=>t.stop());return null}
+ MIC.stream=st;MIC.src=a.createMediaStreamSource(st);MIC.an=a.createAnalyser();MIC.an.fftSize=4096;MIC.src.connect(MIC.an);MIC.buf=new Float32Array(MIC.an.fftSize);
  if(a.state!=='running')a.resume();return true;
 }
-function micStop(){clearInterval(MIC.timer);MIC.timer=0;MIC.cb=null;if(MIC.stream){MIC.stream.getTracks().forEach(t=>t.stop());MIC.stream=null}try{MIC.src&&MIC.src.disconnect()}catch(e){}MIC.src=MIC.an=null;
+function micStop(){micCancel();clearInterval(MIC.timer);MIC.timer=0;MIC.cb=null;if(MIC.stream){MIC.stream.getTracks().forEach(t=>t.stop());MIC.stream=null}try{MIC.src&&MIC.src.disconnect()}catch(e){}MIC.src=MIC.an=null;
  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}}
 // YIN pitch detection. Works on a 2x-downsampled 4096-sample window (about 85 ms) so low bass notes get several periods;
 // falls back to the deepest dip when the voice is noisy, and corrects notes read an octave too high.
@@ -980,11 +984,13 @@ function micFail(){micSet(false);hToast('The microphone is blocked, so it’s sw
 // make sure the mic is on; runs the one-time check the first time. Resolves true if listening is possible.
 let micDone=null;
 // aec: echo cancelling on (only Harmony, where the melody plays while you sing). Off elsewhere: it filters out low bass notes.
+// True while this tab is on screen: check it after waiting for the microphone, before playing or listening.
+const onTab=v=>$(`section[data-view=${v}]`).classList.contains('on');
 async function micEnsure(force,aec=false){
  if(!micUse())return false;if(MIC.stream&&MIC.aec===aec&&!force)return true;
- if(MIC.checked&&!force){const ok=await micStart(aec);if(!ok)micFail();return ok}
+ if(MIC.checked&&!force){const ok=await micStart(aec);if(ok===false)micFail();return ok}
  const ok=await new Promise(res=>{micDone=res;micDlg('intro')});
- if(ok&&MIC.aec!==aec&&!(await micStart(aec))){micFail();return false}return ok;
+ if(ok&&MIC.aec!==aec){const k=await micStart(aec);if(k===false)micFail();return k}return ok;
 }
 let mcs=null;
 function micDlg(step){
@@ -997,7 +1003,7 @@ async function micChkRun(){
  if(mcs&&mcs.phase==='done'){micDlgClose(true);return}
  if(mcs&&mcs.phase==='sing'){MIC.checked=true;store.set('micok',true);micDlgClose(true);return}
  go.hidden=true;msg.textContent='Starting the microphone…';
- if(!await micStart()){go.hidden=false;go.textContent='Try again';msg.textContent='The microphone is blocked or not available. Allow the microphone for this site in your browser settings and tap Try again, or tap Can’t use my microphone.';return}
+ const on=await micStart();if(on===null)return;if(!on){go.hidden=false;go.textContent='Try again';msg.textContent='The microphone is blocked or not available. Allow the microphone for this site in your browser settings and tap Try again, or tap Can’t use my microphone.';return}
  $('#micP').hidden=true;msg.textContent='Stay quiet for a moment while we check the room…';tu.hidden=true;
  mcs={phase:'quiet',rms:[],hold:holder(1),t0:ac.currentTime};MIC.from=0;micListen(micChkFrame);
 }
@@ -1107,7 +1113,7 @@ $('#ivAns').addEventListener('click',e=>{
 });
 $('#ivCtl').addEventListener('click',async e=>{
  const a=e.target.closest('button')?.dataset.a;if(!a)return;
- if(a==='next'){if(iv.mode==='sing'&&micUse())await micEnsure();ivNew()}else if(a==='replay')ivPlay();
+ if(a==='next'){if(iv.mode==='sing'&&micUse()){await micEnsure();if(!onTab('intervals'))return}ivNew()}else if(a==='replay')ivPlay();
  else if(a==='show'){ivScore(false);iv.phase='done';ivRender();ivPlay()}else if(a==='together')ivPlay(true);
  else if(a==='reveal'){iv.phase='reveal';ivRender();ivPlay()}
  else if(a==='yes'||a==='no'){ivScore(a==='yes');ivNew()}
@@ -1373,7 +1379,7 @@ function hRender(){
 }
 function hReset(){play=null;if(hsc){hsc=null;if(MIC.cb===hFrame)MIC.cb=null}hTrLast=[];$('#hRes').hidden=true;hs.step=0;hs.revealed=false;hRender()}
 $('#hMel').onclick=()=>{hPlay('mel');if(hs.step<1)hs.step=1;hRender()};
-$('#hSing').onclick=async()=>{if(micUse()&&!await micEnsure(false,true)){}hTrLast=[];hPlay('sing');if(hs.step<2)hs.step=2;hRender();hScoreStart()};
+$('#hSing').onclick=async()=>{if(micUse()){await micEnsure(false,true);if(!onTab('harmony'))return}hTrLast=[];hPlay('sing');if(hs.step<2)hs.step=2;hRender();hScoreStart()};
 $('#hChk').onclick=()=>{hs.revealed=true;hs.step=3;hRender();hPlay('both')};
 $('#hPart').onclick=()=>hPlay('part');
 $('#hAll').onclick=()=>{hs.revealed=true;hs.step=3;hRender();hPlay('all')};
@@ -1488,7 +1494,7 @@ $('#nuAns').addEventListener('click',e=>{
 $('#nuLearn').addEventListener('click',e=>{const b=e.target.closest('.ans');if(!b)return;const t=audio().currentTime+.03;hush();nuCue();if(b.dataset.c)nuStrike(b.dataset.c,t,2);else piano(nuT()+NUN[b.dataset.n][1],t,1.8)});
 $('#nuCtl').addEventListener('click',async e=>{
  const a=e.target.closest('button')?.dataset.a;if(!a)return;
- if(a==='next'){if(nu.mode==='sing'&&micUse()){await micEnsure();if(!$('section[data-view=numbers]').classList.contains('on')){micStop();return}}nuNew()}
+ if(a==='next'){if(nu.mode==='sing'&&micUse()){await micEnsure();if(!onTab('numbers'))return}nuNew()}
  else if(a==='scale'){const t=audio().currentTime+.06;hush();nuCue();NULV[2].forEach((n,i)=>piano(nuT()+NUN[n][1],t+i*.5,1))}
  else if(a==='cad')nuPlay('k');else if(a==='replay')nuAsk();else if(a==='only')nuPlay('q');else if(a==='one')nuPlay('h');else if(a==='answer')nuShow();
  else if(a==='show'){nuScore(false);nuRender();nuShow()}
@@ -1508,7 +1514,10 @@ let pad=null,wl=null;
 const kn=i=>(dr.mode==='maj'?MAJN:MINN)[i]+(dr.mode==='min'?'m':'');
 const cutoff=()=>300*2**(dr.tone/100*3.3);
 const vgain=()=>(dr.vol/100)**2*.9;
-async function wake(on){try{if(on&&!wl&&navigator.wakeLock){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}else if(!on&&wl){await wl.release();wl=null}}catch(e){}}
+let wlWant=false,wlBusy=false;
+async function wake(on){wlWant=on;if(!on){const l=wl;wl=null;if(l)l.release().catch(()=>{});return}
+ if(wl||wlBusy||!navigator.wakeLock)return;wlBusy=true;
+ try{const l=await navigator.wakeLock.request('screen');if(wlWant){wl=l;l.addEventListener('release',()=>{if(wl===l)wl=null})}else l.release().catch(()=>{})}catch(e){}wlBusy=false}
 function padStart(){
  const a=audio();padStop(true);
  const r=36+FIF[dr.i],out=a.createGain(),vol=a.createGain(),lp=a.createBiquadFilter(),lfo=a.createOscillator(),lg=a.createGain(),t=a.currentTime+.02;
@@ -1553,7 +1562,7 @@ dt.oninput=()=>{dr.tone=+dt.value;store.set('dtone',dr.tone);if(pad){pad.lp.freq
 df.onchange=()=>{dr.fifth=df.checked;store.set('dfifth',dr.fifth);if(pad)padStart()};
 dref.onchange=()=>{dr.ref=dref.checked;store.set('dref',dr.ref)};
 dUI();
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ac&&ac.state!=='running')ac.resume();if(!document.hidden&&pad){wl=null;wake(true)}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ac&&ac.state!=='running')ac.resume();if(!document.hidden&&(pad||pm.on))wake(true)});
 
 /* ---------- range ---------- */
 const NN=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'],nn=m=>NN[m%12]+(Math.floor(m/12)-1);
@@ -1618,7 +1627,7 @@ function rRender(){
 }
 $('#rCtl').addEventListener('click',async e=>{
  const a=e.target.closest('button')?.dataset.a;if(!a)return;
- if(a==='hi'||a==='lo'){if(micUse())await micEnsure();rg=fresh();rg.start=rg.cur=a==='hi'?57:45;rg.phase='low';rHist=[];rMic.heard=false;rMic.used=false;rRender();rPlay()}
+ if(a==='hi'||a==='lo'){if(micUse()){await micEnsure();if(!onTab('range'))return}rg=fresh();rg.start=rg.cur=a==='hi'?57:45;rg.phase='low';rHist=[];rMic.heard=false;rMic.used=false;rRender();rPlay()}
  else if(a==='easy'||a==='strain'||a==='cant'||a==='fals')rAns(a);
  else if(a==='again')rPlay();
  else if(a==='undo'){rg=rHist.pop();rMic.heard=false;rRender();rPlay()}
@@ -1669,7 +1678,7 @@ function pDraw(){
 function pLoop(){pDraw();if(pm.on)pm.raf=requestAnimationFrame(pLoop)}
 async function pStart(){
  if(!micUse()){hToast('The pitch meter needs the microphone. Tap Use my microphone to turn it on.',5000);return}
- if(!await micEnsure())return;
+ if(!await micEnsure()||pm.on||!onTab('pitch'))return;
  pm.on=true;pm.hist=[];pm.cur=null;MIC.from=0;micListen(pFrame);$('#pGo').textContent='Stop';$('#pGo').classList.remove('main');pText(null);wake(true);cancelAnimationFrame(pm.raf);pLoop();
 }
 function pStop(){if(!pm.on)return;pm.on=false;if(MIC.cb===pFrame)micStop();cancelAnimationFrame(pm.raf);pm.cur=null;$('#pGo').textContent='Start';$('#pGo').classList.add('main');pText(null);if(!pad)wake(false);pDraw()}
@@ -2109,7 +2118,7 @@ $('#aiGo').onclick=async()=>{if(!vr.file||AI.busy)return;aiReset();AI.busy=true;
     else if(m.type==='encoding')$('#aiProg').textContent='Saving the track…';
     else if(m.type==='done')res(m);else if(m.type==='error')rej(new Error(m.message))};
    aiPCM(vr.file).then(({l,r})=>w.postMessage({type:'run',left:l,right:r,overlap:+$('#aiQ').value,chunk:30,bitrate:(+$('#aiBr').value||256)*1000,format:$('#aiBr').value==='wav'?'wav':'mp3',outputs:outs},[l.buffer,r.buffer])).catch(rej)});
-  bar.firstChild.style.width='100%';$('#aiProg').textContent='Done in '+aiFmtT((Date.now()-t0)/1000)+'.';AI.fmt=$('#aiBr').value==='wav'?'wav':'mp3';aiShow(outs,out.stems)}
+  bar.firstChild.style.width='100%';$('#aiProg').textContent='Done in '+aiFmtT((Date.now()-t0)/1000)+'.';AI.fmt=$('#aiBr').value==='wav'?'wav':'mp3';aiShow(outs,out.stems);aiKill()}// the engine holds gigabytes of memory, so let it go; it reloads from this device in seconds
  catch(e){if(AI.busy)$('#aiProg').textContent=/memory|allocation|Aborted/i.test(e.message||'')?'This device ran out of memory. Try a shorter song, or use a laptop.':'Something went wrong. Try again, or try another file.';aiKill()}
  try{wl&&wl.release()}catch(e){}AI.busy=false;$('#aiStop').hidden=true;bar.hidden=true;aiRender()};
 $('#aiStop').onclick=()=>{AI.busy=false;aiKill();$('#aiProg').textContent='Stopped.';$('#aiStop').hidden=true;$('#aiBar').hidden=true;aiRender()};
@@ -2138,7 +2147,7 @@ function atWorklet(){const a=audio();if(!a.audioWorklet)return Promise.reject(ne
 const AT={sub:store.get('atSub','song')};
 function atShow(v){if(!['song','rec','yt'].includes(v))v='song';AT.sub=v;store.set('atSub',v);seg('#atBar',v);
  $('#atSong').hidden=v!=='song';$('#atRec').hidden=v!=='rec';$('#atYt').hidden=v!=='yt';
- if(v!=='song')plPause();if(v!=='rec')mtStop();if(v!=='yt')ytSleep();else ytWake();if(v==='rec')mtRender()}
+ if(v!=='song')plPause();if(v!=='rec'){mtStop();micCancel()}if(v!=='yt')ytSleep();else ytWake();if(v==='rec')mtRender()}
 function atLeave(){plPause();mtStop();ytSleep()}
 $('#atBar').addEventListener('click',e=>{const b=e.target.closest('button');if(b)atShow(b.dataset.v)});
 
@@ -2254,11 +2263,11 @@ $('#mtPlay').onclick=()=>{if(mw.playing){mtStop();return}if(!mw.tracks.some(t=>t
 $('#mtHome').onclick=()=>{const p=mw.playing;mtHalt();mw.pos=0;if(p)mtPlayFrom(0);else{mtHead();mtUI()}};
 $('#mtAdd').onclick=()=>mtAdd();
 function mtCapNode(a){const node=new AudioWorkletNode(a,'msp-cap',{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1],channelCount:1,channelCountMode:'explicit'}),z=a.createGain();z.gain.value=0;node.connect(z);z.connect(a.destination);MIC.src.connect(node);return{node,z}}
-async function mtMic(){if(!await micStart(false)){hToast('The microphone isn’t available. Allow it in your browser settings and try again.');return false}
+async function mtMic(){const ok=await micStart(false);if(ok===null)return false;if(!ok){hToast('The microphone isn’t available. Allow it in your browser settings and try again.');return false}
  try{await atWorklet()}catch(e){micStop();hToast('Recording isn’t available in this browser. Try Chrome or Safari.');return false}return true}
 $('#mtRec').onclick=async()=>{if(mw.rec){mtStop();return}mtHalt();
  let i=mw.arm;if(!mw.tracks[i]||mw.tracks[i].imp)i=mtAdd();if(i<0)return;mw.arm=i;
- $('#mtRec').disabled=true;const ok=await mtMic();$('#mtRec').disabled=false;if(!ok)return;
+ $('#mtRec').disabled=true;const ok=await mtMic();$('#mtRec').disabled=false;if(!ok||!onTab('backing')||$('#atRec').hidden)return;
  const a=audio(),{node,z}=mtCapNode(a),punch=mw.pos,from=Math.max(0,punch-2),lim=mtLen();
  const r={i,node,z,chunks:[],len:0,sr:a.sampleRate/2,startFrame:null,punch,max:mtImpN()?Math.max(lim,punch)+5:MTMAXS,fin:null};mw.rec=r;
  node.port.onmessage=e=>{const m=e.data;if(m.start!=null){r.startFrame=m.start;return}if(m.d){r.chunks.push(m.d);r.len+=m.d.length;mtMeter(m.peak)}if(m.end&&r.fin)r.fin()};
@@ -2266,7 +2275,7 @@ $('#mtRec').onclick=async()=>{if(mw.rec){mtStop();return}mtHalt();
  $('#mtMsg').textContent=punch>0?'Recording from '+fmt(punch)+' (with a 2-second lead-in). Tap Stop when you’re done.':'Recording. Tap Stop when you’re done.';mtRender()};
 let mtHot=0;function mtMeter(pk){const m=$('#mtMeter');m.firstChild.style.width=Math.min(100,pk*100)+'%';if(pk>.97){mtHot=Date.now();$('#mtMsg').textContent='Too loud: move the phone a little further from your mouth.'}m.classList.toggle('hot',Date.now()-mtHot<1500)}
 function mtRecEnd(){const r=mw.rec;if(!r)return;mw.rec=null;let done=false;
- r.fin=()=>{if(done)return;done=true;try{r.node.disconnect();r.z.disconnect();MIC.src&&MIC.src.disconnect(r.node)}catch(e){}micStop();mtCommit(r)};
+ r.fin=()=>{if(done)return;done=true;try{r.node.port.onmessage=null;r.node.port.close();r.node.disconnect();r.z.disconnect();MIC.src&&MIC.src.disconnect(r.node)}catch(e){}micStop();mtCommit(r)};
  r.node.port.postMessage('stop');setTimeout(r.fin,600);$('#mtMsg').textContent=''}
 function mtCommit(r){const t=mw.tracks[r.i];if(!t||t.imp||r.startFrame==null||!r.len){mtRender();return}
  const sr=r.sr,s0=r.from+(r.startFrame/(sr*2)-r.when),k0=Math.max(0,Math.ceil((r.punch+mtLat()-s0)*sr)),n=r.len-k0;if(n<sr*.2){mtRender();return}
@@ -2312,7 +2321,7 @@ $('#latGo').onclick=async()=>{const go=$('#latGo');go.disabled=true;mtStop();$('
  for(let k=0;k<K;k++){const t=when+k*gap,o=a.createOscillator(),g=a.createGain();o.type='square';o.frequency.value=1400;g.gain.setValueAtTime(.6,t);g.gain.exponentialRampToValueAtTime(.001,t+.04);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.05)}
  $('#latMsg').textContent='Listening…';
  await new Promise(r=>setTimeout(r,(when+K*gap+.4-a.currentTime)*1000));node.port.postMessage('stop');await Promise.race([ended,new Promise(r=>setTimeout(r,600))]);
- try{node.disconnect();z.disconnect()}catch(e){}micStop();go.disabled=false;
+ try{node.port.onmessage=null;node.port.close();node.disconnect();z.disconnect()}catch(e){}micStop();go.disabled=false;
  const sr=a.sampleRate/2,len=ch.reduce((m,c)=>m+c.length,0),x=new Float32Array(len);let p=0;for(const c of ch){x.set(c,p);p+=c.length}
  if(sf==null||!len){$('#latMsg').textContent='Couldn’t hear anything. Check the microphone and try again.';return}
  const idx=t=>Math.round((t*a.sampleRate-sf)/2),nfEnd=Math.max(1,idx(when-.1));let nf=0;for(let i=0;i<Math.min(nfEnd,len);i++)nf=Math.max(nf,Math.abs(x[i]));
@@ -2401,6 +2410,11 @@ const helloDone=()=>{store.set('helloSeen',true);$('#hello').hidden=true};$('#he
    there are two on one day, e.g. '2026-12-12b'). Write each line for singers, not programmers.
    Everyone who already uses the app sees it once after they update; new users don't (they get the welcome card). */
 const CHANGES=[
+ {id:'2026-12-31',date:'31 December 2026',items:[
+  'MSP Vocalist is out of beta. We tested the app for stability, memory and processor use, and fixed what we found.',
+  'The microphone now always switches off when you leave a tab, even if you leave while it’s still starting.',
+  'Your screen can go to sleep again after you stop the drone. Changing keys quickly could keep it awake.',
+  'The vocal remover frees its memory as soon as your track is ready, so your phone or computer doesn’t slow down afterwards.']},
  {id:'2026-12-30c',date:'30 December 2026',items:[
   'Learn, in the Numbers tab, now has every note and chord the Advanced level asks for: ♭3, ♯4, ♭6 and ♭7, and the chords 2, 3, 4m, ♭6 and ♭7. Tap them to hear them before you test yourself.',
   'The Advanced level in Chords now includes the 3 major and ♭6 chords.']},

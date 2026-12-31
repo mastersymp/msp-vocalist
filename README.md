@@ -25,7 +25,7 @@ Pitch, Range and Train can listen through the microphone (pitch detection runs o
   - **YouTube**: search or paste a link, then slow the video down and loop a section.
 - **Guide** – the full manual: a how-to for every tab, what's new, install steps, feedback form and donation links. When a feature changes, update the Guide in `index.html` in the same pull request.
 
-The **voice picker** at the top (Soprano to Bass, or "Not sure? (Range test)") sets the notes in every exercise. The **refresh arrows** get the newest version in one tap. **Report a problem** is at the bottom of every screen. The app carries a **Beta** label next to the logo and on the launch screen.
+The **voice picker** at the top (Soprano to Bass, or "Not sure? (Range test)") sets the notes in every exercise. The **refresh arrows** get the newest version in one tap. **Report a problem** is at the bottom of every screen.
 
 After an update, a **What's new** note pops up once. To announce a change, add an entry at the top of `CHANGES` in `index.html`.
 
