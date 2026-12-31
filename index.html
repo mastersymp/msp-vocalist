@@ -185,6 +185,10 @@ label.off{opacity:.5;pointer-events:none}#lsMsg{margin:0;min-height:1.4em;font-s
 .beta{align-self:center;font:800 11px/1 Figtree,system-ui,sans-serif;letter-spacing:.06em;color:#151510;background:var(--gold);border-radius:5px;padding:4px 6px;flex:none}
 header .brand{position:relative}header .beta{position:absolute;top:0;left:calc(100% - 14px);font-size:9px;padding:3px 4px}
 #splash .beta{align-self:flex-start;font-size:clamp(11px,2.6vw,15px);letter-spacing:.06em;color:#151510;background:#d4a800;padding:.35em .55em}
+.nupad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.nupad.off .ans{opacity:.45}.nupad.off .ans.ok,.nupad.off .ans.no{opacity:1}
+.nupad .ans{padding:8px 4px}.nupad .ans b{display:block;font:800 22px/1.15 Figtree,system-ui,sans-serif}.nupad .ans span{font-size:13px;color:var(--mute)}
+.nuseq{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.nuseq i{font:800 26px/1 Figtree,system-ui,sans-serif;min-width:52px;height:52px;padding:0 8px;border-radius:10px;border:2px solid var(--line);background:var(--soft);display:flex;align-items:center;justify-content:center}
+.nuseq .now{border-color:var(--gold)}.nuseq .ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}.nuseq .no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 13%,var(--card))}
 </style>
 </head>
 <body>
@@ -216,7 +220,7 @@ el.onclick=hide;addEventListener('load',()=>setTimeout(hide,Math.max(0,1100-(Dat
 <aside id="setSide" aria-label="Whole set"><div class="sh"><b id="setOvSum">Whole set</b><button class="btn ib" id="setSideX" aria-label="Close">✕</button></div><ol id="setOvList"></ol></aside>
 <main>
 <div class="card" id="hello" hidden style="margin-top:12px"><p style="margin:12px 0 8px"><b>Welcome to MSP Vocalist!</b> New here? The quick guide shows what each tab does and how to get the most from it.</p><div class="row"><a class="btn main" href="#guide" id="helloGo">Show me how</a><a class="btn" href="#guide" id="helloInst" hidden>Install the app</a><button class="btn" id="helloX">Got it</button></div></div>
-<div class="seg" id="trainBar" role="tablist" aria-label="Train"><button data-v="intervals">Intervals</button><button data-v="harmony">Harmony</button></div>
+<div class="seg" id="trainBar" role="tablist" aria-label="Train"><button data-v="intervals">Intervals</button><button data-v="harmony">Harmony</button><button data-v="numbers">Numbers</button></div>
 <section data-view="pitch">
  <h1>Pitch meter</h1>
  <p class="lede">Sing and see exactly where your pitch sits. The line shows the last few seconds, so you can see if a note wobbles, drifts or slides.</p>
@@ -310,10 +314,42 @@ el.onclick=hide;addEventListener('load',()=>setTimeout(hide,Math.max(0,1100-(Dat
  <p class="note">The melodies are short worship-style lines written for practice, two for each progression. Where a 3rd, 5th or 6th would clash with the chord, the app moves that note onto the chord and circles it. Your part stays in your voice range.</p>
 </section>
 
+<section data-view="numbers">
+ <h1>Number system</h1>
+ <p class="lede">Every note and chord in a key has a number. Learn them once and you can follow a leader in any key.</p>
+ <div class="microw" id="nuMicRow"><div class="seg micSeg"><button data-v="on">🎤 Use my microphone</button><button data-v="off">Can’t use my microphone</button></div></div>
+ <div class="row" style="justify-content:space-between;gap:12px">
+  <div class="seg" id="nuMode"><button data-v="learn">Learn</button><button data-v="name">Name it</button><button data-v="sing">Sing it</button><button data-v="chord">Chords</button></div>
+  <div class="score" id="nuScore"><span><b id="nuRight">0</b>right</span><span><b id="nuStreak">0</b>streak</span><span><b id="nuBest">0</b>best</span></div>
+ </div>
+ <div class="stage">
+  <div class="sub" id="nuStep"></div>
+  <div class="prompt" id="nuPrompt"></div>
+  <div class="nuseq" id="nuSeq"></div>
+  <div class="tune" id="nuTune" hidden><div class="tn-bar"><span class="tn-ok"></span><i class="tn-dot"></i><span class="tn-fill"></span></div><div class="tn-lbl"><span>Flat</span><span>On the note</span><span>Sharp</span></div><div class="tn-txt"></div></div>
+  <div class="hint" id="nuHint"></div>
+  <div class="row" style="margin-top:14px" id="nuCtl"></div>
+ </div>
+ <div id="nuAns" class="nupad"></div>
+ <div id="nuLearn">
+  <span class="l">Notes: tap to hear</span><div class="nupad" id="nuNotes"></div>
+  <span class="l">Chords: tap to hear</span><div class="nupad" id="nuChords"></div>
+ </div>
+ <div class="card">
+  <div id="nuOpts">
+   <span class="l">Level</span><div class="seg" id="nuLvl"><button data-v="0">Beginner</button><button data-v="1">Growing</button><button data-v="2">Strong</button><button data-v="3">Advanced</button></div>
+   <span class="l">How many</span><div class="seg" id="nuLen"><button data-v="1">One at a time</button><button data-v="4">Four in a row</button></div>
+  </div>
+  <label class="l" for="nuKey">Key</label><select id="nuKey"></select>
+  <p class="note" id="nuSet"></p>
+ </div>
+ <p class="note">1 is the home note of the key. An “m” means a minor chord, so 6m is the minor chord built on 6. A ♭ or ♯ means a half step below or above that number. 8 is 1 again, an octave higher.</p>
+</section>
+
 <section data-view="guide" class="gd">
  <h1>How to use MSP Vocalist</h1>
  <p class="lede">Tools to help you grow as a singer in ministry, whether you're brand new or have led worship for years. Everything runs on your phone, and nothing you sing or load is uploaded. You can come back to this guide any time from the <b>Guide</b> tab.</p>
- <ul class="gtoc"><li><a href="#g-new">What’s new</a></li><li><a href="#g-start">Getting started</a></li><li><a href="#g-install">Install for offline use</a></li><li><a href="#g-drone">Drone</a></li><li><a href="#g-pitch">Pitch</a></li><li><a href="#g-range">Range</a></li><li><a href="#g-lyrics">Lyrics</a></li><li><a href="#g-intervals">Train: Intervals</a></li><li><a href="#g-harmony">Train: Harmony</a></li><li><a href="#g-mic">Microphone</a></li><li><a href="#g-remover">Audio Tools</a></li><li><a href="#g-plan">Practice plan</a></li><li><a href="#g-feedback">Feedback and support</a></li></ul>
+ <ul class="gtoc"><li><a href="#g-new">What’s new</a></li><li><a href="#g-start">Getting started</a></li><li><a href="#g-install">Install for offline use</a></li><li><a href="#g-drone">Drone</a></li><li><a href="#g-pitch">Pitch</a></li><li><a href="#g-range">Range</a></li><li><a href="#g-lyrics">Lyrics</a></li><li><a href="#g-intervals">Train: Intervals</a></li><li><a href="#g-harmony">Train: Harmony</a></li><li><a href="#g-numbers">Train: Numbers</a></li><li><a href="#g-mic">Microphone</a></li><li><a href="#g-remover">Audio Tools</a></li><li><a href="#g-plan">Practice plan</a></li><li><a href="#g-feedback">Feedback and support</a></li></ul>
  <div class="card" id="g-new">
   <h2>What’s new</h2>
   <p>The latest changes to MSP Vocalist. When the app updates, a short note pops up once to tell you what changed.</p>
@@ -322,7 +358,7 @@ el.onclick=hide;addEventListener('load',()=>setTimeout(hide,Math.max(0,1100-(Dat
  <div class="card" id="g-start">
   <h2>Getting started</h2>
   <ul>
-   <li><b>Pick your voice:</b> use the menu at the top to choose Soprano, Mezzo-soprano, Alto, Tenor, Baritone or Bass. Every exercise then plays in your range: intervals, harmony parts and the drone's key note. Not sure? Choose "Not sure? (Range test)" and the Range test will work it out and set it for you.</li>
+   <li><b>Pick your voice:</b> use the menu at the top to choose Soprano, Mezzo-soprano, Alto, Tenor, Baritone or Bass. Every exercise then plays in your range: intervals, harmony parts, numbers and the drone's key note. Not sure? Choose "Not sure? (Range test)" and the Range test will work it out and set it for you.</li>
    <li><b>No sound on iPhone?</b> Flip off silent mode (the switch on the side) and turn the volume up.</li>
    <li><b>Use headphones</b> when you can. You'll hear the notes more clearly, and the people around you will thank you.</li>
    <li><b>Install it</b> so it opens like an app and works without internet. See <a href="#g-install" class="gjump">Install for offline use</a> below.</li>
@@ -387,7 +423,7 @@ el.onclick=hide;addEventListener('load',()=>setTimeout(hide,Math.max(0,1100-(Dat
  </div>
  <div class="card" id="g-mic">
   <h2>Microphone</h2>
-  <p>Pitch, Range and Train (Intervals and Harmony) can listen to you sing and tell you if you’re on the note, so you don’t have to judge yourself.</p>
+  <p>Pitch, Range and Train (Intervals, Harmony and Numbers) can listen to you sing and tell you if you’re on the note, so you don’t have to judge yourself.</p>
   <ul>
    <li>Listening happens on your phone only. Nothing is recorded or sent anywhere.</li>
    <li>The first time, a quick check asks for the microphone and has you sing any note.</li>
@@ -453,6 +489,20 @@ el.onclick=hide;addEventListener('load',()=>setTimeout(hide,Math.max(0,1100-(Dat
   </ul>
   <a class="btn go" href="#harmony">Open Harmony</a>
  </div>
+ <div class="card" id="g-numbers">
+  <h2>Train: Numbers</h2>
+  <p>In the number system (often called the Nashville number system), each note of a key is numbered 1 to 7, and each chord takes the number of the note it’s built on. In C, 1 is C, 4 is F and 5 is G. In G, 1 is G, 4 is C and 5 is D. The numbers stay the same when the key changes, so a leader can call “4, 5, 1” in any key.</p>
+  <ul>
+   <li><b>Learn:</b> pick a key and tap a number to hear its note or chord. Each note also shows its sol-fa name (Do, Re, Mi).</li>
+   <li><b>Name it:</b> you hear the chords 1 4 5 1 to set the key, then the note 1, then a note to name.</li>
+   <li><b>Sing it:</b> you hear the key and 1, then sing the number shown and hold it. With the microphone on, the app tells you which number you’re singing if you miss. With it off, you hear the answer and rate yourself.</li>
+   <li><b>Chords:</b> you hear the key, then a chord. Pick its number.</li>
+   <li><b>Four in a row</b> gives you a short line of notes, or a chord progression, to name or sing in order.</li>
+   <li>Start on <b>Beginner</b> in one key. When your streak is steady, move up a level, or choose <b>Change key every 5 questions</b>.</li>
+   <li>For songs in a minor key, many leaders still count from the major key that shares its notes, so the home chord is 6m. In A minor, that makes C the 1.</li>
+  </ul>
+  <a class="btn go" href="#numbers">Open Numbers</a>
+ </div>
  <div class="card" id="g-remover">
   <h2>Audio Tools</h2>
   <p>Practise with real songs. Pick <b>Song</b>, <b>Record</b> or <b>YouTube</b> at the top of the tab. Song files stay on your device; nothing is uploaded.</p>
@@ -493,7 +543,7 @@ el.onclick=hide;addEventListener('load',()=>setTimeout(hide,Math.max(0,1100-(Dat
   <h2>A 15-minute practice plan</h2>
   <ol>
    <li><b>Warm up (3 min):</b> hum and sing slow scales over the Drone.</li>
-   <li><b>Ear training (4 min):</b> a round of Intervals (in Train) at your level.</li>
+   <li><b>Ear training (4 min):</b> a round of Intervals or Numbers (in Train) at your level.</li>
    <li><b>Harmony (5 min):</b> learn one part with Harmony (in Train), slow first, then at Medium.</li>
    <li><b>Song (3 min):</b> sing a song from Lyrics over a backing track or the drone.</li>
   </ol>
@@ -811,7 +861,7 @@ el.onclick=hide;addEventListener('load',()=>setTimeout(hide,Math.max(0,1100-(Dat
 <div id="rpDlg" class="mdlg" hidden role="dialog" aria-modal="true" aria-labelledby="rpH"><div class="mbox">
  <h2 id="rpH">Report a problem</h2>
  <p style="margin-top:0" id="rpIntro">Tell MSP what went wrong. Your report opens in your email app, ready to send.</p>
- <label class="l" for="rpWhere">Where did it happen?</label><select id="rpWhere" class="inp"><option>Drone</option><option>Pitch</option><option>Range</option><option>Lyrics</option><option>Train: Intervals</option><option>Train: Harmony</option><option>Audio Tools</option><option>Guide</option><option>Installing or updating</option><option>Somewhere else</option></select>
+ <label class="l" for="rpWhere">Where did it happen?</label><select id="rpWhere" class="inp"><option>Drone</option><option>Pitch</option><option>Range</option><option>Lyrics</option><option>Train: Intervals</option><option>Train: Harmony</option><option>Train: Numbers</option><option>Audio Tools</option><option>Guide</option><option>Installing or updating</option><option>Somewhere else</option></select>
  <label class="l" for="rpWhat">What happened?</label><textarea id="rpWhat" class="inp" rows="4" placeholder="For example: the drone stopped when I locked my phone."></textarea>
  <label class="l" for="rpDoing">What were you doing just before? (optional)</label><input id="rpDoing" class="inp">
  <label class="l" for="rpName">Your name (optional)</label><input id="rpName" class="inp" autocomplete="name">
@@ -872,7 +922,7 @@ const MIC={use:micOK&&store.get('mic','on')!=='off',checked:!!store.get('micok',
 const micUse=()=>MIC.use&&micOK;
 const mf=f=>69+12*Math.log2(f/440);
 function micSegs(){$$('.micSeg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.v==='on')===micUse()))))}
-function micSet(on){MIC.use=on&&micOK;store.set('mic',MIC.use?'on':'off');micSegs();if(!MIC.use){if(typeof pStop==='function')pStop();micStop()}rMic.heard=false;rRender();ivRender();hRender()}
+function micSet(on){MIC.use=on&&micOK;store.set('mic',MIC.use?'on':'off');micSegs();if(!MIC.use){if(typeof pStop==='function')pStop();micStop()}rMic.heard=false;rRender();ivRender();hRender();nuRender()}
 document.addEventListener('click',e=>{const b=e.target.closest('.micSeg button');if(!b)return;
  if(b.dataset.v==='on'&&!micOK){hToast('This browser can’t use the microphone.');micSegs();return}
  micSet(b.dataset.v==='on')});
@@ -971,7 +1021,7 @@ const choirPart=v=>v==='Mz'?'A':v;
 function vRange(){const rr=store.get('range',null);if(rr&&rr.phase==='done'&&(rr.vt||rr.type)===vt&&rr.cl!=null)return[rr.cl,rr.ch];return VOICES[vt].slice(1)}
 function setVoice(v,quiet){if(!VOICES[v])return;vt=v;store.set('vtype',v);$('#vox').value=v;if(quiet)return;
  {const k=choirPart(v);if(!SETS[hs.n].includes(k))hs.n='5';if(hs.mv===k)hs.mv=k==='S'?'A':'S';hs.you=k;store.set('hn',hs.n);store.set('hmv',hs.mv);store.set('hyou',hs.you);voiceSegs()}
- hush();ivReset();hReset()}
+ hush();ivReset();hReset();nuReset()}
 $('#vox').value=vt;
 $('#vox').addEventListener('change',e=>{const v=e.target.value;if(v==='?'){e.target.value=vt;location.hash='range';return}setVoice(v)});
 
@@ -1337,6 +1387,107 @@ bindSeg('#hCs',hs.cs,v=>{hs.cs=v;store.set('hcs',v);hush();hReset()});
 bindSeg('#hN',hs.n,v=>{hs.n=v;voiceSegs();hush();hReset()});
 bindSeg('#hTempo',hs.tempo,v=>{hs.tempo=v});
 voiceSegs();hReset();
+
+/* ---------- number system ---------- */
+// Notes: label -> [scale step 1-8, half steps above 1]. Chords: label -> [scale step of the root, half steps above 1, minor?].
+const NUN={1:[1,0],2:[2,2],'♭3':[3,3],3:[3,4],4:[4,5],'♯4':[4,6],5:[5,7],'♭6':[6,8],6:[6,9],'♭7':[7,10],7:[7,11],8:[8,12]};
+const NUC={1:[1,0,0],2:[2,2,0],'2m':[2,2,1],'3m':[3,4,1],4:[4,5,0],'4m':[4,5,1],5:[5,7,0],'6m':[6,9,1],'♭7':[7,10,0]};
+const NULV=[['1','3','5','8'],['1','2','3','4','5','8'],['1','2','3','4','5','6','7','8'],['1','2','♭3','3','4','♯4','5','♭6','6','♭7','7','8']];
+const NUCL=[['1','4','5'],['1','4','5','6m'],['1','2m','3m','4','5','6m'],['1','2m','2','3m','4','4m','5','6m','♭7']];
+const SOLFA=['Do','Re','Mi','Fa','Sol','La','Ti','Do'];
+const nu={mode:pick(store.get('numode','learn'),['learn','name','sing','chord'],'learn'),lvl:pick(+store.get('nulvl',0),[0,1,2,3],0),len:pick(+store.get('nulen',1),[1,4],1),
+ key:String(store.get('nukey','0')),pc:0,left:0,q:null,phase:'idle',at:0,ok:false,heard:false,hold:null,t0:0,right:0,streak:0,best:+store.get('nubest',0),last:''};
+if(!KEYS[nu.key]&&nu.key!=='any')nu.key='0';
+const nuIsC=()=>nu.mode==='chord',nuSet=()=>(nuIsC()?NUCL:NULV)[nu.lvl];
+// Note names spelled for the key, so 3 in D is F♯ and 4 in F is B♭.
+function nuSpell(pc,step,semi){const L='CDEFGAB',N=[0,2,4,5,7,9,11],i=(L.indexOf(KEYS[pc][0])+step-1)%7,d=((pc+semi-N[i])%12+18)%12-6;return L[i]+(d<0?'♭'.repeat(-d):'♯'.repeat(d))}
+const nuNote=(pc,n)=>nuSpell(pc,NUN[n][0],NUN[n][1]),nuChord=(pc,n)=>nuSpell(pc,NUC[n][0],NUC[n][1])+(NUC[n][2]?'m':'');
+const nuWhat=n=>nuIsC()?nuChord(nu.pc,n):nuNote(nu.pc,n);
+// Where 1 sits for this singer, so 1 to 8 fits their range as closely as it can. Returns [note, half steps outside the range].
+function nuFit(pc){const[lo,hi]=vRange();let b=null;for(let T=24+pc;T<=84;T+=12){const c=Math.max(0,lo-T)+Math.max(0,T+12-hi);if(!b||c<b[1])b=[T,c]}return b}
+const nuT=()=>nuFit(nu.pc)[0];
+function nuPickKey(){
+ if(nu.mode==='learn'||nu.key!=='any'){nu.pc=nu.key==='any'?nu.pc:+nu.key;return}
+ if(nu.left-->0)return;nu.left=4;
+ const f=KEYS.map((_,i)=>nuFit(i)[1]),m=Math.min(...f),c=KEYS.map((_,i)=>i).filter(i=>(f[i]===m||nuIsC())&&i!==nu.pc);if(c.length)nu.pc=c[rnd(0,c.length-1)];
+}
+function nuStrike(n,t,d){const[,s,min]=NUC[n],r=nu.pc+s;piano(43+((r-43)%12+12)%12,t,d,.2);[0,min?3:4,7].forEach(k=>piano(57+((r+k-57)%12+12)%12,t,d,.14))}
+// parts: k = the 1 4 5 1 that sets the key, h = the note 1, q = the question. Returns how long it lasts.
+function nuPlay(parts){
+ const a=audio();hush();const t0=a.currentTime+.06;let t=t0;
+ if(parts.includes('k')){['1','4','5','1'].forEach((n,i)=>nuStrike(n,t+i*.5,i===3?1:.6));t+=2.4}
+ if(parts.includes('h')){piano(nuT(),t,1.3);t+=1.2}
+ if(parts.includes('q'))nu.q.forEach(n=>{if(nuIsC())nuStrike(n,t,1.5);else piano(nuT()+NUN[n][1],t,1.5);t+=nu.q.length>1?.9:1.4});
+ if(MIC.stream)micPause(t-t0);nu.hold&&nu.hold.reset();nu.t0=0;
+}
+const nuAsk=()=>nuPlay(nu.mode==='name'?'khq':nuIsC()?'kq':'kh'),nuShow=()=>nuPlay(nuIsC()?'q':'hq');
+function nuNew(){
+ const set=nuSet(),q=[];nuPickKey();
+ const at=n=>(nuIsC()?NUC:NUN)[n][1],odd=n=>/[♭♯]/.test(n);
+ while(q.length<nu.len){const p=q[q.length-1],o=set.filter(n=>n!==(p||(nu.len===1?nu.last:''))&&(nu.len===1||nuIsC()||(p?Math.abs(at(n)-at(p))<=7&&!(odd(n)&&q.some(odd)):['1','3','5'].includes(n))));q.push(o[rnd(0,o.length-1)])}
+ nu.last=q[0];nu.q=q;nu.at=0;nu.phase='ask';nu.heard=false;nu.hold=holder(nu.len>1?.5:.8);nuAnswers();nuRender();nuAsk();
+ if(nu.mode==='sing'&&micUse()&&MIC.stream)micListen(nuFrame);
+}
+function nuScore(ok){nu.ok=ok;nu.phase='done';if(ok){nu.right++;nu.streak++;if(nu.streak>nu.best){nu.best=nu.streak;store.set('nubest',nu.best)}}else nu.streak=0}
+function nuFrame(m,info){
+ const el=$('#nuTune');if(!nu.q||nu.phase!=='ask'||nu.mode!=='sing')return;
+ if(info.quiet){tune(el,{m:null,idle:'Listen for 1…'});return}
+ if(!nu.t0)nu.t0=info.t;
+ const T=nuT(),n=nu.q[nu.at],tg=T+NUN[n][1],on=m!=null&&Math.abs(m-tg)<=.5,p=nu.hold(on,info.t);let msg=null;
+ if(m!=null&&!on){const k=Math.round(m)-T,go=m>tg?'Come down':'Go higher',f=Object.keys(NUN).find(x=>NUN[x][1]===k);
+  if(Math.abs(Math.abs(m-tg)-12)<=.5)msg='Right number, but an octave '+(m>tg?'too high':'too low');
+  else if(f&&Math.abs(m-tg)>=1)msg=`That’s ${f}. ${go} to ${n}`}
+ if(p>=1){nu.at++;nu.hold.reset();nu.t0=info.t;
+  if(nu.at<nu.q.length){nuRender();return}
+  nuScore(true);nu.heard=true;nuRender();tune(el,{done:1,hold:1,msg:nu.q.length>1?'Got it! You sang the whole line':`Got it! You sang ${n}`});nuPlay('q');return}
+ tune(el,{m,target:tg,hold:p,msg,idle:info.t-nu.t0>12?'Stuck? Tap Hear 1, or Show me.':`Listening… sing ${n} and hold it`});
+}
+function nuAnswers(){$('#nuAns').innerHTML=nu.mode==='name'||nuIsC()?nuSet().map(n=>`<button class="ans" data-n="${n}"><b>${n}</b></button>`).join(''):''}
+function nuRender(){
+ const q=nu.q,P=nu.phase,M=nu.mode,L=M==='learn',many=nu.len>1,key='the key of '+KEYS[nu.pc],mic=micUse()&&!!MIC.stream;let st,pr,ctl,hint='';
+ $('#nuRight').textContent=nu.right;$('#nuStreak').textContent=nu.streak;$('#nuBest').textContent=nu.best;
+ $('#nuScore').hidden=$('#nuOpts').hidden=L;$('#nuLearn').hidden=!L;$('#nuMicRow').hidden=M!=='sing';
+ if(L){st='In '+key;pr=`1 is ${KEYS[nu.pc]}. Tap a number below to hear it`;ctl=B('scale','Play 1 to 8','main')+B('cad','Play chords 1 4 5 1');
+  $('#nuNotes').innerHTML=NULV[2].map((n,i)=>`<button class="ans" data-n="${n}"><b>${n}</b><span>${nuNote(nu.pc,n)} · ${SOLFA[i]}</span></button>`).join('');
+  $('#nuChords').innerHTML=NUCL[2].map(n=>`<button class="ans" data-c="${n}"><b>${n}</b><span>${nuChord(nu.pc,n)}</span></button>`).join('')}
+ else if(!q){st='Ready when you are';ctl=B('next','Start','main');
+  pr=M==='name'?`Hear the key, then name the ${many?'four notes':'note'} by number`:M==='sing'?`Hear the key and 1, then sing the ${many?'numbers':'number'} shown`:`Hear the key, then name the ${many?'four chords':'chord'} by number`}
+ else if(P==='ask'){st='In '+key;
+  if(M==='sing'){pr=many?'Sing these numbers in order':`Sing ${q[0]}`;st+=mic?'. Hold each note; the app is listening':'. Sing, then reveal the answer';ctl=B('one','Hear 1')+B('replay','Hear the key again')+(mic?B('show','Show me'):B('reveal','Reveal','main'))}
+  else{pr=many?`Which four ${nuIsC()?'chords':'notes'}? Tap them in order`:`Which number is that ${nuIsC()?'chord':'note'}?`;ctl=B('replay','Hear again')+B('only',nuIsC()?(many?'Just the chords':'Just the chord'):many?'Just the notes':'Just the note')}}
+ else{pr=many?q.map(nuWhat).join(' · '):(nuIsC()?'Chord ':'')+q[0];hint=many?`${q.join(' ')} in ${key}`:`In ${key}, ${q[0]} is ${nuWhat(q[0])}`;
+  if(P==='reveal'){st=many?'Did you sing the whole line?':'Did you land on it?';ctl=B('yes','I matched it','main')+B('no','I was off')+B('answer','Hear again')}
+  else{st=nu.ok?'Correct':'Not quite. Here it is again';ctl=B('next','Next','main')+B('answer','Hear again')}}
+ $('#nuStep').textContent=st;$('#nuPrompt').textContent=pr;$('#nuHint').textContent=hint;$('#nuCtl').innerHTML=ctl;
+ const sq=$('#nuSeq');sq.hidden=L||!q||!many;
+ if(!sq.hidden)sq.innerHTML=q.map((n,i)=>{const past=i<nu.at,c=past?'ok':P==='ask'?(i===nu.at&&(M!=='sing'||mic)?'now':''):P==='done'&&!nu.ok&&i===nu.at&&M!=='sing'?'no':'';return`<i class="${c}">${M==='sing'||past||P!=='ask'?n:'?'}</i>`}).join('');
+ $('#nuAns').classList.toggle('off',P!=='ask');
+ const tu=$('#nuTune');if(!(M==='sing'&&mic&&q&&(P==='ask'||(P==='done'&&nu.heard))))tu.hidden=true;else if(P==='ask'&&tu.hidden)tune(tu,{m:null,idle:'Listen for 1…'});
+ $('#nuSet').textContent=L?'Pick another key and the numbers stay the same; only the note names change.':'This level: '+nuSet().join(', ')+'.';
+}
+function nuKeys(){const any=nu.mode!=='learn';$('#nuKey').innerHTML=(any?'<option value="any">Change key every 5 questions</option>':'')+KEYS.map((k,i)=>`<option value="${i}">${k} major</option>`).join('');$('#nuKey').value=nu.key==='any'&&!any?String(nu.pc):nu.key}
+function nuReset(){nu.q=null;nu.phase='idle';nu.at=0;nu.left=0;if(MIC.cb===nuFrame)MIC.cb=null;if(nu.mode==='learn'||nu.key!=='any')nuPickKey();nuKeys();nuAnswers();nuRender()}
+$('#nuAns').addEventListener('click',e=>{
+ const b=e.target.closest('.ans');if(!b||nu.phase!=='ask')return;const n=nu.q[nu.at],ok=b.dataset.n===n;
+ if(ok&&++nu.at<nu.q.length){nuRender();return}
+ b.classList.add(ok?'ok':'no');if(!ok)$(`#nuAns [data-n="${n}"]`).classList.add('ok');
+ nuScore(ok);nuRender();if(!ok)nuShow();
+});
+$('#nuLearn').addEventListener('click',e=>{const b=e.target.closest('.ans');if(!b)return;const t=audio().currentTime+.03;hush();if(b.dataset.c)nuStrike(b.dataset.c,t,2);else piano(nuT()+NUN[b.dataset.n][1],t,1.8)});
+$('#nuCtl').addEventListener('click',async e=>{
+ const a=e.target.closest('button')?.dataset.a;if(!a)return;
+ if(a==='next'){if(nu.mode==='sing'&&micUse()){await micEnsure();if(!$('section[data-view=numbers]').classList.contains('on')){micStop();return}}nuNew()}
+ else if(a==='scale'){const t=audio().currentTime+.06;hush();NULV[2].forEach((n,i)=>piano(nuT()+NUN[n][1],t+i*.5,1))}
+ else if(a==='cad')nuPlay('k');else if(a==='replay')nuAsk();else if(a==='only')nuPlay('q');else if(a==='one')nuPlay('h');else if(a==='answer')nuShow();
+ else if(a==='show'){nuScore(false);nuRender();nuShow()}
+ else if(a==='reveal'){nu.phase='reveal';nuRender();nuShow()}
+ else if(a==='yes'||a==='no'){nuScore(a==='yes');nuNew()}
+});
+bindSeg('#nuMode',nu.mode,v=>{nu.mode=v;store.set('numode',v);hush();micStop();nuReset()});
+bindSeg('#nuLvl',nu.lvl,v=>{nu.lvl=+v;store.set('nulvl',nu.lvl);hush();nuReset()});
+bindSeg('#nuLen',nu.len,v=>{nu.len=+v;store.set('nulen',nu.len);hush();nuReset()});
+$('#nuKey').addEventListener('change',e=>{nu.key=e.target.value;store.set('nukey',nu.key);hush();nuReset()});
+nuReset();
 
 /* ---------- drone ---------- */
 const FIF=[0,7,2,9,4,11,6,1,8,3,10,5],MAJN=['C','G','D','A','E','B','F♯','D♭','A♭','E♭','B♭','F'],MINN=['C','G','D','A','E','B','F♯','C♯','G♯','E♭','B♭','F'];
@@ -2218,15 +2369,15 @@ if(!/^[\w-]{11}$/.test(yt.id))yt.id='';
 seg('#atBar',AT.sub);
 
 /* ---------- tabs ---------- */
-const VIEWS=['drone','pitch','train','intervals','harmony','range','lyrics','backing','guide'];
+const VIEWS=['drone','pitch','train','intervals','harmony','numbers','range','lyrics','backing','guide'];
 function route(){
  let v=location.hash.slice(1);if(!VIEWS.includes(v))v='drone';
- if(v==='train')v=store.get('trainSub','intervals')==='harmony'?'harmony':'intervals';
- const tr=v==='intervals'||v==='harmony';if(tr)store.set('trainSub',v);document.body.classList.toggle('train',tr);seg('#trainBar',v);
+ const TR=['intervals','harmony','numbers'];if(v==='train'){v=store.get('trainSub','intervals');if(!TR.includes(v))v='intervals'}
+ const tr=TR.includes(v);if(tr)store.set('trainSub',v);document.body.classList.toggle('train',tr);seg('#trainBar',v);
  $$('section[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
  document.body.classList.toggle('setmode',v==='lyrics'&&!$('#lySong').hidden&&!!(cur&&cur.set));if(typeof setSide==='function')setSide(false);
  $$('nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+(tr?'train':v);a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- hush();play=null;if(hsc){hsc=null}pStop();micStop();if(!$('#micDlg').hidden)micDlgClose(false);if(v==='harmony')hDraw();if(v==='backing')atShow(AT.sub);else atLeave();if(v==='guide'){store.set('helloSeen',true);$('#hello').hidden=true}scrollTo(0,0);
+ hush();play=null;if(hsc){hsc=null}pStop();micStop();if(nu.q&&nu.phase!=='done')nuReset();if(!$('#micDlg').hidden)micDlgClose(false);if(v==='harmony')hDraw();if(v==='backing')atShow(AT.sub);else atLeave();if(v==='guide'){store.set('helloSeen',true);$('#hello').hidden=true}scrollTo(0,0);
 }
 $('section[data-view=guide]').addEventListener('click',e=>{const a=e.target.closest('.gtoc a,a.gjump');if(!a)return;e.preventDefault();const t=document.getElementById(a.getAttribute('href').slice(1));if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
 addEventListener('hashchange',route);
@@ -2238,6 +2389,8 @@ const helloDone=()=>{store.set('helloSeen',true);$('#hello').hidden=true};$('#he
    there are two on one day, e.g. '2026-12-12b'). Write each line for singers, not programmers.
    Everyone who already uses the app sees it once after they update; new users don't (they get the welcome card). */
 const CHANGES=[
+ {id:'2026-12-30',date:'30 December 2026',items:[
+  'Learn the number system. Train has a new Numbers tab: tap 1 to 7 to hear the notes and chords of any key, name numbers by ear, sing the number you’re given, and tell chords like 1, 4, 5 and 6m apart.']},
  {id:'2026-12-29',date:'29 December 2026',items:[
   '22 more hymns in the Lyrics library, from the January to March 2027 hymn roster. They include Praise Him! Praise Him!, The Comforter Has Come, Down at the Cross, Only a Sinner and Look, Ye Saints. Search by the title or any line of the words. Jesus, I My Cross Have Taken and That Man of Calvary each come in two versions.']},
  {id:'2026-12-24',date:'24 December 2026',items:[
@@ -2325,7 +2478,7 @@ $('#fbMail').addEventListener('click',e=>{if(!$('#fbMsg').value.trim()){e.preven
 $('#fbCopy').onclick=async()=>{try{await navigator.clipboard.writeText(`To: ${RQ}\n`+fbText());$('#fbNote').textContent=`Copied. Paste it into an email to ${RQ}.`}catch(e){$('#fbNote').textContent=`Couldn’t copy here. Email your feedback to ${RQ}.`}};
 
 /* ---------- report a problem ---------- */
-const RP_TAB={drone:'Drone',pitch:'Pitch',range:'Range',lyrics:'Lyrics',intervals:'Train: Intervals',harmony:'Train: Harmony',backing:'Audio Tools',guide:'Guide'};
+const RP_TAB={drone:'Drone',pitch:'Pitch',range:'Range',lyrics:'Lyrics',intervals:'Train: Intervals',harmony:'Train: Harmony',numbers:'Train: Numbers',backing:'Audio Tools',guide:'Guide'};
 function rpInfo(){const s=document.querySelector('section[data-view].on');return [
  `App version: ${CHANGES[0].date}`,
  `Device: ${$('#fbDev').value||'unknown'}`,
