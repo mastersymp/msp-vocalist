@@ -182,6 +182,7 @@ label.off{opacity:.5;pointer-events:none}#lsMsg{margin:0;min-height:1.4em;font-s
 .lsn{font-weight:800;color:var(--mute);text-align:right;padding-top:9px}.lsm{display:grid;gap:5px}.lst,.lsp,.lsk{min-height:40px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:inherit;padding:0 9px;font-size:16px;width:100%}.lst{font-weight:700}.lsp{font-size:15px}.lsk{width:84px}
 .lsb{font-size:13px;font-weight:700;color:var(--mute)}.lsrow.ok .lsb{color:var(--acc)}.lsrow.ok .lsb::before{content:'✓ '}.lsrow.chk .lsp{border-color:var(--gold);border-width:2px}.lsrow.chk .lsb{color:var(--ink)}.lsrow.chk .lsb::before{content:'● ';color:var(--gold)}.lsrow.skip{opacity:.6}.lsnote{font-size:13px;color:var(--mute)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lsrow.ok .lsb{color:#a9d46a}}:root[data-theme=dark] .lsrow.ok .lsb{color:#a9d46a}
+#nuLvl{margin-top:8px}#nuLvl button{padding:8px 10px;font-size:13.5px}
 .nupad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.nupad.off .ans{opacity:.45}.nupad.off .ans.ok,.nupad.off .ans.no{opacity:1}
 .nupad .ans{padding:8px 4px}.nupad .ans b{display:block;font:800 22px/1.15 Figtree,system-ui,sans-serif}.nupad .ans span{font-size:13px;color:var(--mute)}
 .nunow{margin-top:12px;border-radius:10px;padding:10px 12px;font-weight:700;background:var(--soft);border-left:5px solid var(--line)}.nunow[data-k=ref]{border-color:var(--gold)}.nunow[data-k=q]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--card))}
@@ -320,6 +321,7 @@ el.onclick=hide;addEventListener('load',()=>setTimeout(hide,Math.max(0,1100-(Dat
   <div class="seg" id="nuMode"><button data-v="learn">Learn</button><button data-v="name">Name it</button><button data-v="sing">Sing it</button><button data-v="chord">Chords</button></div>
   <div class="score" id="nuScore"><span><b id="nuRight">0</b>right</span><span><b id="nuStreak">0</b>streak</span><span><b id="nuBest">0</b>best</span></div>
  </div>
+ <div class="seg" id="nuLvl" role="group" aria-label="Level"><button data-v="0">Beginner</button><button data-v="1">Growing</button><button data-v="2">Strong</button><button data-v="3">Advanced</button></div>
  <div class="stage">
   <div class="sub" id="nuStep"></div>
   <div class="prompt" id="nuPrompt"></div>
@@ -333,12 +335,9 @@ el.onclick=hide;addEventListener('load',()=>setTimeout(hide,Math.max(0,1100-(Dat
  <div id="nuLearn">
   <span class="l">Notes: tap to hear</span><div class="nupad" id="nuNotes"></div>
   <span class="l">Chords: tap to hear</span><div class="nupad" id="nuChords"></div>
-  <span class="l">Advanced: notes outside the key</span><div class="nupad" id="nuNotesX"></div>
-  <span class="l">Advanced: chords outside the key</span><div class="nupad" id="nuChordsX"></div>
  </div>
  <div class="card">
   <div id="nuOpts">
-   <span class="l">Level</span><div class="seg" id="nuLvl"><button data-v="0">Beginner</button><button data-v="1">Growing</button><button data-v="2">Strong</button><button data-v="3">Advanced</button></div>
    <span class="l">How many</span><div class="seg" id="nuLen"><button data-v="1">One at a time</button><button data-v="4">Four in a row</button></div>
   </div>
   <label class="l" for="nuKey">Key</label><select id="nuKey"></select>
@@ -494,13 +493,13 @@ el.onclick=hide;addEventListener('load',()=>setTimeout(hide,Math.max(0,1100-(Dat
   <h2>Train: Numbers</h2>
   <p>In the number system (often called the Nashville number system), each note of a key is numbered 1 to 7, and each chord takes the number of the note it’s built on. In C, 1 is C, 4 is F and 5 is G. In G, 1 is G, 4 is C and 5 is D. The numbers stay the same when the key changes, so a leader can call “4, 5, 1” in any key.</p>
   <ul>
-   <li><b>Learn:</b> pick a key and tap a number to hear its note or chord. Each note in the key also shows its sol-fa name (Do, Re, Mi). The Advanced groups have the notes and chords from outside the key that the Advanced level uses, like ♭7 and 4m.</li>
+   <li><b>Learn:</b> pick a key and tap a number to hear its note or chord. Each level shows the same notes and chords you’ll be asked for at that level in the other parts. Notes in the key also show their sol-fa name (Do, Re, Mi).</li>
    <li><b>Name it:</b> you hear the chords 1 4 5 1 to set the key, then a reference note, which is always 1. The next note is the one to name.</li>
    <li><b>Sing it:</b> you hear the key and the reference note 1, then sing the number shown and hold it. With the microphone on, the app tells you which number you’re singing if you miss. With it off, you hear the answer and rate yourself.</li>
    <li><b>Chords:</b> you hear 1 4 5 1 to set the key, then a pause, then a chord. Pick its number.</li>
    <li>The line above the buttons tells you what’s playing, so you know what sets the key and what you’re being asked.</li>
    <li><b>Four in a row</b> gives you a short line of notes, or a chord progression, to name or sing in order.</li>
-   <li>Start on <b>Beginner</b> in one key. When your streak is steady, move up a level, or choose <b>Change key every 5 questions</b>.</li>
+   <li>The levels are the same in all four parts, and your level stays the same when you switch between them. Start on <b>Beginner</b> in one key. When your streak is steady, move up a level, or choose <b>Change key every 5 questions</b>.</li>
    <li>For songs in a minor key, many leaders still count from the major key that shares its notes, so the home chord is 6m. In A minor, that makes C the 1.</li>
   </ul>
   <a class="btn go" href="#numbers">Open Numbers</a>
@@ -1464,10 +1463,10 @@ function nuRender(){
  const q=nu.q,P=nu.phase,M=nu.mode,L=M==='learn',many=nu.len>1,key='the key of '+KEYS[nu.pc],mic=micUse()&&!!MIC.stream;let st,pr,ctl,hint='';
  $('#nuRight').textContent=nu.right;$('#nuStreak').textContent=nu.streak;$('#nuBest').textContent=nu.best;
  $('#nuScore').hidden=$('#nuOpts').hidden=L;$('#nuLearn').hidden=!L;$('#nuMicRow').hidden=M!=='sing';
- if(L){st='In '+key;pr=`1 is ${KEYS[nu.pc]}. Tap a number below to hear it`;ctl=B('scale','Play 1 to 8','main')+B('cad','Play chords 1 4 5 1');
+ if(L){st='In '+key;pr=`1 is ${KEYS[nu.pc]}. Tap a number below to hear it`;ctl=B('scale',nu.lvl<2?'Play '+NULV[nu.lvl].join(' '):nu.lvl===2?'Play 1 to 8':'Play all the notes','main')+B('cad','Chords 1 4 5 1');
   const nb=n=>`<button class="ans" data-n="${n}"><b>${n}</b><span>${nuNote(nu.pc,n)}${NULV[2].includes(n)?' · '+SOLFA[n-1]:''}</span></button>`,cb=n=>`<button class="ans" data-c="${n}"><b>${n}</b><span>${nuChord(nu.pc,n)}</span></button>`,put=(id,l,f)=>{$(id).innerHTML=l.map(f).join('')};
-  // Learn shows everything the levels ask: the key's own notes and chords, then whatever Advanced adds.
-  put('#nuNotes',NULV[2],nb);put('#nuChords',NUCL[2],cb);put('#nuNotesX',NULV[3].filter(n=>!NULV[2].includes(n)),nb);put('#nuChordsX',NUCL[3].filter(n=>!NUCL[2].includes(n)),cb)}
+  // Learn shows the notes and chords the other parts ask for at the same level.
+  put('#nuNotes',NULV[nu.lvl],nb);put('#nuChords',NUCL[nu.lvl],cb)}
  else if(!q){st='Ready when you are';ctl=B('next','Start','main');
   pr=M==='name'?`Hear the key, then name the ${many?'four notes':'note'} by number`:M==='sing'?`Hear the key and 1, then sing the ${many?'numbers':'number'} shown`:`Hear the key, then name the ${many?'four chords':'chord'} by number`}
  else if(P==='ask'){st='In '+key;
@@ -1495,7 +1494,7 @@ $('#nuLearn').addEventListener('click',e=>{const b=e.target.closest('.ans');if(!
 $('#nuCtl').addEventListener('click',async e=>{
  const a=e.target.closest('button')?.dataset.a;if(!a)return;
  if(a==='next'){if(nu.mode==='sing'&&micUse()){await micEnsure();if(!onTab('numbers'))return}nuNew()}
- else if(a==='scale'){const t=audio().currentTime+.06;hush();nuCue();NULV[2].forEach((n,i)=>piano(nuT()+NUN[n][1],t+i*.5,1))}
+ else if(a==='scale'){const t=audio().currentTime+.06;hush();nuCue();NULV[nu.lvl].forEach((n,i)=>piano(nuT()+NUN[n][1],t+i*.5,1))}
  else if(a==='cad')nuPlay('k');else if(a==='replay')nuAsk();else if(a==='only')nuPlay('q');else if(a==='one')nuPlay('h');else if(a==='answer')nuShow();
  else if(a==='show'){nuScore(false);nuRender();nuShow()}
  else if(a==='reveal'){nu.phase='reveal';nuRender();nuShow()}
@@ -2410,6 +2409,8 @@ const helloDone=()=>{store.set('helloSeen',true);$('#hello').hidden=true};$('#he
    there are two on one day, e.g. '2026-12-12b'). Write each line for singers, not programmers.
    Everyone who already uses the app sees it once after they update; new users don't (they get the welcome card). */
 const CHANGES=[
+ {id:'2026-12-31b',date:'31 December 2026',items:[
+  'Learn, in the Numbers tab, now has the same Beginner, Growing, Strong and Advanced levels as Name it, Sing it and Chords. Each level shows the notes and chords you’ll be asked for, so you can hear them first and then test yourself.']},
  {id:'2026-12-31',date:'31 December 2026',items:[
   'MSP Vocalist is out of beta. We tested the app for stability, memory and processor use, and fixed what we found.',
   'The microphone now always switches off when you leave a tab, even if you leave while it’s still starting.',
