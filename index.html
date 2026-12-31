@@ -182,9 +182,6 @@ label.off{opacity:.5;pointer-events:none}#lsMsg{margin:0;min-height:1.4em;font-s
 .lsn{font-weight:800;color:var(--mute);text-align:right;padding-top:9px}.lsm{display:grid;gap:5px}.lst,.lsp,.lsk{min-height:40px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:inherit;padding:0 9px;font-size:16px;width:100%}.lst{font-weight:700}.lsp{font-size:15px}.lsk{width:84px}
 .lsb{font-size:13px;font-weight:700;color:var(--mute)}.lsrow.ok .lsb{color:var(--acc)}.lsrow.ok .lsb::before{content:'✓ '}.lsrow.chk .lsp{border-color:var(--gold);border-width:2px}.lsrow.chk .lsb{color:var(--ink)}.lsrow.chk .lsb::before{content:'● ';color:var(--gold)}.lsrow.skip{opacity:.6}.lsnote{font-size:13px;color:var(--mute)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lsrow.ok .lsb{color:#a9d46a}}:root[data-theme=dark] .lsrow.ok .lsb{color:#a9d46a}
-.beta{align-self:center;font:800 11px/1 Figtree,system-ui,sans-serif;letter-spacing:.06em;color:#151510;background:var(--gold);border-radius:5px;padding:4px 6px;flex:none}
-header .brand{position:relative}header .beta{position:absolute;top:0;left:calc(100% - 14px);font-size:9px;padding:3px 4px}
-#splash .beta{align-self:flex-start;font-size:clamp(11px,2.6vw,15px);letter-spacing:.06em;color:#151510;background:#d4a800;padding:.35em .55em}
 .nupad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.nupad.off .ans{opacity:.45}.nupad.off .ans.ok,.nupad.off .ans.no{opacity:1}
 .nupad .ans{padding:8px 4px}.nupad .ans b{display:block;font:800 22px/1.15 Figtree,system-ui,sans-serif}.nupad .ans span{font-size:13px;color:var(--mute)}
 .nunow{margin-top:12px;border-radius:10px;padding:10px 12px;font-weight:700;background:var(--soft);border-left:5px solid var(--line)}.nunow[data-k=ref]{border-color:var(--gold)}.nunow[data-k=q]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--card))}
@@ -207,11 +204,11 @@ header .brand{position:relative}header .beta{position:absolute;top:0;left:calc(1
 @keyframes spIn{from{opacity:0;transform:scale(.94)}}@keyframes spBar{from{transform:scaleY(0)}}
 @media(prefers-reduced-motion:reduce){#splash .sp,#splash i{animation:none}}
 @media print{#splash{display:none}}
-</style><div class="sp"><img src="brand/msp-logo.png" alt=""><i></i><div class="w"><b>VOCALIST</b><span>TRAIN · PITCH · RANGE ·<br> LYRICS · AUDIO TOOLS</span><span class="beta">Beta</span></div></div></div>
+</style><div class="sp"><img src="brand/msp-logo.png" alt=""><i></i><div class="w"><b>VOCALIST</b><span>TRAIN · PITCH · RANGE ·<br> LYRICS · AUDIO TOOLS</span></div></div></div>
 <script>(()=>{const t0=Date.now(),el=document.getElementById('splash');let done=false;const hide=()=>{if(done)return;done=true;el.classList.add('out');setTimeout(()=>el.remove(),500)};
 el.onclick=hide;addEventListener('load',()=>setTimeout(hide,Math.max(0,1100-(Date.now()-t0))));setTimeout(hide,4000)})()</script>
 <header>
- <div class="brand" role="img" aria-label="MSP Vocalist, Beta"><img class="mlogo" src="brand/msp-logo.png" alt="" width="54" height="34"><i class="lrule"></i><span class="mword" aria-hidden="true">VOCALIST</span><span class="beta">Beta</span></div>
+ <div class="brand" role="img" aria-label="MSP Vocalist"><img class="mlogo" src="brand/msp-logo.png" alt="" width="54" height="34"><i class="lrule"></i><span class="mword" aria-hidden="true">VOCALIST</span></div>
  <label class="vpick" for="vox"><span>My voice: sets the notes in every exercise</span><select id="vox"><option value="S">Soprano</option><option value="Mz">Mezzo-soprano</option><option value="A">Alto</option><option value="T">Tenor</option><option value="Bar">Baritone</option><option value="B">Bass</option><option value="?">Not sure? (Range test)</option></select></label>
  <button id="chip" title="Stop the drone">Drone</button>
  <button id="hdrApp" class="hicon" hidden></button>
@@ -364,7 +361,7 @@ el.onclick=hide;addEventListener('load',()=>setTimeout(hide,Math.max(0,1100-(Dat
    <li><b>No sound on iPhone?</b> Flip off silent mode (the switch on the side) and turn the volume up.</li>
    <li><b>Use headphones</b> when you can. You'll hear the notes more clearly, and the people around you will thank you.</li>
    <li><b>Install it</b> so it opens like an app and works without internet. See <a href="#g-install" class="gjump">Install for offline use</a> below.</li>
-   <li>The <b>Beta</b> label by the logo means MSP is still improving the app. If something looks wrong, tap <b>Report a problem</b> at the bottom of any screen.</li>
+   <li>If something looks wrong, tap <b>Report a problem</b> at the bottom of any screen.</li>
   </ul>
  </div>
  <div class="card" id="g-install">
@@ -2410,6 +2407,11 @@ const helloDone=()=>{store.set('helloSeen',true);$('#hello').hidden=true};$('#he
    there are two on one day, e.g. '2026-12-12b'). Write each line for singers, not programmers.
    Everyone who already uses the app sees it once after they update; new users don't (they get the welcome card). */
 const CHANGES=[
+ {id:'2026-12-31',date:'31 December 2026',items:[
+  'MSP Vocalist is out of beta. We tested the app for stability, memory and processor use, and fixed what we found.',
+  'The microphone now always switches off when you leave a tab, even if you leave while it’s still starting.',
+  'Your screen can go to sleep again after you stop the drone. Changing keys quickly could keep it awake.',
+  'The vocal remover frees its memory as soon as your track is ready, so your phone or computer doesn’t slow down afterwards.']},
  {id:'2026-12-30b',date:'30 December 2026',items:[
   'Numbers in Train is slower and clearer. The chords change at half the speed, and the screen tells you what’s playing: the key, the reference note 1, then the note or chord to answer.']},
  {id:'2026-12-30',date:'30 December 2026',items:[
